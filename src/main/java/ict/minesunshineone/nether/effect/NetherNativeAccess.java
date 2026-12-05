@@ -49,6 +49,11 @@ public final class NetherNativeAccess {
             heal.invokeExact(actor, NetherEffectRules.starBlessingHeal(maximum));
         } catch (Throwable error) { throw new IllegalStateException("Cannot apply native Star Blessing healing", error); }
     }
+    /** Native per-instance clock used by source effects, distinct from Bukkit's persisted entity age. */
+    public int nativeTickCount(LivingEntity actor) {
+        try { return (int) tickCount.invokeExact(nativeEntity(actor)); }
+        catch (Throwable error) { throw new IllegalStateException("Cannot read native effect tick", error); }
+    }
     public int armor(Object actor) { try { return (int) armor.invokeExact(actor); } catch (Throwable error) { throw new IllegalStateException(error); } }
     public LivingEntity attacker(Object source){try{
         Object actor=(Object)causing.invokeExact(source);if(actor!=null&&EntityProxy.INSTANCE.getBukkitEntity(actor) instanceof LivingEntity living)return living;

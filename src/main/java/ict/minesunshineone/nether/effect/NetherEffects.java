@@ -97,13 +97,12 @@ public final class NetherEffects extends LivingEffects {
     }
 
     @Override protected void tick(LivingEntity actor, int tick) {
-        int lived = actor.getTicksLived();
         if (has(actor, "kaleidoscope_nether:ghost")) {
             if (access.horizontal(actor)) {
                 var velocity = actor.getVelocity(); actor.setFallDistance(0);
                 actor.setVelocity(new Vector(Math.clamp(velocity.getX(), -.15f, .15f), access.suppressSliding(actor) ? 0 : .2, Math.clamp(velocity.getZ(), -.15f, .15f)));
             }
-            if (lived % 10 == 0) {
+            if (access.nativeTickCount(actor) % 10 == 0) {
                 var random = ThreadLocalRandom.current();
                 for (int index = 0; index <= amplifier(actor, "kaleidoscope_nether:ghost"); index++) {
                     Location point = actor.getLocation().add((random.nextDouble() - .5) * actor.getWidth(), random.nextDouble() * actor.getHeight(), (random.nextDouble() - .5) * actor.getWidth());
