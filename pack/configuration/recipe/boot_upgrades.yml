@@ -1,0 +1,7 @@
+kaleidoscope_nether:boot_anvil_upgrades:
+  kaleidoscope_nether:lava_walker_boots:
+    ingredient: kaleidoscope_nether:strider_rock_shell
+    enchantment: kaleidoscope_nether:lava_walker
+    level: 1
+    experience_cost: 1
+    material_cost: 1

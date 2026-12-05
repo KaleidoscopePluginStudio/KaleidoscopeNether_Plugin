@@ -1,0 +1,1 @@
+Addon doll models/textures are from the supplied addon archives. The duck sound is from the pinned KaleidoscopeDoll repository (assets: All Rights Reserved); Java behavior is reimplemented from its BSD-3-Clause reference code. Local adaptation only; this task does not publish or upload these assets.

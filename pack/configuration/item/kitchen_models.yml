@@ -1,0 +1,7 @@
+items:
+  show:kaleidoscope_nether/nether_stove:
+    material: minecraft:paper
+    model: kaleidoscope_nether:block/nether_stove
+  show:kaleidoscope_nether/nether_stove_lit:
+    material: minecraft:paper
+    model: kaleidoscope_nether:block/nether_stove_lit

@@ -1,0 +1,7 @@
+star-dust:
+  repair-enabled: true
+  repair-percentage: 25
+  repair-flat: 150
+everlasting-flame-steak:
+  enabled: true
+  cooldown: 300

@@ -1,0 +1,8 @@
+# Fixed original item-tag contribution; optional add-ons supply their own members.
+item_tags:
+  c:raw_meats:
+    - craftengine:kaleidoscope_nether:ham
+    - craftengine:kaleidoscope_nether:ham_slice
+    - craftengine:kaleidoscope_nether:raw_piglin_meat
+    - craftengine:kaleidoscope_nether:raw_strider_meat
+    - minecraft:tropical_fish

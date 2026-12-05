@@ -1,0 +1,27 @@
+name: KaleidoscopeNetherPlugin
+version: '${version}'
+main: ict.minesunshineone.nether.plugin.KaleidoscopeNetherPlugin
+bootstrapper: ict.minesunshineone.addons.bootstrap.SourceEnchantmentsBootstrap
+api-version: '26.3'
+folia-supported: true
+authors: [MineSunshineOne]
+dependencies:
+  bootstrap:
+    CraftEngine:
+      load: BEFORE
+      required: true
+      join-classpath: false
+  server:
+    CraftEngine:
+      load: BEFORE
+      required: true
+      join-classpath: true
+    KaleidoscopeCookeryPlugin:
+      load: BEFORE
+      required: false
+      join-classpath: true
+permissions:
+  kaleidoscope_nether.recipe.browse:
+    default: true
+  kaleidoscope_nether.admin:
+    default: op

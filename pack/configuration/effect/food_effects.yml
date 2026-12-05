@@ -1,0 +1,559 @@
+kaleidoscope_nether:food_effects:
+  kaleidoscope_nether:black_apple_salad:
+    effects:
+      - id: kaleidoscopecookery:preservation
+        duration: 1800
+        amplifier: 0
+        probability: 1.0
+    declared_effects:
+      - kaleidoscopecookery:preservation
+    source_quality: true
+  kaleidoscope_nether:blaze_soup:
+    effects:
+      - id: kaleidoscope_nether:tropical_strider
+        duration: 3600
+        amplifier: 0
+        probability: 1.0
+    declared_effects:
+      - kaleidoscope_nether:tropical_strider
+    source_quality: true
+  kaleidoscope_nether:blazing_kabob:
+    effects:
+      - id: kaleidoscope_nether:tropical_strider
+        duration: 600
+        amplifier: 0
+        probability: 1.0
+    declared_effects:
+      - kaleidoscope_nether:tropical_strider
+    source_quality: true
+  kaleidoscope_nether:braised_lion_head:
+    effects:
+      - id: kaleidoscopecookery:warmth
+        duration: 1600
+        amplifier: 0
+        probability: 1.0
+    declared_effects:
+      - kaleidoscopecookery:warmth
+    source_quality: true
+  kaleidoscope_nether:braised_pork_rice:
+    effects:
+      - id: kaleidoscopecookery:satiated_shield
+        duration: 3600
+        amplifier: 0
+        probability: 1.0
+    declared_effects:
+      - kaleidoscopecookery:satiated_shield
+    source_quality: true
+  kaleidoscope_nether:braised_strider:
+    effects:
+      - id: kaleidoscopecookery:vigor
+        duration: 1800
+        amplifier: 0
+        probability: 1.0
+    declared_effects:
+      - kaleidoscopecookery:vigor
+    source_quality: true
+  kaleidoscope_nether:caramel_nether_caterpillar:
+    effects:
+      - id: kaleidoscopecookery:vigor
+        duration: 1800
+        amplifier: 0
+        probability: 1.0
+    declared_effects:
+      - kaleidoscopecookery:vigor
+    source_quality: true
+  kaleidoscope_nether:caramel_nether_caterpillar_rice:
+    effects:
+      - id: kaleidoscopecookery:satiated_shield
+        duration: 3600
+        amplifier: 0
+        probability: 1.0
+    declared_effects:
+      - kaleidoscopecookery:satiated_shield
+    source_quality: true
+  kaleidoscope_nether:chongqing_noodles:
+    effects:
+      - id: kaleidoscopecookery:warmth
+        duration: 3600
+        amplifier: 0
+        probability: 1.0
+    declared_effects:
+      - kaleidoscopecookery:warmth
+    source_quality: true
+  kaleidoscope_nether:corn_carrot_pork_rib_soup:
+    effects:
+      - id: kaleidoscopecookery:satiated_shield
+        duration: 3600
+        amplifier: 0
+        probability: 1.0
+    declared_effects:
+      - kaleidoscopecookery:satiated_shield
+    source_quality: true
+  kaleidoscope_nether:couples_lung_slice:
+    effects:
+      - id: kaleidoscopecookery:warmth
+        duration: 1600
+        amplifier: 0
+        probability: 1.0
+    declared_effects:
+      - kaleidoscopecookery:warmth
+    source_quality: true
+  kaleidoscope_nether:crimson_kabob:
+    effects:
+      - id: kaleidoscope_nether:crimson
+        duration: 900
+        amplifier: 0
+        probability: 1.0
+    declared_effects:
+      - kaleidoscope_nether:crimson
+    source_quality: true
+  kaleidoscope_nether:crimson_magma_stew:
+    effects:
+      - id: kaleidoscopecookery:warmth
+        duration: 3600
+        amplifier: 0
+        probability: 1.0
+    declared_effects:
+      - kaleidoscopecookery:warmth
+    source_quality: true
+  kaleidoscope_nether:crimson_salad:
+    effects:
+      - id: kaleidoscope_nether:crimson
+        duration: 1800
+        amplifier: 0
+        probability: 1.0
+    declared_effects:
+      - kaleidoscope_nether:crimson
+    source_quality: true
+  kaleidoscope_nether:everlasting_flame_steak:
+    effects:
+      - id: kaleidoscopecookery:satiated_shield
+        duration: 300
+        amplifier: 0
+        probability: 1.0
+      - id: kaleidoscopecookery:warmth
+        duration: 600
+        amplifier: 0
+        probability: 1.0
+    declared_effects:
+      - kaleidoscopecookery:satiated_shield
+      - kaleidoscopecookery:warmth
+    source_quality: true
+  kaleidoscope_nether:fruit_platter:
+    effects:
+      - id: kaleidoscopecookery:preservation
+        duration: 1800
+        amplifier: 0
+        probability: 1.0
+    declared_effects:
+      - kaleidoscopecookery:preservation
+    source_quality: true
+  kaleidoscope_nether:garlic_oysters:
+    effects:
+      - id: minecraft:water_breathing
+        duration: 3600
+        amplifier: 0
+        probability: 1.0
+    declared_effects:
+      - minecraft:water_breathing
+    source_quality: true
+  kaleidoscope_nether:ghast_pasta:
+    effects:
+      - id: kaleidoscopecookery:sulfur
+        duration: 1800
+        amplifier: 0
+        probability: 1.0
+    declared_effects:
+      - kaleidoscopecookery:sulfur
+    source_quality: true
+  kaleidoscope_nether:ghast_pudding:
+    effects:
+      - id: kaleidoscopecookery:vigor
+        duration: 3600
+        amplifier: 0
+        probability: 1.0
+    declared_effects:
+      - kaleidoscopecookery:vigor
+    source_quality: true
+  kaleidoscope_nether:gilded_barbaric_roast:
+    effects:
+      - id: kaleidoscopecookery:satiated_shield
+        duration: 1800
+        amplifier: 0
+        probability: 1.0
+    declared_effects:
+      - kaleidoscopecookery:satiated_shield
+    source_quality: true
+  kaleidoscope_nether:golden_kabob:
+    effects:
+      - id: kaleidoscopecookery:vigor
+        duration: 1200
+        amplifier: 0
+        probability: 1.0
+    declared_effects:
+      - kaleidoscopecookery:vigor
+    source_quality: true
+  kaleidoscope_nether:golden_roast:
+    effects:
+      - id: kaleidoscopecookery:vigor
+        duration: 2400
+        amplifier: 0
+        probability: 1.0
+    declared_effects:
+      - kaleidoscopecookery:vigor
+    source_quality: true
+  kaleidoscope_nether:ham_yogurt:
+    effects:
+      - id: kaleidoscopecookery:satiated_shield
+        duration: 1800
+        amplifier: 0
+        probability: 1.0
+    declared_effects:
+      - kaleidoscopecookery:satiated_shield
+    source_quality: true
+  kaleidoscope_nether:hoglin_tusk_braised_meat:
+    effects:
+      - id: kaleidoscopecookery:satiated_shield
+        duration: 1600
+        amplifier: 0
+        probability: 1.0
+    declared_effects:
+      - kaleidoscopecookery:satiated_shield
+    source_quality: true
+  kaleidoscope_nether:lava_jelly:
+    effects:
+      - id: kaleidoscope_nether:tropical_strider
+        duration: 2400
+        amplifier: 0
+        probability: 1.0
+    declared_effects:
+      - kaleidoscope_nether:tropical_strider
+    source_quality: true
+  kaleidoscope_nether:luosifen:
+    effects:
+      - id: kaleidoscopecookery:warmth
+        duration: 3600
+        amplifier: 0
+        probability: 1.0
+    declared_effects:
+      - kaleidoscopecookery:warmth
+    source_quality: true
+  kaleidoscope_nether:magma_cream_pudding:
+    effects:
+      - id: kaleidoscopecookery:warmth
+        duration: 3600
+        amplifier: 0
+        probability: 1.0
+    declared_effects:
+      - kaleidoscopecookery:warmth
+    source_quality: true
+  kaleidoscope_nether:magma_cream_soup:
+    effects:
+      - id: kaleidoscopecookery:warmth
+        duration: 9600
+        amplifier: 0
+        probability: 1.0
+    declared_effects:
+      - kaleidoscopecookery:warmth
+    source_quality: true
+  kaleidoscope_nether:magma_cream_stir_fry:
+    effects:
+      - id: kaleidoscopecookery:vigor
+        duration: 1800
+        amplifier: 0
+        probability: 1.0
+    declared_effects:
+      - kaleidoscopecookery:vigor
+    source_quality: true
+  kaleidoscope_nether:magma_cream_stir_fry_rice:
+    effects:
+      - id: kaleidoscopecookery:satiated_shield
+        duration: 3600
+        amplifier: 0
+        probability: 1.0
+    declared_effects:
+      - kaleidoscopecookery:satiated_shield
+    source_quality: true
+  kaleidoscope_nether:mapo_tofu:
+    effects:
+      - id: kaleidoscopecookery:vigor
+        duration: 1800
+        amplifier: 0
+        probability: 1.0
+    declared_effects:
+      - kaleidoscopecookery:vigor
+    source_quality: true
+  kaleidoscope_nether:mapo_tofu_rice:
+    effects:
+      - id: kaleidoscopecookery:satiated_shield
+        duration: 3600
+        amplifier: 0
+        probability: 1.0
+    declared_effects:
+      - kaleidoscopecookery:satiated_shield
+    source_quality: true
+  kaleidoscope_nether:nether_caterpillar:
+    effects: []
+    declared_effects:
+      - minecraft:nausea
+  kaleidoscope_nether:nether_caterpillar_sashimi:
+    effects:
+      - id: kaleidoscopecookery:mustard
+        duration: 6000
+        amplifier: 0
+        probability: 1.0
+    declared_effects:
+      - kaleidoscopecookery:mustard
+    source_quality: true
+  kaleidoscope_nether:nether_fries_platter:
+    effects:
+      - id: kaleidoscope_nether:tropical_strider
+        duration: 6000
+        amplifier: 0
+        probability: 1.0
+    declared_effects:
+      - kaleidoscope_nether:tropical_strider
+    source_quality: true
+  kaleidoscope_nether:nether_reed_stew:
+    effects:
+      - id: kaleidoscopecookery:warmth
+        duration: 9600
+        amplifier: 0
+        probability: 1.0
+    declared_effects:
+      - kaleidoscopecookery:warmth
+    source_quality: true
+  kaleidoscope_nether:pepper_pork_belly_chicken_soup:
+    effects:
+      - id: kaleidoscopecookery:satiated_shield
+        duration: 3600
+        amplifier: 0
+        probability: 1.0
+    declared_effects:
+      - kaleidoscopecookery:satiated_shield
+    source_quality: true
+  kaleidoscope_nether:poisonous_ghast_roast:
+    effects:
+      - id: kaleidoscope_nether:mysterious_poison
+        duration: 1200
+        amplifier: 0
+        probability: 1.0
+    declared_effects:
+      - kaleidoscope_nether:mysterious_poison
+    source_quality: true
+  kaleidoscope_nether:poisonous_soup:
+    effects:
+      - id: kaleidoscope_nether:mysterious_poison
+        duration: 1600
+        amplifier: 0
+        probability: 1.0
+    declared_effects:
+      - kaleidoscope_nether:mysterious_poison
+    source_quality: true
+  kaleidoscope_nether:roujiamo:
+    effects:
+      - id: minecraft:absorption
+        duration: 1600
+        amplifier: 0
+        probability: 1.0
+    declared_effects:
+      - minecraft:absorption
+    source_quality: true
+  kaleidoscope_nether:ruby_steak:
+    effects:
+      - id: kaleidoscopecookery:satiated_shield
+        duration: 4800
+        amplifier: 0
+        probability: 1.0
+    declared_effects:
+      - kaleidoscopecookery:satiated_shield
+    source_quality: true
+  kaleidoscope_nether:sauerkraut_fish:
+    effects:
+      - id: kaleidoscopecookery:vigor
+        duration: 4800
+        amplifier: 0
+        probability: 1.0
+    declared_effects:
+      - kaleidoscopecookery:vigor
+    source_quality: true
+  kaleidoscope_nether:soul_glazed_roast:
+    effects:
+      - id: kaleidoscopecookery:satiated_shield
+        duration: 1800
+        amplifier: 0
+        probability: 1.0
+    declared_effects:
+      - kaleidoscopecookery:satiated_shield
+    source_quality: true
+  kaleidoscope_nether:soul_lamb_chop:
+    effects:
+      - id: kaleidoscope_nether:ghost
+        duration: 3600
+        amplifier: 0
+        probability: 1.0
+    declared_effects:
+      - kaleidoscope_nether:ghost
+    source_quality: true
+  kaleidoscope_nether:soul_pepper_stir_fry:
+    effects:
+      - id: kaleidoscope_nether:ghost
+        duration: 1200
+        amplifier: 0
+        probability: 1.0
+    declared_effects:
+      - kaleidoscope_nether:ghost
+    source_quality: true
+  kaleidoscope_nether:soul_soup:
+    effects:
+      - id: kaleidoscope_nether:ghost
+        duration: 1800
+        amplifier: 0
+        probability: 1.0
+    declared_effects:
+      - kaleidoscope_nether:ghost
+    source_quality: true
+  kaleidoscope_nether:soul_stir_fry_meat:
+    effects:
+      - id: kaleidoscopecookery:vigor
+        duration: 1800
+        amplifier: 0
+        probability: 1.0
+    declared_effects:
+      - kaleidoscopecookery:vigor
+    source_quality: true
+  kaleidoscope_nether:soul_stir_fry_meat_rice:
+    effects:
+      - id: kaleidoscopecookery:satiated_shield
+        duration: 3600
+        amplifier: 0
+        probability: 1.0
+    declared_effects:
+      - kaleidoscopecookery:satiated_shield
+    source_quality: true
+  kaleidoscope_nether:soul_strider_kabob:
+    effects:
+      - id: kaleidoscope_nether:warped
+        duration: 600
+        amplifier: 0
+        probability: 1.0
+    declared_effects:
+      - kaleidoscope_nether:warped
+    source_quality: true
+  kaleidoscope_nether:spicy_hoglin_ramen:
+    effects:
+      - id: kaleidoscopecookery:warmth
+        duration: 3600
+        amplifier: 0
+        probability: 1.0
+    declared_effects:
+      - kaleidoscopecookery:warmth
+    source_quality: true
+  kaleidoscope_nether:spicy_pot:
+    effects:
+      - id: kaleidoscopecookery:vigor
+        duration: 1800
+        amplifier: 0
+        probability: 1.0
+    declared_effects:
+      - kaleidoscopecookery:vigor
+    source_quality: true
+  kaleidoscope_nether:spicy_pot_rice:
+    effects:
+      - id: kaleidoscopecookery:satiated_shield
+        duration: 3600
+        amplifier: 0
+        probability: 1.0
+    declared_effects:
+      - kaleidoscopecookery:satiated_shield
+    source_quality: true
+  kaleidoscope_nether:star_ghast_pasta:
+    effects:
+      - id: kaleidoscope_nether:star_blessing
+        duration: 600
+        amplifier: 0
+        probability: 1.0
+    declared_effects:
+      - kaleidoscope_nether:star_blessing
+    source_quality: true
+  kaleidoscope_nether:star_stew:
+    effects:
+      - id: kaleidoscope_nether:star_blessing
+        duration: 600
+        amplifier: 0
+        probability: 1.0
+    declared_effects:
+      - kaleidoscope_nether:star_blessing
+    source_quality: true
+  kaleidoscope_nether:star_stew_meat:
+    effects:
+      - id: kaleidoscope_nether:star_blessing
+        duration: 600
+        amplifier: 0
+        probability: 1.0
+    declared_effects:
+      - kaleidoscope_nether:star_blessing
+    source_quality: true
+  kaleidoscope_nether:strider_nether_wart_stew:
+    effects:
+      - id: kaleidoscopecookery:satiated_shield
+        duration: 1800
+        amplifier: 0
+        probability: 1.0
+    declared_effects:
+      - kaleidoscopecookery:satiated_shield
+    source_quality: true
+  kaleidoscope_nether:strider_shell_stir_fry:
+    effects:
+      - id: kaleidoscope_nether:tropical_strider
+        duration: 6000
+        amplifier: 0
+        probability: 1.0
+    declared_effects:
+      - kaleidoscope_nether:tropical_strider
+    source_quality: true
+  kaleidoscope_nether:warped_cake:
+    effects:
+      - id: kaleidoscope_nether:warped
+        duration: 1200
+        amplifier: 0
+        probability: 1.0
+    declared_effects:
+      - kaleidoscope_nether:warped
+    source_quality: true
+  kaleidoscope_nether:warped_hoglin_tenderloin_stew:
+    effects:
+      - id: kaleidoscopecookery:flatulence
+        duration: 700
+        amplifier: 0
+        probability: 1.0
+    declared_effects:
+      - kaleidoscopecookery:flatulence
+    source_quality: true
+  kaleidoscope_nether:warped_kabob:
+    effects:
+      - id: kaleidoscope_nether:warped
+        duration: 900
+        amplifier: 0
+        probability: 1.0
+    declared_effects:
+      - kaleidoscope_nether:warped
+    source_quality: true
+  kaleidoscope_nether:warped_salad:
+    effects:
+      - id: kaleidoscope_nether:warped
+        duration: 1800
+        amplifier: 0
+        probability: 1.0
+    declared_effects:
+      - kaleidoscope_nether:warped
+    source_quality: true
+  kaleidoscope_nether:wither_bone_soup:
+    effects:
+      - id: kaleidoscopecookery:vigor
+        duration: 6000
+        amplifier: 0
+        probability: 1.0
+    declared_effects:
+      - kaleidoscopecookery:vigor
+    source_quality: true

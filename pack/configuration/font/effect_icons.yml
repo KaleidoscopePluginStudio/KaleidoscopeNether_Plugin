@@ -1,0 +1,31 @@
+images:
+  kaleidoscope_nether:status/kaleidoscope_nether/crimson:
+    font: kaleidoscope_nether:effects
+    file: kaleidoscope_nether:mob_effect/crimson.png
+    height: 12
+    ascent: 10
+  kaleidoscope_nether:status/kaleidoscope_nether/ghost:
+    font: kaleidoscope_nether:effects
+    file: kaleidoscope_nether:mob_effect/ghost.png
+    height: 12
+    ascent: 10
+  kaleidoscope_nether:status/kaleidoscope_nether/mysterious_poison:
+    font: kaleidoscope_nether:effects
+    file: kaleidoscope_nether:mob_effect/mysterious_poison.png
+    height: 12
+    ascent: 10
+  kaleidoscope_nether:status/kaleidoscope_nether/star_blessing:
+    font: kaleidoscope_nether:effects
+    file: kaleidoscope_nether:mob_effect/star_blessing.png
+    height: 12
+    ascent: 10
+  kaleidoscope_nether:status/kaleidoscope_nether/tropical_strider:
+    font: kaleidoscope_nether:effects
+    file: kaleidoscope_nether:mob_effect/tropical_strider.png
+    height: 12
+    ascent: 10
+  kaleidoscope_nether:status/kaleidoscope_nether/warped:
+    font: kaleidoscope_nether:effects
+    file: kaleidoscope_nether:mob_effect/warped.png
+    height: 12
+    ascent: 10

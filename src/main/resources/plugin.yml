@@ -1,0 +1,19 @@
+name: KaleidoscopeNetherPlugin
+version: '${version}'
+main: ict.minesunshineone.nether.plugin.KaleidoscopeNetherPlugin
+api-version: '26.3'
+folia-supported: true
+depend: [CraftEngine]
+softdepend: [KaleidoscopeCookeryPlugin]
+authors: [MineSunshineOne]
+commands:
+  knrecipe:
+    description: 浏览星尘转换配方
+    permission: kaleidoscope_nether.recipe.browse
+  kn:
+    description: 下界附属管理
+permissions:
+  kaleidoscope_nether.recipe.browse:
+    default: true
+  kaleidoscope_nether.admin:
+    default: op

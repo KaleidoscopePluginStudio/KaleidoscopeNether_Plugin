@@ -1,0 +1,25 @@
+items:
+  show:kaleidoscope_nether/soul_pepper/0:
+    material: minecraft:paper
+    model: kaleidoscope_nether:block/soul_pepper/stage0
+  show:kaleidoscope_nether/soul_pepper/1:
+    material: minecraft:paper
+    model: kaleidoscope_nether:block/soul_pepper/stage1
+  show:kaleidoscope_nether/soul_pepper/2:
+    material: minecraft:paper
+    model: kaleidoscope_nether:block/soul_pepper/stage2
+  show:kaleidoscope_nether/soul_pepper/3:
+    material: minecraft:paper
+    model: kaleidoscope_nether:block/soul_pepper/stage3
+  show:kaleidoscope_nether/soul_pepper/4:
+    material: minecraft:paper
+    model: kaleidoscope_nether:block/soul_pepper/stage4
+  show:kaleidoscope_nether/soul_pepper/5:
+    material: minecraft:paper
+    model: kaleidoscope_nether:block/soul_pepper/stage5
+  show:kaleidoscope_nether/soul_pepper/6:
+    material: minecraft:paper
+    model: kaleidoscope_nether:block/soul_pepper/stage6
+  show:kaleidoscope_nether/soul_pepper/7:
+    material: minecraft:paper
+    model: kaleidoscope_nether:block/soul_pepper/stage7

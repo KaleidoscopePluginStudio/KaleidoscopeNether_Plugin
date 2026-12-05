@@ -1,0 +1,1304 @@
+item_tags:
+  c:foods/cooked_rice:
+    - craftengine:kaleidoscopecookery:cooked_rice
+    - craftengine:farmersdelight:cooked_rice
+  kaleidoscopecookery:kitchen_knife:
+    - craftengine:kaleidoscope_nether:primitive_machete
+  # Native 1.21.1 Nether item tags (Kitchen consumer namespace adapted).
+  c:raw_pork:
+    - craftengine:kaleidoscope_nether:ham
+    - craftengine:kaleidoscope_nether:ham_slice
+    - craftengine:kaleidoscope_nether:raw_piglin_meat
+  c:foods/raw_pork:
+    - "#c:raw_pork"
+  kaleidoscopecookery:caterpillars:
+    - craftengine:kaleidoscope_nether:nether_caterpillar
+chopping_board_raws:
+  kaleidoscope_nether:imported/kaleidoscope_nether/chopping_board/ham_slice/0:
+    require: kaleidoscope_nether:ham
+    stage: 6
+    mode: single
+    result:
+      - kaleidoscope_nether:ham_slice 3 100
+    values: show:kaleidoscope_nether/chopping_board/ham
+  kaleidoscope_nether:optional/farmersdelight/chopping_board/ham_slice:
+    require: farmersdelight:ham
+    require_available_items: true
+    stage: 6
+    values: show:kaleidoscope_nether/chopping_board/ham
+    mode: single
+    result:
+      - kaleidoscope_nether:ham_slice 2 100
+accurate_foods:
+  kaleidoscope_nether:imported/kaleidoscope_nether/millstone/blaze_heart/0:
+    require: kaleidoscope_nether:blaze_heart
+    cook: millstone
+    rotations: 1
+    result: minecraft:blaze_powder
+    result_count: 4
+  kaleidoscope_nether:imported/kaleidoscope_nether/millstone/blaze_rod/0:
+    require: minecraft:blaze_rod
+    cook: millstone
+    rotations: 1
+    result: minecraft:blaze_powder
+    result_count: 3
+  kaleidoscope_nether:imported/kaleidoscope_nether/millstone/ghast_hide/0:
+    require: kaleidoscope_nether:ghast_hide
+    cook: millstone
+    rotations: 1
+    result: minecraft:leather
+    result_count: 4
+  kaleidoscope_nether:imported/kaleidoscope_nether/millstone/hoglin_hide/0:
+    require: kaleidoscope_nether:hoglin_hide
+    cook: millstone
+    rotations: 1
+    result: minecraft:leather
+    result_count: 5
+  kaleidoscope_nether:imported/kaleidoscope_nether/millstone/magma_block/0:
+    require: minecraft:magma_block
+    cook: millstone
+    rotations: 1
+    result: minecraft:magma_cream
+    result_count: 3
+  kaleidoscope_nether:imported/kaleidoscope_nether/millstone/nether_star/0:
+    require: minecraft:nether_star
+    cook: millstone
+    rotations: 1
+    result: kaleidoscope_nether:star_dust
+    result_count: 4
+  kaleidoscope_nether:imported/kaleidoscope_nether/millstone/sugar_cane/0:
+    require: minecraft:sugar_cane
+    cook: millstone
+    rotations: 1
+    result: minecraft:sugar
+    result_count: 2
+  kaleidoscope_nether:imported/kaleidoscope_nether/millstone/wither_rib/0:
+    require: kaleidoscope_nether:wither_rib
+    cook: millstone
+    rotations: 1
+    result: minecraft:bone_meal
+    result_count: 8
+  kaleidoscope_nether:imported/kaleidoscope_nether/millstone/wither_skeleton_skull/0:
+    require: minecraft:wither_skeleton_skull
+    cook: millstone
+    rotations: 1
+    result: kaleidoscope_nether:wither_rib
+    result_count: 3
+  kaleidoscope_nether:optional/mynethersdelight/millstone/strider_rock:
+    require: mynethersdelight:strider_rock
+    require_available_items: true
+    cook: millstone
+    result: kaleidoscope_nether:strider_rock_shell
+    result_count: 1
+pot_exact_foods:
+  kaleidoscope_nether:imported/kaleidoscope_nether/pot/blazing_kabob_1:
+    result: kaleidoscope_nether:blazing_kabob
+    count: 1
+    ingredients:
+      - minecraft:blaze_powder
+      - minecraft:blaze_rod
+    carrier: minecraft:stick
+    cooking_time: 300
+    stir_fry_count: 3
+  kaleidoscope_nether:imported/kaleidoscope_nether/pot/blazing_kabob_2:
+    result: kaleidoscope_nether:blazing_kabob
+    count: 2
+    ingredients:
+      - minecraft:blaze_powder
+      - minecraft:blaze_rod
+      - minecraft:blaze_rod
+    carrier: minecraft:stick
+    cooking_time: 300
+    stir_fry_count: 3
+  kaleidoscope_nether:imported/kaleidoscope_nether/pot/blazing_kabob_3:
+    result: kaleidoscope_nether:blazing_kabob
+    count: 3
+    ingredients:
+      - minecraft:blaze_powder
+      - minecraft:blaze_rod
+      - minecraft:blaze_rod
+      - minecraft:blaze_rod
+    carrier: minecraft:stick
+    cooking_time: 300
+    stir_fry_count: 3
+  kaleidoscope_nether:imported/kaleidoscope_nether/pot/braised_lion_head:
+    result: kaleidoscope_nether:braised_lion_head
+    count: 1
+    ingredients:
+      - kaleidoscopecookery:raw_meatball
+      - kaleidoscopecookery:raw_meatball
+      - kaleidoscopecookery:raw_meatball
+      - kaleidoscopecookery:raw_meatball
+      - kaleidoscopecookery:green_chili|kaleidoscopecookery:red_chili
+      - kaleidoscopecookery:green_chili|kaleidoscopecookery:red_chili
+      - kaleidoscopecookery:green_chili|kaleidoscopecookery:red_chili
+    carrier: minecraft:bowl
+    cooking_time: 300
+    stir_fry_count: 4
+  kaleidoscope_nether:imported/kaleidoscope_nether/pot/braised_pork_rice:
+    result: kaleidoscope_nether:braised_pork_rice
+    count: 1
+    ingredients:
+      - kaleidoscope_nether:ham|kaleidoscope_nether:ham_slice|kaleidoscope_nether:raw_piglin_meat|kaleidoscopecookery:raw_pork_belly|minecraft:porkchop
+      - kaleidoscope_nether:ham|kaleidoscope_nether:ham_slice|kaleidoscope_nether:raw_piglin_meat|kaleidoscopecookery:raw_pork_belly|minecraft:porkchop
+      - kaleidoscope_nether:soul_pepper|kaleidoscopecookery:green_chili|kaleidoscopecookery:red_chili
+      - kaleidoscope_nether:soul_pepper|kaleidoscopecookery:green_chili|kaleidoscopecookery:red_chili
+      - kaleidoscopecookery:fried_egg|minecraft:egg|minecraft:turtle_egg
+      - kaleidoscopecookery:fried_egg|minecraft:egg|minecraft:turtle_egg
+      - kaleidoscopecookery:cooked_rice
+    carrier: minecraft:bowl
+    cooking_time: 300
+    stir_fry_count: 4
+  kaleidoscope_nether:imported/kaleidoscope_nether/pot/braised_strider:
+    result: kaleidoscope_nether:braised_strider
+    count: 1
+    ingredients:
+      - kaleidoscope_nether:raw_strider_meat
+      - kaleidoscope_nether:raw_strider_meat
+      - kaleidoscope_nether:warped_fruit|minecraft:warped_fungus
+      - kaleidoscopecookery:green_chili|kaleidoscopecookery:red_chili
+      - kaleidoscopecookery:green_chili|kaleidoscopecookery:red_chili
+    carrier: minecraft:bowl
+    cooking_time: 300
+    stir_fry_count: 5
+  kaleidoscope_nether:imported/kaleidoscope_nether/pot/caramel_nether_caterpillar:
+    result: kaleidoscope_nether:caramel_nether_caterpillar
+    count: 1
+    ingredients:
+      - kaleidoscope_nether:nether_caterpillar
+      - minecraft:sugar
+      - minecraft:sugar
+      - minecraft:sugar
+      - minecraft:sugar
+    carrier: minecraft:bowl
+    cooking_time: 350
+    stir_fry_count: 5
+  kaleidoscope_nether:imported/kaleidoscope_nether/pot/caramel_nether_caterpillar_rice:
+    result: kaleidoscope_nether:caramel_nether_caterpillar_rice
+    count: 1
+    ingredients:
+      - kaleidoscope_nether:nether_caterpillar
+      - minecraft:sugar
+      - minecraft:sugar
+    carrier: kaleidoscopecookery:cooked_rice
+    carrier_tag: c:foods/cooked_rice
+    cooking_time: 350
+    stir_fry_count: 5
+  kaleidoscope_nether:imported/kaleidoscope_nether/pot/cooked_piglin_meat:
+    result: kaleidoscope_nether:cooked_piglin_meat
+    count: 1
+    ingredients:
+      - kaleidoscope_nether:raw_piglin_meat
+    carrier: minecraft:air
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscope_nether:imported/kaleidoscope_nether/pot/cooked_strider_meat:
+    result: kaleidoscope_nether:cooked_strider_meat
+    count: 1
+    ingredients:
+      - kaleidoscope_nether:raw_strider_meat
+    carrier: minecraft:air
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscope_nether:imported/kaleidoscope_nether/pot/couples_lung_slice:
+    result: kaleidoscope_nether:couples_lung_slice
+    count: 1
+    ingredients:
+      - kaleidoscopecookery:raw_cow_offal
+      - kaleidoscopecookery:raw_cow_offal
+      - kaleidoscopecookery:raw_cow_offal
+      - kaleidoscopecookery:green_chili|kaleidoscopecookery:red_chili
+      - kaleidoscopecookery:green_chili|kaleidoscopecookery:red_chili
+      - minecraft:beetroot
+      - minecraft:beetroot
+    carrier: minecraft:bowl
+    cooking_time: 300
+    stir_fry_count: 4
+  kaleidoscope_nether:imported/kaleidoscope_nether/pot/crimson_kabob_1:
+    result: kaleidoscope_nether:crimson_kabob
+    count: 1
+    ingredients:
+      - kaleidoscope_nether:crimson_fruit
+      - minecraft:crimson_fungus
+    carrier: minecraft:stick
+    cooking_time: 300
+    stir_fry_count: 3
+  kaleidoscope_nether:imported/kaleidoscope_nether/pot/crimson_kabob_2:
+    result: kaleidoscope_nether:crimson_kabob
+    count: 2
+    ingredients:
+      - kaleidoscope_nether:crimson_fruit
+      - kaleidoscope_nether:crimson_fruit
+      - minecraft:crimson_fungus
+      - minecraft:crimson_fungus
+    carrier: minecraft:stick
+    cooking_time: 300
+    stir_fry_count: 3
+  kaleidoscope_nether:imported/kaleidoscope_nether/pot/crimson_kabob_3:
+    result: kaleidoscope_nether:crimson_kabob
+    count: 3
+    ingredients:
+      - kaleidoscope_nether:crimson_fruit
+      - kaleidoscope_nether:crimson_fruit
+      - kaleidoscope_nether:crimson_fruit
+      - minecraft:crimson_fungus
+      - minecraft:crimson_fungus
+      - minecraft:crimson_fungus
+    carrier: minecraft:stick
+    cooking_time: 300
+    stir_fry_count: 3
+  kaleidoscope_nether:imported/kaleidoscope_nether/pot/crimson_salad:
+    result: kaleidoscope_nether:crimson_salad
+    count: 1
+    ingredients:
+      - kaleidoscope_nether:crimson_fruit
+      - kaleidoscope_nether:crimson_fruit
+      - minecraft:crimson_fungus
+      - minecraft:crimson_fungus
+      - minecraft:crimson_roots|minecraft:weeping_vines
+      - minecraft:crimson_roots|minecraft:weeping_vines
+    carrier: minecraft:bowl
+    cooking_time: 300
+    stir_fry_count: 3
+  kaleidoscope_nether:imported/kaleidoscope_nether/pot/fruit_platter:
+    result: kaleidoscope_nether:fruit_platter
+    count: 1
+    ingredients:
+      - kaleidoscope_nether:crimson_fruit
+      - kaleidoscope_nether:crimson_fruit
+      - kaleidoscope_nether:warped_fruit
+      - kaleidoscope_nether:warped_fruit
+      - kaleidoscope_nether:poisonous_fruit
+      - kaleidoscope_nether:poisonous_fruit
+    carrier: minecraft:bowl
+    cooking_time: 300
+    stir_fry_count: 3
+  kaleidoscope_nether:imported/kaleidoscope_nether/pot/garlic_oysters:
+    result: kaleidoscope_nether:garlic_oysters
+    count: 1
+    ingredients:
+      - kaleidoscopecookery:sashimi|minecraft:cod|minecraft:salmon|minecraft:tropical_fish
+      - kaleidoscopecookery:sashimi|minecraft:cod|minecraft:salmon|minecraft:tropical_fish
+      - kaleidoscopecookery:sashimi|minecraft:cod|minecraft:salmon|minecraft:tropical_fish
+      - kaleidoscope_nether:soul_pepper|kaleidoscopecookery:green_chili|kaleidoscopecookery:red_chili
+      - kaleidoscope_nether:soul_pepper|kaleidoscopecookery:green_chili|kaleidoscopecookery:red_chili
+      - minecraft:blaze_powder|minecraft:magma_cream
+      - minecraft:blaze_powder|minecraft:magma_cream
+    carrier: minecraft:bowl
+    cooking_time: 300
+    stir_fry_count: 4
+  kaleidoscope_nether:imported/kaleidoscope_nether/pot/ghast_kabob_1:
+    result: kaleidoscope_nether:ghast_kabob
+    count: 1
+    ingredients:
+      - minecraft:ghast_tear
+      - kaleidoscope_nether:ghast_tentacle
+    carrier: minecraft:stick
+    cooking_time: 300
+    stir_fry_count: 3
+  kaleidoscope_nether:imported/kaleidoscope_nether/pot/ghast_kabob_2:
+    result: kaleidoscope_nether:ghast_kabob
+    count: 2
+    ingredients:
+      - minecraft:ghast_tear
+      - kaleidoscope_nether:ghast_tentacle
+      - kaleidoscope_nether:ghast_tentacle
+    carrier: minecraft:stick
+    cooking_time: 300
+    stir_fry_count: 3
+  kaleidoscope_nether:imported/kaleidoscope_nether/pot/ghast_kabob_3:
+    result: kaleidoscope_nether:ghast_kabob
+    count: 3
+    ingredients:
+      - minecraft:ghast_tear
+      - kaleidoscope_nether:ghast_tentacle
+      - kaleidoscope_nether:ghast_tentacle
+      - kaleidoscope_nether:ghast_tentacle
+    carrier: minecraft:stick
+    cooking_time: 300
+    stir_fry_count: 3
+  kaleidoscope_nether:imported/kaleidoscope_nether/pot/ghast_pasta:
+    result: kaleidoscope_nether:ghast_pasta
+    count: 1
+    ingredients:
+      - kaleidoscope_nether:ghast_tentacle
+      - kaleidoscope_nether:ghast_tentacle
+      - kaleidoscopecookery:raw_noodles
+      - kaleidoscopecookery:raw_noodles
+      - minecraft:ghast_tear
+    carrier: minecraft:bowl
+    cooking_time: 350
+    stir_fry_count: 4
+  kaleidoscope_nether:imported/kaleidoscope_nether/pot/ghast_pudding:
+    result: kaleidoscope_nether:ghast_pudding
+    count: 1
+    ingredients:
+      - kaleidoscope_nether:ghast_tentacle|minecraft:ghast_tear
+      - kaleidoscope_nether:ghast_tentacle|minecraft:ghast_tear
+      - kaleidoscope_nether:ghast_tentacle|minecraft:ghast_tear
+      - minecraft:sugar
+      - minecraft:sugar
+      - minecraft:sugar
+    carrier: minecraft:bowl
+    cooking_time: 400
+    stir_fry_count: 3
+  kaleidoscope_nether:imported/kaleidoscope_nether/pot/gilded_barbaric_roast:
+    result: kaleidoscope_nether:gilded_barbaric_roast
+    count: 1
+    ingredients:
+      - kaleidoscope_nether:gilded_fragment
+      - kaleidoscope_nether:gilded_fragment
+      - minecraft:blaze_powder|minecraft:magma_cream
+      - minecraft:blaze_powder|minecraft:magma_cream
+      - kaleidoscope_nether:ham|kaleidoscope_nether:ham_slice|kaleidoscope_nether:raw_piglin_meat|kaleidoscope_nether:raw_strider_meat|kaleidoscopecookery:raw_cow_offal|kaleidoscopecookery:raw_cut_small_meats|kaleidoscopecookery:raw_donkey_meat|kaleidoscopecookery:raw_lamb_chops|kaleidoscopecookery:raw_pork_belly|minecraft:beef|minecraft:chicken|minecraft:mutton|minecraft:porkchop|minecraft:rabbit
+      - kaleidoscope_nether:ham|kaleidoscope_nether:ham_slice|kaleidoscope_nether:raw_piglin_meat|kaleidoscope_nether:raw_strider_meat|kaleidoscopecookery:raw_cow_offal|kaleidoscopecookery:raw_cut_small_meats|kaleidoscopecookery:raw_donkey_meat|kaleidoscopecookery:raw_lamb_chops|kaleidoscopecookery:raw_pork_belly|minecraft:beef|minecraft:chicken|minecraft:mutton|minecraft:porkchop|minecraft:rabbit
+      - kaleidoscope_nether:ham|kaleidoscope_nether:ham_slice|kaleidoscope_nether:raw_piglin_meat|kaleidoscope_nether:raw_strider_meat|kaleidoscopecookery:raw_cow_offal|kaleidoscopecookery:raw_cut_small_meats|kaleidoscopecookery:raw_donkey_meat|kaleidoscopecookery:raw_lamb_chops|kaleidoscopecookery:raw_pork_belly|minecraft:beef|minecraft:chicken|minecraft:mutton|minecraft:porkchop|minecraft:rabbit
+      - kaleidoscope_nether:ham|kaleidoscope_nether:ham_slice|kaleidoscope_nether:raw_piglin_meat|kaleidoscope_nether:raw_strider_meat|kaleidoscopecookery:raw_cow_offal|kaleidoscopecookery:raw_cut_small_meats|kaleidoscopecookery:raw_donkey_meat|kaleidoscopecookery:raw_lamb_chops|kaleidoscopecookery:raw_pork_belly|minecraft:beef|minecraft:chicken|minecraft:mutton|minecraft:porkchop|minecraft:rabbit
+      - kaleidoscope_nether:ham|kaleidoscope_nether:ham_slice|kaleidoscope_nether:raw_piglin_meat|kaleidoscope_nether:raw_strider_meat|kaleidoscopecookery:raw_cow_offal|kaleidoscopecookery:raw_cut_small_meats|kaleidoscopecookery:raw_donkey_meat|kaleidoscopecookery:raw_lamb_chops|kaleidoscopecookery:raw_pork_belly|minecraft:beef|minecraft:chicken|minecraft:mutton|minecraft:porkchop|minecraft:rabbit
+    carrier: minecraft:bowl
+    cooking_time: 650
+    stir_fry_count: 6
+  kaleidoscope_nether:imported/kaleidoscope_nether/pot/ham_yogurt:
+    result: kaleidoscope_nether:ham_yogurt
+    count: 1
+    ingredients:
+      - kaleidoscopecookery:flour
+      - kaleidoscopecookery:flour
+      - kaleidoscopecookery:flour
+      - kaleidoscope_nether:ham|kaleidoscope_nether:ham_slice
+      - kaleidoscope_nether:ham|kaleidoscope_nether:ham_slice
+      - kaleidoscope_nether:ham|kaleidoscope_nether:ham_slice
+    carrier: minecraft:bowl
+    cooking_time: 350
+    stir_fry_count: 3
+  kaleidoscope_nether:imported/kaleidoscope_nether/pot/hoglin_tusk_braised_meat:
+    result: kaleidoscope_nether:hoglin_tusk_braised_meat
+    count: 1
+    ingredients:
+      - kaleidoscope_nether:ham|kaleidoscope_nether:ham_slice
+      - kaleidoscope_nether:ham|kaleidoscope_nether:ham_slice
+      - kaleidoscope_nether:ham|kaleidoscope_nether:ham_slice
+      - kaleidoscopecookery:lettuce
+      - kaleidoscopecookery:lettuce
+    carrier: kaleidoscope_nether:hoglin_tusk
+    cooking_time: 650
+    stir_fry_count: 6
+  kaleidoscope_nether:imported/kaleidoscope_nether/pot/lava_jelly:
+    result: kaleidoscope_nether:lava_jelly
+    count: 1
+    ingredients:
+      - minecraft:magma_block
+      - minecraft:magma_block
+      - minecraft:magma_block
+      - minecraft:sugar
+      - minecraft:sugar
+      - minecraft:sugar
+    carrier: minecraft:bowl
+    cooking_time: 400
+    stir_fry_count: 3
+  kaleidoscope_nether:imported/kaleidoscope_nether/pot/lava_roasted_chicken:
+    result: kaleidoscope_nether:lava_roasted_chicken
+    count: 1
+    ingredients:
+      - minecraft:chicken
+      - minecraft:blaze_powder|minecraft:magma_cream
+      - minecraft:blaze_powder|minecraft:magma_cream
+      - minecraft:magma_block
+      - minecraft:magma_block
+      - minecraft:magma_block
+    carrier: minecraft:air
+    cooking_time: 500
+    stir_fry_count: 5
+  kaleidoscope_nether:imported/kaleidoscope_nether/pot/magma_cream_pudding:
+    result: kaleidoscope_nether:magma_cream_pudding
+    count: 1
+    ingredients:
+      - minecraft:magma_cream
+      - minecraft:magma_cream
+      - minecraft:magma_cream
+      - minecraft:sugar
+      - minecraft:sugar
+      - minecraft:sugar
+    carrier: minecraft:bowl
+    cooking_time: 400
+    stir_fry_count: 3
+  kaleidoscope_nether:imported/kaleidoscope_nether/pot/mapo_tofu:
+    result: kaleidoscope_nether:mapo_tofu
+    count: 1
+    ingredients:
+      - minecraft:rotten_flesh
+      - minecraft:rotten_flesh
+      - kaleidoscopecookery:flour
+      - kaleidoscopecookery:flour
+      - kaleidoscope_nether:soul_pepper|kaleidoscopecookery:green_chili|kaleidoscopecookery:red_chili
+      - kaleidoscope_nether:soul_pepper|kaleidoscopecookery:green_chili|kaleidoscopecookery:red_chili
+    carrier: minecraft:bowl
+    cooking_time: 300
+    stir_fry_count: 4
+  kaleidoscope_nether:imported/kaleidoscope_nether/pot/nether_caterpillar_sashimi:
+    result: kaleidoscope_nether:nether_caterpillar_sashimi
+    count: 1
+    ingredients:
+      - kaleidoscopecookery:sashimi|minecraft:tropical_fish
+      - kaleidoscopecookery:sashimi|minecraft:tropical_fish
+      - kaleidoscopecookery:sashimi|minecraft:tropical_fish
+      - kaleidoscopecookery:sashimi|minecraft:tropical_fish
+      - minecraft:nether_wart
+      - minecraft:nether_wart
+      - minecraft:nether_wart
+      - minecraft:nether_wart
+      - kaleidoscope_nether:nether_caterpillar
+    carrier: minecraft:bowl
+    cooking_time: 300
+    stir_fry_count: 3
+  kaleidoscope_nether:imported/kaleidoscope_nether/pot/nether_fries_platter:
+    result: kaleidoscope_nether:nether_fries_platter
+    count: 1
+    ingredients:
+      - minecraft:blaze_rod
+      - minecraft:blaze_rod
+      - minecraft:blaze_powder|minecraft:magma_cream
+      - minecraft:blaze_powder|minecraft:magma_cream
+      - minecraft:blaze_powder|minecraft:magma_cream
+      - kaleidoscope_nether:soul_pepper
+      - kaleidoscope_nether:soul_pepper
+      - minecraft:soul_sand|minecraft:soul_soil
+      - minecraft:soul_sand|minecraft:soul_soil
+    carrier: minecraft:bowl
+    cooking_time: 400
+    stir_fry_count: 3
+  kaleidoscope_nether:imported/kaleidoscope_nether/pot/oil_from_ghast_hide_1:
+    result: kaleidoscopecookery:oil
+    count: 3
+    ingredients:
+      - kaleidoscope_nether:ghast_hide
+    carrier: minecraft:air
+    cooking_time: 200
+    stir_fry_count: 5
+  kaleidoscope_nether:imported/kaleidoscope_nether/pot/oil_from_ghast_hide_2:
+    result: kaleidoscopecookery:oil
+    count: 6
+    ingredients:
+      - kaleidoscope_nether:ghast_hide
+      - kaleidoscope_nether:ghast_hide
+    carrier: minecraft:air
+    cooking_time: 200
+    stir_fry_count: 5
+  kaleidoscope_nether:imported/kaleidoscope_nether/pot/oil_from_ghast_hide_3:
+    result: kaleidoscopecookery:oil
+    count: 9
+    ingredients:
+      - kaleidoscope_nether:ghast_hide
+      - kaleidoscope_nether:ghast_hide
+      - kaleidoscope_nether:ghast_hide
+    carrier: minecraft:air
+    cooking_time: 200
+    stir_fry_count: 5
+  kaleidoscope_nether:imported/kaleidoscope_nether/pot/oil_from_hoglin_hide_1:
+    result: kaleidoscopecookery:oil
+    count: 4
+    ingredients:
+      - kaleidoscope_nether:hoglin_hide
+    carrier: minecraft:air
+    cooking_time: 200
+    stir_fry_count: 5
+  kaleidoscope_nether:imported/kaleidoscope_nether/pot/oil_from_hoglin_hide_2:
+    result: kaleidoscopecookery:oil
+    count: 8
+    ingredients:
+      - kaleidoscope_nether:hoglin_hide
+      - kaleidoscope_nether:hoglin_hide
+    carrier: minecraft:air
+    cooking_time: 200
+    stir_fry_count: 5
+  kaleidoscope_nether:imported/kaleidoscope_nether/pot/oil_from_hoglin_hide_3:
+    result: kaleidoscopecookery:oil
+    count: 12
+    ingredients:
+      - kaleidoscope_nether:hoglin_hide
+      - kaleidoscope_nether:hoglin_hide
+      - kaleidoscope_nether:hoglin_hide
+    carrier: minecraft:air
+    cooking_time: 200
+    stir_fry_count: 5
+  kaleidoscope_nether:imported/kaleidoscope_nether/pot/poisonous_ghast_roast_1:
+    result: kaleidoscope_nether:poisonous_ghast_roast
+    count: 1
+    ingredients:
+      - kaleidoscope_nether:ghast_tentacle|minecraft:ghast_tear
+      - kaleidoscope_nether:ghast_tentacle
+      - kaleidoscope_nether:poisonous_fruit
+    carrier: minecraft:bowl
+    cooking_time: 400
+    stir_fry_count: 3
+  kaleidoscope_nether:imported/kaleidoscope_nether/pot/poisonous_ghast_roast_2:
+    result: kaleidoscope_nether:poisonous_ghast_roast
+    count: 2
+    ingredients:
+      - kaleidoscope_nether:ghast_tentacle|minecraft:ghast_tear
+      - kaleidoscope_nether:ghast_tentacle|minecraft:ghast_tear
+      - kaleidoscope_nether:ghast_tentacle
+      - kaleidoscope_nether:ghast_tentacle
+      - kaleidoscope_nether:poisonous_fruit
+      - kaleidoscope_nether:poisonous_fruit
+    carrier: minecraft:bowl
+    cooking_time: 400
+    stir_fry_count: 3
+  kaleidoscope_nether:imported/kaleidoscope_nether/pot/poisonous_ghast_roast_3:
+    result: kaleidoscope_nether:poisonous_ghast_roast
+    count: 3
+    ingredients:
+      - kaleidoscope_nether:ghast_tentacle|minecraft:ghast_tear
+      - kaleidoscope_nether:ghast_tentacle|minecraft:ghast_tear
+      - kaleidoscope_nether:ghast_tentacle|minecraft:ghast_tear
+      - kaleidoscope_nether:ghast_tentacle
+      - kaleidoscope_nether:ghast_tentacle
+      - kaleidoscope_nether:ghast_tentacle
+      - kaleidoscope_nether:poisonous_fruit
+      - kaleidoscope_nether:poisonous_fruit
+      - kaleidoscope_nether:poisonous_fruit
+    carrier: minecraft:bowl
+    cooking_time: 400
+    stir_fry_count: 3
+  kaleidoscope_nether:imported/kaleidoscope_nether/pot/soul_lamb_chop:
+    result: kaleidoscope_nether:soul_lamb_chop
+    count: 1
+    ingredients:
+      - kaleidoscopecookery:raw_lamb_chops|minecraft:mutton
+      - kaleidoscopecookery:raw_lamb_chops|minecraft:mutton
+      - kaleidoscopecookery:raw_lamb_chops|minecraft:mutton
+      - kaleidoscope_nether:soul_pepper
+      - kaleidoscope_nether:soul_pepper
+      - kaleidoscope_nether:soul_pepper
+    carrier: minecraft:bowl
+    cooking_time: 450
+    stir_fry_count: 4
+  kaleidoscope_nether:imported/kaleidoscope_nether/pot/soul_return_rice:
+    result: kaleidoscope_nether:soul_return_rice
+    count: 1
+    ingredients:
+      - kaleidoscope_nether:soul_pepper
+      - kaleidoscope_nether:soul_pepper
+      - kaleidoscope_nether:soul_pepper
+      - minecraft:soul_sand|minecraft:soul_soil
+      - minecraft:soul_sand|minecraft:soul_soil
+      - minecraft:soul_sand|minecraft:soul_soil
+    carrier: minecraft:bowl
+    cooking_time: 500
+    stir_fry_count: 3
+  kaleidoscope_nether:imported/kaleidoscope_nether/pot/soul_stir_fry_meat:
+    result: kaleidoscope_nether:soul_stir_fry_meat
+    count: 1
+    ingredients:
+      - kaleidoscope_nether:ham|kaleidoscope_nether:ham_slice|kaleidoscope_nether:raw_piglin_meat|kaleidoscopecookery:raw_pork_belly|minecraft:porkchop
+      - kaleidoscope_nether:ham|kaleidoscope_nether:ham_slice|kaleidoscope_nether:raw_piglin_meat|kaleidoscopecookery:raw_pork_belly|minecraft:porkchop
+      - kaleidoscope_nether:ham|kaleidoscope_nether:ham_slice|kaleidoscope_nether:raw_piglin_meat|kaleidoscopecookery:raw_pork_belly|minecraft:porkchop
+      - kaleidoscope_nether:soul_pepper
+      - kaleidoscope_nether:soul_pepper
+      - kaleidoscope_nether:soul_pepper
+    carrier: minecraft:bowl
+    cooking_time: 300
+    stir_fry_count: 5
+  kaleidoscope_nether:imported/kaleidoscope_nether/pot/soul_stir_fry_meat_rice:
+    result: kaleidoscope_nether:soul_stir_fry_meat_rice
+    count: 1
+    ingredients:
+      - kaleidoscope_nether:ham|kaleidoscope_nether:ham_slice|kaleidoscope_nether:raw_piglin_meat|kaleidoscopecookery:raw_pork_belly|minecraft:porkchop
+      - kaleidoscope_nether:ham|kaleidoscope_nether:ham_slice|kaleidoscope_nether:raw_piglin_meat|kaleidoscopecookery:raw_pork_belly|minecraft:porkchop
+      - kaleidoscope_nether:soul_pepper
+      - kaleidoscope_nether:soul_pepper
+      - kaleidoscope_nether:soul_pepper
+    carrier: kaleidoscopecookery:cooked_rice
+    carrier_tag: c:foods/cooked_rice
+    cooking_time: 300
+    stir_fry_count: 5
+  kaleidoscope_nether:imported/kaleidoscope_nether/pot/soul_strider_kabob_1:
+    result: kaleidoscope_nether:soul_strider_kabob
+    count: 1
+    ingredients:
+      - kaleidoscope_nether:soul_pepper
+      - kaleidoscope_nether:raw_strider_meat
+    carrier: minecraft:stick
+    cooking_time: 300
+    stir_fry_count: 3
+  kaleidoscope_nether:imported/kaleidoscope_nether/pot/soul_strider_kabob_2:
+    result: kaleidoscope_nether:soul_strider_kabob
+    count: 2
+    ingredients:
+      - kaleidoscope_nether:soul_pepper
+      - kaleidoscope_nether:raw_strider_meat
+      - kaleidoscope_nether:raw_strider_meat
+    carrier: minecraft:stick
+    cooking_time: 300
+    stir_fry_count: 3
+  kaleidoscope_nether:imported/kaleidoscope_nether/pot/soul_strider_kabob_3:
+    result: kaleidoscope_nether:soul_strider_kabob
+    count: 3
+    ingredients:
+      - kaleidoscope_nether:soul_pepper
+      - kaleidoscope_nether:raw_strider_meat
+      - kaleidoscope_nether:raw_strider_meat
+      - kaleidoscope_nether:raw_strider_meat
+    carrier: minecraft:stick
+    cooking_time: 300
+    stir_fry_count: 3
+  kaleidoscope_nether:imported/kaleidoscope_nether/pot/star_ghast_pasta:
+    result: kaleidoscope_nether:star_ghast_pasta
+    count: 1
+    ingredients:
+      - kaleidoscope_nether:ghast_tentacle
+      - kaleidoscope_nether:ghast_tentacle
+      - kaleidoscopecookery:raw_noodles
+      - kaleidoscopecookery:raw_noodles
+      - kaleidoscope_nether:star_dust
+    carrier: minecraft:bowl
+    cooking_time: 450
+    stir_fry_count: 5
+  kaleidoscope_nether:imported/kaleidoscope_nether/pot/strider_nether_wart_stew:
+    result: kaleidoscope_nether:strider_nether_wart_stew
+    count: 1
+    ingredients:
+      - kaleidoscope_nether:raw_strider_meat
+      - kaleidoscope_nether:raw_strider_meat
+      - minecraft:string
+      - minecraft:string
+      - minecraft:nether_wart
+      - minecraft:nether_wart
+      - minecraft:nether_wart
+    carrier: minecraft:bowl
+    cooking_time: 300
+    stir_fry_count: 3
+  kaleidoscope_nether:imported/kaleidoscope_nether/pot/strider_shell_stir_fry:
+    result: kaleidoscope_nether:strider_shell_stir_fry
+    count: 1
+    ingredients:
+      - kaleidoscope_nether:strider_rock_shell
+      - kaleidoscope_nether:raw_strider_meat
+      - kaleidoscope_nether:raw_strider_meat
+      - kaleidoscope_nether:raw_strider_meat
+      - kaleidoscope_nether:soul_pepper|kaleidoscopecookery:green_chili|kaleidoscopecookery:red_chili
+      - kaleidoscope_nether:soul_pepper|kaleidoscopecookery:green_chili|kaleidoscopecookery:red_chili
+    carrier: minecraft:bowl
+    cooking_time: 550
+    stir_fry_count: 5
+  kaleidoscope_nether:imported/kaleidoscope_nether/pot/warped_hoglin_tenderloin_stew:
+    result: kaleidoscope_nether:warped_hoglin_tenderloin_stew
+    count: 1
+    ingredients:
+      - minecraft:rotten_flesh
+      - minecraft:rotten_flesh
+      - minecraft:rotten_flesh
+      - kaleidoscope_nether:warped_fruit|minecraft:warped_fungus
+      - kaleidoscope_nether:warped_fruit|minecraft:warped_fungus
+      - kaleidoscope_nether:warped_fruit|minecraft:warped_fungus
+    carrier: minecraft:bowl
+    cooking_time: 300
+    stir_fry_count: 5
+  kaleidoscope_nether:imported/kaleidoscope_nether/pot/warped_kabob_1:
+    result: kaleidoscope_nether:warped_kabob
+    count: 1
+    ingredients:
+      - kaleidoscope_nether:warped_fruit
+      - minecraft:warped_fungus
+    carrier: minecraft:stick
+    cooking_time: 300
+    stir_fry_count: 3
+  kaleidoscope_nether:imported/kaleidoscope_nether/pot/warped_kabob_2:
+    result: kaleidoscope_nether:warped_kabob
+    count: 2
+    ingredients:
+      - kaleidoscope_nether:warped_fruit
+      - kaleidoscope_nether:warped_fruit
+      - minecraft:warped_fungus
+      - minecraft:warped_fungus
+    carrier: minecraft:stick
+    cooking_time: 300
+    stir_fry_count: 3
+  kaleidoscope_nether:imported/kaleidoscope_nether/pot/warped_kabob_3:
+    result: kaleidoscope_nether:warped_kabob
+    count: 3
+    ingredients:
+      - kaleidoscope_nether:warped_fruit
+      - kaleidoscope_nether:warped_fruit
+      - kaleidoscope_nether:warped_fruit
+      - minecraft:warped_fungus
+      - minecraft:warped_fungus
+      - minecraft:warped_fungus
+    carrier: minecraft:stick
+    cooking_time: 300
+    stir_fry_count: 3
+  kaleidoscope_nether:imported/kaleidoscope_nether/pot/warped_salad:
+    result: kaleidoscope_nether:warped_salad
+    count: 1
+    ingredients:
+      - kaleidoscope_nether:warped_fruit
+      - kaleidoscope_nether:warped_fruit
+      - minecraft:warped_fungus
+      - minecraft:warped_fungus
+      - minecraft:twisting_vines|minecraft:warped_roots
+      - minecraft:twisting_vines|minecraft:warped_roots
+    carrier: minecraft:bowl
+    cooking_time: 300
+    stir_fry_count: 3
+stock_exact_foods:
+  kaleidoscope_nether:imported/kaleidoscope_nether/stockpot/blaze_soup:
+    result: kaleidoscope_nether:blaze_soup
+    count: 3
+    ingredients:
+      - minecraft:blaze_powder
+      - minecraft:blaze_powder
+      - minecraft:blaze_powder
+      - kaleidoscopecookery:tomato
+      - kaleidoscopecookery:tomato
+      - minecraft:potato
+      - minecraft:potato
+    carrier: minecraft:bowl
+    cooking_time: 300
+    liquid:
+      - minecraft:lava_bucket
+  kaleidoscope_nether:imported/kaleidoscope_nether/stockpot/chongqing_noodles:
+    result: kaleidoscope_nether:chongqing_noodles
+    count: 3
+    ingredients:
+      - kaleidoscope_nether:ham|kaleidoscope_nether:ham_slice|kaleidoscope_nether:raw_piglin_meat|kaleidoscopecookery:raw_pork_belly|minecraft:porkchop
+      - kaleidoscope_nether:ham|kaleidoscope_nether:ham_slice|kaleidoscope_nether:raw_piglin_meat|kaleidoscopecookery:raw_pork_belly|minecraft:porkchop
+      - kaleidoscopecookery:green_chili|kaleidoscopecookery:red_chili
+      - kaleidoscopecookery:green_chili|kaleidoscopecookery:red_chili
+      - kaleidoscopecookery:lettuce
+      - kaleidoscopecookery:raw_noodles
+      - kaleidoscopecookery:raw_noodles
+      - kaleidoscopecookery:raw_noodles
+    carrier: minecraft:bowl
+    cooking_time: 300
+    liquid:
+      - minecraft:water_bucket
+  kaleidoscope_nether:imported/kaleidoscope_nether/stockpot/forgetfulness_soup:
+    result: kaleidoscope_nether:forgetfulness_soup
+    count: 1
+    ingredients:
+      - minecraft:ghast_tear
+    carrier: minecraft:bowl
+    cooking_time: 300
+    liquid:
+      - minecraft:water_bucket
+  kaleidoscope_nether:imported/kaleidoscope_nether/stockpot/luosifen:
+    result: kaleidoscope_nether:luosifen
+    count: 3
+    ingredients:
+      - minecraft:nautilus_shell
+      - minecraft:bamboo
+      - kaleidoscope_nether:soul_pepper|kaleidoscopecookery:green_chili|kaleidoscopecookery:red_chili
+      - kaleidoscope_nether:soul_pepper|kaleidoscopecookery:green_chili|kaleidoscopecookery:red_chili
+      - kaleidoscopecookery:lettuce
+      - kaleidoscopecookery:raw_noodles
+      - kaleidoscopecookery:raw_noodles
+      - kaleidoscopecookery:raw_noodles
+    carrier: minecraft:bowl
+    cooking_time: 300
+    liquid:
+      - minecraft:water_bucket
+  kaleidoscope_nether:imported/kaleidoscope_nether/stockpot/magma_cream_soup:
+    result: kaleidoscope_nether:magma_cream_soup
+    count: 3
+    ingredients:
+      - minecraft:magma_cream
+      - minecraft:magma_cream
+      - minecraft:magma_cream
+      - minecraft:carrot
+      - minecraft:carrot
+      - minecraft:potato
+      - minecraft:potato
+    carrier: minecraft:bowl
+    cooking_time: 300
+    liquid:
+      - minecraft:water_bucket
+  kaleidoscope_nether:imported/kaleidoscope_nether/stockpot/pepper_pork_belly_chicken_soup:
+    result: kaleidoscope_nether:pepper_pork_belly_chicken_soup
+    count: 1
+    ingredients:
+      - kaleidoscope_nether:soul_pepper|kaleidoscopecookery:green_chili|kaleidoscopecookery:red_chili
+      - kaleidoscope_nether:soul_pepper|kaleidoscopecookery:green_chili|kaleidoscopecookery:red_chili
+      - kaleidoscopecookery:raw_pork_belly
+      - kaleidoscopecookery:raw_pork_belly
+      - kaleidoscopecookery:raw_pork_belly
+      - minecraft:chicken
+      - minecraft:glow_lichen|minecraft:hanging_roots|minecraft:twisting_vines|minecraft:vine|minecraft:weeping_vines
+      - minecraft:glow_lichen|minecraft:hanging_roots|minecraft:twisting_vines|minecraft:vine|minecraft:weeping_vines
+    carrier: minecraft:flower_pot
+    cooking_time: 300
+    liquid:
+      - minecraft:water_bucket
+  kaleidoscope_nether:imported/kaleidoscope_nether/stockpot/poisonous_soup:
+    result: kaleidoscope_nether:poisonous_soup
+    count: 3
+    ingredients:
+      - kaleidoscope_nether:poisonous_fruit
+      - kaleidoscope_nether:poisonous_fruit
+      - kaleidoscope_nether:poisonous_fruit
+      - kaleidoscope_nether:soul_pepper|kaleidoscopecookery:green_chili|kaleidoscopecookery:red_chili
+      - kaleidoscope_nether:soul_pepper|kaleidoscopecookery:green_chili|kaleidoscopecookery:red_chili
+      - kaleidoscope_nether:soul_pepper|kaleidoscopecookery:green_chili|kaleidoscopecookery:red_chili
+    carrier: minecraft:bowl
+    cooking_time: 300
+    liquid:
+      - minecraft:water_bucket
+  kaleidoscope_nether:imported/kaleidoscope_nether/stockpot/soul_soup:
+    result: kaleidoscope_nether:soul_soup
+    count: 3
+    ingredients:
+      - kaleidoscope_nether:soul_pepper
+      - kaleidoscope_nether:soul_pepper
+      - kaleidoscope_nether:soul_pepper
+      - kaleidoscopecookery:lettuce
+      - kaleidoscopecookery:lettuce
+      - minecraft:carrot
+      - minecraft:carrot
+    carrier: minecraft:bowl
+    cooking_time: 300
+    liquid:
+      - minecraft:water_bucket
+  kaleidoscope_nether:imported/kaleidoscope_nether/stockpot/spicy_hoglin_ramen:
+    result: kaleidoscope_nether:spicy_hoglin_ramen
+    count: 3
+    ingredients:
+      - kaleidoscope_nether:ham|kaleidoscope_nether:ham_slice
+      - kaleidoscope_nether:ham|kaleidoscope_nether:ham_slice
+      - minecraft:blaze_powder|minecraft:magma_cream
+      - kaleidoscope_nether:soul_pepper|kaleidoscopecookery:green_chili|kaleidoscopecookery:red_chili
+      - kaleidoscope_nether:soul_pepper|kaleidoscopecookery:green_chili|kaleidoscopecookery:red_chili
+      - kaleidoscopecookery:raw_noodles
+      - kaleidoscopecookery:raw_noodles
+      - kaleidoscopecookery:raw_noodles
+    carrier: minecraft:bowl
+    cooking_time: 300
+    liquid:
+      - minecraft:water_bucket
+  kaleidoscope_nether:imported/kaleidoscope_nether/stockpot/star_stew:
+    result: kaleidoscope_nether:star_stew
+    count: 1
+    ingredients:
+      - kaleidoscopecookery:tomato
+      - kaleidoscopecookery:tomato
+      - kaleidoscopecookery:lettuce
+      - kaleidoscopecookery:lettuce
+      - minecraft:blaze_powder|minecraft:magma_cream
+      - minecraft:blaze_powder|minecraft:magma_cream
+      - kaleidoscope_nether:star_dust
+    carrier: minecraft:bowl
+    cooking_time: 300
+    liquid:
+      - minecraft:water_bucket
+  kaleidoscope_nether:imported/kaleidoscope_nether/stockpot/wither_bone_soup:
+    result: kaleidoscope_nether:wither_bone_soup
+    count: 3
+    ingredients:
+      - kaleidoscope_nether:wither_rib|minecraft:wither_skeleton_skull
+      - kaleidoscope_nether:wither_rib|minecraft:wither_skeleton_skull
+      - kaleidoscope_nether:wither_rib|minecraft:wither_skeleton_skull
+      - minecraft:coal
+      - minecraft:coal
+      - minecraft:coal
+    carrier: minecraft:bowl
+    cooking_time: 300
+    liquid:
+      - minecraft:lava_bucket
+conditional_exact_foods:
+  kaleidoscope_nether:imported/kaleidoscope_nether/pot/crimson_magma_stew:
+    cook: pot
+    result: kaleidoscope_nether:crimson_magma_stew
+    count: 1
+    ingredients:
+      - '#c:foods/raw_beef|kaleidoscope_grilling:beef_chunks|kaleidoscopecookery:raw_cow_offal|minecraft:beef'
+      - '#c:foods/raw_beef|kaleidoscope_grilling:beef_chunks|kaleidoscopecookery:raw_cow_offal|minecraft:beef'
+      - minecraft:crimson_fungus
+      - minecraft:crimson_fungus
+      - minecraft:magma_cream
+      - minecraft:magma_cream
+    carrier: minecraft:bowl
+    cooking_time: 350
+    stir_fry_count: 4
+  kaleidoscope_nether:imported/kaleidoscope_nether/pot/golden_kabob:
+    cook: pot
+    result: kaleidoscope_nether:golden_kabob
+    count: 1
+    ingredients:
+      - minecraft:gold_block
+      - '#c:foods/raw_beef|kaleidoscope_grilling:beef_chunks|kaleidoscopecookery:raw_cow_offal|minecraft:beef'
+    carrier: minecraft:stick
+    cooking_time: 300
+    stir_fry_count: 3
+  kaleidoscope_nether:imported/kaleidoscope_nether/pot/golden_roast:
+    cook: pot
+    result: kaleidoscope_nether:golden_roast
+    count: 1
+    ingredients:
+      - '#c:foods/raw_beef|kaleidoscope_grilling:beef_chunks|kaleidoscopecookery:raw_cow_offal|minecraft:beef'
+      - '#c:foods/raw_beef|kaleidoscope_grilling:beef_chunks|kaleidoscopecookery:raw_cow_offal|minecraft:beef'
+      - minecraft:blaze_powder|minecraft:magma_cream
+      - minecraft:blaze_powder|minecraft:magma_cream
+      - minecraft:gold_block
+      - minecraft:gold_block
+    carrier: minecraft:bowl
+    cooking_time: 550
+    stir_fry_count: 5
+  kaleidoscope_nether:imported/kaleidoscope_nether/pot/magma_cream_stir_fry:
+    cook: pot
+    result: kaleidoscope_nether:magma_cream_stir_fry
+    count: 1
+    ingredients:
+      - '#c:foods/raw_beef|kaleidoscope_grilling:beef_chunks|kaleidoscopecookery:raw_cow_offal|minecraft:beef'
+      - '#c:foods/raw_beef|kaleidoscope_grilling:beef_chunks|kaleidoscopecookery:raw_cow_offal|minecraft:beef'
+      - '#c:foods/raw_beef|kaleidoscope_grilling:beef_chunks|kaleidoscopecookery:raw_cow_offal|minecraft:beef'
+      - minecraft:magma_cream
+      - minecraft:magma_cream
+      - minecraft:magma_cream
+    carrier: minecraft:bowl
+    cooking_time: 300
+    stir_fry_count: 5
+  kaleidoscope_nether:imported/kaleidoscope_nether/pot/magma_cream_stir_fry_rice:
+    cook: pot
+    result: kaleidoscope_nether:magma_cream_stir_fry_rice
+    count: 1
+    ingredients:
+      - '#c:foods/raw_beef|kaleidoscope_grilling:beef_chunks|kaleidoscopecookery:raw_cow_offal|minecraft:beef'
+      - '#c:foods/raw_beef|kaleidoscope_grilling:beef_chunks|kaleidoscopecookery:raw_cow_offal|minecraft:beef'
+      - minecraft:magma_cream
+      - minecraft:magma_cream
+      - minecraft:magma_cream
+    carrier: kaleidoscopecookery:cooked_rice
+    carrier_tag: c:foods/cooked_rice
+    cooking_time: 300
+    stir_fry_count: 5
+  kaleidoscope_nether:imported/kaleidoscope_nether/pot/roujiamo_1:
+    cook: pot
+    result: kaleidoscope_nether:roujiamo
+    count: 1
+    ingredients:
+      - kaleidoscopecookery:raw_dough
+      - '#c:raw_meats|kaleidoscope_grilling:beef_chunks|kaleidoscope_grilling:chicken_skin|kaleidoscope_grilling:chicken_wing|kaleidoscope_nether:ham|kaleidoscope_nether:ham_slice|kaleidoscope_nether:raw_piglin_meat|kaleidoscope_nether:raw_strider_meat|kaleidoscopecookery:raw_cow_offal|kaleidoscopecookery:raw_cut_small_meats|kaleidoscopecookery:raw_lamb_chops|kaleidoscopecookery:raw_pork_belly|kaleidoscopecookery:sashimi|minecraft:beef|minecraft:chicken|minecraft:cod|minecraft:mutton|minecraft:porkchop|minecraft:salmon|minecraft:tropical_fish'
+      - kaleidoscopecookery:raw_dough
+    carrier: minecraft:air
+    cooking_time: 400
+    stir_fry_count: 5
+  kaleidoscope_nether:imported/kaleidoscope_nether/pot/roujiamo_2:
+    cook: pot
+    result: kaleidoscope_nether:roujiamo
+    count: 2
+    ingredients:
+      - kaleidoscopecookery:raw_dough
+      - kaleidoscopecookery:raw_dough
+      - '#c:raw_meats|kaleidoscope_grilling:beef_chunks|kaleidoscope_grilling:chicken_skin|kaleidoscope_grilling:chicken_wing|kaleidoscope_nether:ham|kaleidoscope_nether:ham_slice|kaleidoscope_nether:raw_piglin_meat|kaleidoscope_nether:raw_strider_meat|kaleidoscopecookery:raw_cow_offal|kaleidoscopecookery:raw_cut_small_meats|kaleidoscopecookery:raw_lamb_chops|kaleidoscopecookery:raw_pork_belly|kaleidoscopecookery:sashimi|minecraft:beef|minecraft:chicken|minecraft:cod|minecraft:mutton|minecraft:porkchop|minecraft:salmon|minecraft:tropical_fish'
+      - '#c:raw_meats|kaleidoscope_grilling:beef_chunks|kaleidoscope_grilling:chicken_skin|kaleidoscope_grilling:chicken_wing|kaleidoscope_nether:ham|kaleidoscope_nether:ham_slice|kaleidoscope_nether:raw_piglin_meat|kaleidoscope_nether:raw_strider_meat|kaleidoscopecookery:raw_cow_offal|kaleidoscopecookery:raw_cut_small_meats|kaleidoscopecookery:raw_lamb_chops|kaleidoscopecookery:raw_pork_belly|kaleidoscopecookery:sashimi|minecraft:beef|minecraft:chicken|minecraft:cod|minecraft:mutton|minecraft:porkchop|minecraft:salmon|minecraft:tropical_fish'
+      - kaleidoscopecookery:raw_dough
+      - kaleidoscopecookery:raw_dough
+    carrier: minecraft:air
+    cooking_time: 400
+    stir_fry_count: 5
+  kaleidoscope_nether:imported/kaleidoscope_nether/pot/roujiamo_3:
+    cook: pot
+    result: kaleidoscope_nether:roujiamo
+    count: 3
+    ingredients:
+      - kaleidoscopecookery:raw_dough
+      - kaleidoscopecookery:raw_dough
+      - kaleidoscopecookery:raw_dough
+      - '#c:raw_meats|kaleidoscope_grilling:beef_chunks|kaleidoscope_grilling:chicken_skin|kaleidoscope_grilling:chicken_wing|kaleidoscope_nether:ham|kaleidoscope_nether:ham_slice|kaleidoscope_nether:raw_piglin_meat|kaleidoscope_nether:raw_strider_meat|kaleidoscopecookery:raw_cow_offal|kaleidoscopecookery:raw_cut_small_meats|kaleidoscopecookery:raw_lamb_chops|kaleidoscopecookery:raw_pork_belly|kaleidoscopecookery:sashimi|minecraft:beef|minecraft:chicken|minecraft:cod|minecraft:mutton|minecraft:porkchop|minecraft:salmon|minecraft:tropical_fish'
+      - '#c:raw_meats|kaleidoscope_grilling:beef_chunks|kaleidoscope_grilling:chicken_skin|kaleidoscope_grilling:chicken_wing|kaleidoscope_nether:ham|kaleidoscope_nether:ham_slice|kaleidoscope_nether:raw_piglin_meat|kaleidoscope_nether:raw_strider_meat|kaleidoscopecookery:raw_cow_offal|kaleidoscopecookery:raw_cut_small_meats|kaleidoscopecookery:raw_lamb_chops|kaleidoscopecookery:raw_pork_belly|kaleidoscopecookery:sashimi|minecraft:beef|minecraft:chicken|minecraft:cod|minecraft:mutton|minecraft:porkchop|minecraft:salmon|minecraft:tropical_fish'
+      - '#c:raw_meats|kaleidoscope_grilling:beef_chunks|kaleidoscope_grilling:chicken_skin|kaleidoscope_grilling:chicken_wing|kaleidoscope_nether:ham|kaleidoscope_nether:ham_slice|kaleidoscope_nether:raw_piglin_meat|kaleidoscope_nether:raw_strider_meat|kaleidoscopecookery:raw_cow_offal|kaleidoscopecookery:raw_cut_small_meats|kaleidoscopecookery:raw_lamb_chops|kaleidoscopecookery:raw_pork_belly|kaleidoscopecookery:sashimi|minecraft:beef|minecraft:chicken|minecraft:cod|minecraft:mutton|minecraft:porkchop|minecraft:salmon|minecraft:tropical_fish'
+      - kaleidoscopecookery:raw_dough
+      - kaleidoscopecookery:raw_dough
+      - kaleidoscopecookery:raw_dough
+    carrier: minecraft:air
+    cooking_time: 400
+    stir_fry_count: 5
+  kaleidoscope_nether:imported/kaleidoscope_nether/pot/soul_glazed_roast:
+    cook: pot
+    result: kaleidoscope_nether:soul_glazed_roast
+    count: 1
+    ingredients:
+      - kaleidoscope_nether:soul_pepper
+      - kaleidoscope_nether:soul_pepper
+      - '#c:foods/raw_beef|kaleidoscope_grilling:beef_chunks|kaleidoscopecookery:raw_cow_offal|minecraft:beef'
+      - '#c:foods/raw_beef|kaleidoscope_grilling:beef_chunks|kaleidoscopecookery:raw_cow_offal|minecraft:beef'
+      - kaleidoscopecookery:tomato
+      - kaleidoscopecookery:tomato
+      - kaleidoscopecookery:lettuce
+    carrier: minecraft:bowl
+    cooking_time: 350
+    stir_fry_count: 4
+  kaleidoscope_nether:imported/kaleidoscope_nether/pot/soul_pepper_stir_fry_1:
+    cook: pot
+    result: kaleidoscope_nether:soul_pepper_stir_fry
+    count: 1
+    ingredients:
+      - '#c:foods/raw_beef|kaleidoscope_grilling:beef_chunks|kaleidoscopecookery:raw_cow_offal|minecraft:beef'
+      - kaleidoscopecookery:tomato
+      - kaleidoscope_nether:soul_pepper
+      - kaleidoscope_nether:soul_pepper
+    carrier: minecraft:bowl
+    cooking_time: 350
+    stir_fry_count: 4
+  kaleidoscope_nether:imported/kaleidoscope_nether/pot/soul_pepper_stir_fry_2:
+    cook: pot
+    result: kaleidoscope_nether:soul_pepper_stir_fry
+    count: 2
+    ingredients:
+      - '#c:foods/raw_beef|kaleidoscope_grilling:beef_chunks|kaleidoscopecookery:raw_cow_offal|minecraft:beef'
+      - '#c:foods/raw_beef|kaleidoscope_grilling:beef_chunks|kaleidoscopecookery:raw_cow_offal|minecraft:beef'
+      - kaleidoscopecookery:tomato
+      - kaleidoscopecookery:tomato
+      - kaleidoscopecookery:tomato
+      - kaleidoscope_nether:soul_pepper
+      - kaleidoscope_nether:soul_pepper
+      - kaleidoscope_nether:soul_pepper
+    carrier: minecraft:bowl
+    cooking_time: 350
+    stir_fry_count: 4
+  kaleidoscope_nether:imported/kaleidoscope_nether/pot/spicy_pot:
+    cook: pot
+    result: kaleidoscope_nether:spicy_pot
+    count: 1
+    ingredients:
+      - '#c:raw_meats|kaleidoscope_grilling:beef_chunks|kaleidoscope_grilling:chicken_skin|kaleidoscope_grilling:chicken_wing|kaleidoscope_nether:ham|kaleidoscope_nether:ham_slice|kaleidoscope_nether:raw_piglin_meat|kaleidoscope_nether:raw_strider_meat|kaleidoscopecookery:raw_cow_offal|kaleidoscopecookery:raw_cut_small_meats|kaleidoscopecookery:raw_lamb_chops|kaleidoscopecookery:raw_pork_belly|kaleidoscopecookery:sashimi|minecraft:beef|minecraft:chicken|minecraft:cod|minecraft:mutton|minecraft:porkchop|minecraft:salmon|minecraft:tropical_fish'
+      - '#c:raw_meats|kaleidoscope_grilling:beef_chunks|kaleidoscope_grilling:chicken_skin|kaleidoscope_grilling:chicken_wing|kaleidoscope_nether:ham|kaleidoscope_nether:ham_slice|kaleidoscope_nether:raw_piglin_meat|kaleidoscope_nether:raw_strider_meat|kaleidoscopecookery:raw_cow_offal|kaleidoscopecookery:raw_cut_small_meats|kaleidoscopecookery:raw_lamb_chops|kaleidoscopecookery:raw_pork_belly|kaleidoscopecookery:sashimi|minecraft:beef|minecraft:chicken|minecraft:cod|minecraft:mutton|minecraft:porkchop|minecraft:salmon|minecraft:tropical_fish'
+      - minecraft:beetroot|minecraft:carrot|minecraft:potato
+      - kaleidoscopecookery:lettuce
+      - kaleidoscope_nether:soul_pepper|kaleidoscopecookery:green_chili|kaleidoscopecookery:red_chili|minecraft:blaze_powder|minecraft:magma_cream
+      - kaleidoscope_nether:soul_pepper|kaleidoscopecookery:green_chili|kaleidoscopecookery:red_chili|minecraft:blaze_powder|minecraft:magma_cream
+    carrier: minecraft:bowl
+    cooking_time: 300
+    stir_fry_count: 5
+  kaleidoscope_nether:imported/kaleidoscope_nether/pot/spicy_pot_rice:
+    cook: pot
+    result: kaleidoscope_nether:spicy_pot_rice
+    count: 1
+    ingredients:
+      - '#c:raw_meats|kaleidoscope_grilling:beef_chunks|kaleidoscope_grilling:chicken_skin|kaleidoscope_grilling:chicken_wing|kaleidoscope_nether:ham|kaleidoscope_nether:ham_slice|kaleidoscope_nether:raw_piglin_meat|kaleidoscope_nether:raw_strider_meat|kaleidoscopecookery:raw_cow_offal|kaleidoscopecookery:raw_cut_small_meats|kaleidoscopecookery:raw_lamb_chops|kaleidoscopecookery:raw_pork_belly|kaleidoscopecookery:sashimi|minecraft:beef|minecraft:chicken|minecraft:cod|minecraft:mutton|minecraft:porkchop|minecraft:salmon|minecraft:tropical_fish'
+      - minecraft:beetroot|minecraft:carrot|minecraft:potato
+      - kaleidoscopecookery:lettuce
+      - kaleidoscope_nether:soul_pepper|kaleidoscopecookery:green_chili|kaleidoscopecookery:red_chili|minecraft:blaze_powder|minecraft:magma_cream
+      - kaleidoscope_nether:soul_pepper|kaleidoscopecookery:green_chili|kaleidoscopecookery:red_chili|minecraft:blaze_powder|minecraft:magma_cream
+    carrier: kaleidoscopecookery:cooked_rice
+    carrier_tag: c:foods/cooked_rice
+    cooking_time: 300
+    stir_fry_count: 5
+  kaleidoscope_nether:imported/kaleidoscope_nether/pot/star_stew_meat:
+    cook: pot
+    result: kaleidoscope_nether:star_stew_meat
+    count: 1
+    ingredients:
+      - '#c:foods/raw_beef|kaleidoscope_grilling:beef_chunks|kaleidoscopecookery:raw_cow_offal|minecraft:beef'
+      - '#c:foods/raw_beef|kaleidoscope_grilling:beef_chunks|kaleidoscopecookery:raw_cow_offal|minecraft:beef'
+      - '#c:foods/raw_beef|kaleidoscope_grilling:beef_chunks|kaleidoscopecookery:raw_cow_offal|minecraft:beef'
+      - kaleidoscope_nether:soul_pepper|kaleidoscopecookery:green_chili|kaleidoscopecookery:red_chili
+      - kaleidoscope_nether:soul_pepper|kaleidoscopecookery:green_chili|kaleidoscopecookery:red_chili
+      - kaleidoscope_nether:soul_pepper|kaleidoscopecookery:green_chili|kaleidoscopecookery:red_chili
+      - kaleidoscope_nether:star_dust
+    carrier: minecraft:bowl
+    cooking_time: 650
+    stir_fry_count: 6
+  kaleidoscope_nether:imported/kaleidoscope_nether/stockpot/sauerkraut_fish:
+    cook: stockpot
+    result: kaleidoscope_nether:sauerkraut_fish
+    count: 3
+    ingredients:
+      - minecraft:cod
+      - minecraft:cod
+      - minecraft:cod
+      - minecraft:kelp
+      - kaleidoscopecookery:green_chili|kaleidoscopecookery:red_chili
+      - '#c:vegetables|kaleidoscope_chinesefood:eggplant|kaleidoscope_grilling:houttuynia|kaleidoscope_grilling:onion|kaleidoscope_grilling:sweet_potato|kaleidoscope_nether:soul_pepper|kaleidoscopecookery:green_chili|kaleidoscopecookery:lettuce|kaleidoscopecookery:red_chili|kaleidoscopecookery:tomato|minecraft:carrot|minecraft:potato'
+      - '#c:vegetables|kaleidoscope_chinesefood:eggplant|kaleidoscope_grilling:houttuynia|kaleidoscope_grilling:onion|kaleidoscope_grilling:sweet_potato|kaleidoscope_nether:soul_pepper|kaleidoscopecookery:green_chili|kaleidoscopecookery:lettuce|kaleidoscopecookery:red_chili|kaleidoscopecookery:tomato|minecraft:carrot|minecraft:potato'
+    carrier: minecraft:bowl
+    cooking_time: 300
+    liquid:
+      - minecraft:water_bucket
+  kaleidoscope_nether:imported/kaleidoscope_nether/stockpot/corn_carrot_pork_rib_soup:
+    cook: stockpot
+    result: kaleidoscope_nether:corn_carrot_pork_rib_soup
+    count: 1
+    ingredients:
+      - '#c:crops/corn'
+      - '#c:crops/corn'
+      - minecraft:carrot
+      - minecraft:carrot
+      - kaleidoscope_nether:ham|kaleidoscope_nether:ham_slice|kaleidoscope_nether:raw_piglin_meat|kaleidoscopecookery:raw_pork_belly|minecraft:porkchop
+      - kaleidoscope_nether:ham|kaleidoscope_nether:ham_slice|kaleidoscope_nether:raw_piglin_meat|kaleidoscopecookery:raw_pork_belly|minecraft:porkchop
+      - minecraft:bone
+      - minecraft:bone
+    carrier: minecraft:flower_pot
+    liquid:
+      - minecraft:water_bucket
+    cooking_time: 300
+  kaleidoscope_nether:optional/artifacts/pot/everlasting_flame_steak_1:
+    cook: pot
+    result: kaleidoscope_nether:everlasting_flame_steak
+    count: 1
+    ingredients:
+      - kaleidoscope_nether:blaze_heart
+      - kaleidoscope_nether:blaze_heart
+      - kaleidoscope_nether:blaze_heart
+      - kaleidoscope_nether:star_dust
+      - artifacts:everlasting_beef
+      - kaleidoscope_nether:star_dust
+      - kaleidoscope_nether:gilded_fragment
+      - kaleidoscope_nether:gilded_fragment
+      - kaleidoscope_nether:gilded_fragment
+    carrier: minecraft:air
+    cooking_time: 2400
+    stir_fry_count: 15
+  kaleidoscope_nether:optional/artifacts/pot/everlasting_flame_steak_2:
+    cook: pot
+    result: kaleidoscope_nether:everlasting_flame_steak
+    count: 1
+    ingredients:
+      - kaleidoscope_nether:blaze_heart
+      - kaleidoscope_nether:blaze_heart
+      - kaleidoscope_nether:blaze_heart
+      - kaleidoscope_nether:star_dust
+      - artifacts:eternal_steak
+      - kaleidoscope_nether:star_dust
+      - kaleidoscope_nether:gilded_fragment
+      - kaleidoscope_nether:gilded_fragment
+      - kaleidoscope_nether:gilded_fragment
+    carrier: minecraft:air
+    cooking_time: 2000
+    stir_fry_count: 12
+  kaleidoscope_nether:optional/betternether/pot/black_apple_salad:
+    cook: pot
+    result: kaleidoscope_nether:black_apple_salad
+    count: 1
+    ingredients:
+      - betternether:black_apple
+      - betternether:black_apple
+      - kaleidoscope_nether:crimson_fruit|kaleidoscope_nether:poisonous_fruit|kaleidoscope_nether:warped_fruit
+      - kaleidoscope_nether:crimson_fruit|kaleidoscope_nether:poisonous_fruit|kaleidoscope_nether:warped_fruit
+      - kaleidoscope_nether:soul_pepper
+      - kaleidoscope_nether:soul_pepper
+    carrier: minecraft:bowl
+    cooking_time: 300
+    stir_fry_count: 3
+  kaleidoscope_nether:optional/betternether/pot/ruby_steak:
+    cook: pot
+    result: kaleidoscope_nether:ruby_steak
+    count: 1
+    ingredients:
+      - minecraft:gold_block
+      - minecraft:gold_block
+      - kaleidoscopecookery:raw_cow_offal|minecraft:beef
+      - kaleidoscopecookery:raw_cow_offal|minecraft:beef
+      - betternether:nether_ruby
+      - betternether:nether_ruby
+    carrier: minecraft:bowl
+    cooking_time: 550
+    stir_fry_count: 5
+  kaleidoscope_nether:optional/betternether/stockpot/nether_reed_stew:
+    cook: stockpot
+    result: kaleidoscope_nether:nether_reed_stew
+    count: 3
+    ingredients:
+      - betternether:nether_reed_stem
+      - betternether:nether_reed_stem
+      - betternether:nether_reed_stem
+      - minecraft:carrot
+      - minecraft:carrot
+      - kaleidoscopecookery:lettuce
+    carrier: minecraft:bowl
+    cooking_time: 350
+    liquid:
+      - minecraft:water_bucket
+  kaleidoscope_nether:optional/youkaishomecoming/pot/mapo_tofu_rice:
+    cook: pot
+    result: kaleidoscope_nether:mapo_tofu_rice
+    count: 1
+    ingredients:
+      - youkaishomecoming:tofu
+      - kaleidoscopecookery:flour
+      - kaleidoscopecookery:flour
+      - kaleidoscope_nether:soul_pepper|kaleidoscopecookery:green_chili|kaleidoscopecookery:red_chili
+      - kaleidoscope_nether:soul_pepper|kaleidoscopecookery:green_chili|kaleidoscopecookery:red_chili
+    carrier: kaleidoscopecookery:cooked_rice
+    carrier_tag: c:foods/cooked_rice
+    cooking_time: 300
+    stir_fry_count: 4
+  kaleidoscope_nether:optional/mynethersdelight/pot/oil_from_hoglin_hide_1:
+    cook: pot
+    result: kaleidoscopecookery:oil
+    count: 4
+    ingredients:
+      - mynethersdelight:hoglin_hide
+    carrier: minecraft:air
+    cooking_time: 200
+    stir_fry_count: 5
+  kaleidoscope_nether:optional/mynethersdelight/pot/oil_from_hoglin_hide_2:
+    cook: pot
+    result: kaleidoscopecookery:oil
+    count: 8
+    ingredients:
+      - mynethersdelight:hoglin_hide
+      - mynethersdelight:hoglin_hide
+    carrier: minecraft:air
+    cooking_time: 200
+    stir_fry_count: 5
+  kaleidoscope_nether:optional/mynethersdelight/pot/oil_from_hoglin_hide_3:
+    cook: pot
+    result: kaleidoscopecookery:oil
+    count: 12
+    ingredients:
+      - mynethersdelight:hoglin_hide
+      - mynethersdelight:hoglin_hide
+      - mynethersdelight:hoglin_hide
+    carrier: minecraft:air
+    cooking_time: 200
+    stir_fry_count: 5
+  kaleidoscope_nether:optional/artifacts/pot/eternal_steak:
+    cook: pot
+    result: artifacts:eternal_steak
+    count: 1
+    ingredients:
+      - artifacts:everlasting_beef
+    carrier: minecraft:air
+    cooking_time: 200
+    stir_fry_count: 3
+  kaleidoscope_nether:optional/betternether/stockpot/stalagnate_bowl_apple:
+    cook: stockpot
+    result: betternether:stalagnate_bowl_apple
+    count: 3
+    ingredients:
+      - betternether:black_apple
+      - betternether:black_apple
+      - minecraft:bone_meal
+    carrier: betternether:stalagnate_bowl
+    cooking_time: 300
+    liquid:
+      - minecraft:water_bucket
+  kaleidoscope_nether:optional/betternether/stockpot/stalagnate_bowl_mushroom:
+    cook: stockpot
+    result: betternether:stalagnate_bowl_mushroom
+    count: 3
+    ingredients:
+      - minecraft:red_mushroom
+      - minecraft:red_mushroom
+      - minecraft:brown_mushroom
+      - minecraft:brown_mushroom
+      - minecraft:bone_meal
+    carrier: betternether:stalagnate_bowl
+    cooking_time: 300
+    liquid:
+      - minecraft:water_bucket
+  kaleidoscope_nether:optional/betternether/stockpot/stalagnate_bowl_wart:
+    cook: stockpot
+    result: betternether:stalagnate_bowl_wart
+    count: 3
+    ingredients:
+      - minecraft:nether_wart
+      - minecraft:nether_wart
+      - minecraft:nether_wart
+      - minecraft:nether_wart
+      - minecraft:nether_wart
+      - minecraft:nether_wart
+      - minecraft:bone_meal
+    carrier: betternether:stalagnate_bowl
+    cooking_time: 300
+    liquid:
+      - minecraft:water_bucket

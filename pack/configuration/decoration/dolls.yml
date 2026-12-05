@@ -1,0 +1,1289 @@
+blocks:
+  kaleidoscope_nether:doll_0:
+    settings:
+      item: kaleidoscope_nether:doll_0
+      hardness: 0
+      resistance: 10
+      instrument: basedrum
+      can_occlude: false
+      is_suffocating: false
+      is_view_blocking: false
+      is_redstone_conductor: false
+      sounds:
+        break: minecraft:block.wool.break
+        step: minecraft:block.wool.step
+        place: minecraft:block.wool.place
+        hit: minecraft:block.wool.hit
+        fall: minecraft:block.wool.fall
+    behavior:
+      type: kaleidoscope_nether:doll
+    states:
+      properties:
+        facing:
+          type: 4-direction
+          default: south
+        waterlogged:
+          type: boolean
+          default: false
+      appearances:
+        '0':
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_nether/doll/doll_0
+            display_transform: none
+            yaw: 0
+        '1':
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_nether/doll/doll_0
+            display_transform: none
+            yaw: 90
+        '2':
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_nether/doll/doll_0
+            display_transform: none
+            yaw: 180
+        '3':
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_nether/doll/doll_0
+            display_transform: none
+            yaw: 270
+      variants:
+        facing=north,waterlogged=false:
+          appearance: '0'
+          settings:
+            fluid_state: empty
+        facing=north,waterlogged=true:
+          appearance: '0'
+          settings:
+            fluid_state: water
+        facing=east,waterlogged=false:
+          appearance: '1'
+          settings:
+            fluid_state: empty
+        facing=east,waterlogged=true:
+          appearance: '1'
+          settings:
+            fluid_state: water
+        facing=south,waterlogged=false:
+          appearance: '2'
+          settings:
+            fluid_state: empty
+        facing=south,waterlogged=true:
+          appearance: '2'
+          settings:
+            fluid_state: water
+        facing=west,waterlogged=false:
+          appearance: '3'
+          settings:
+            fluid_state: empty
+        facing=west,waterlogged=true:
+          appearance: '3'
+          settings:
+            fluid_state: water
+    loot:
+      pools:
+        - rolls: 1
+          entries:
+            - type: item
+              item: kaleidoscope_nether:doll_0
+          conditions:
+            - type: survives_explosion
+  kaleidoscope_nether:doll_1:
+    settings:
+      item: kaleidoscope_nether:doll_1
+      hardness: 0
+      resistance: 10
+      instrument: basedrum
+      can_occlude: false
+      is_suffocating: false
+      is_view_blocking: false
+      is_redstone_conductor: false
+      sounds:
+        break: minecraft:block.wool.break
+        step: minecraft:block.wool.step
+        place: minecraft:block.wool.place
+        hit: minecraft:block.wool.hit
+        fall: minecraft:block.wool.fall
+    behavior:
+      type: kaleidoscope_nether:doll
+    states:
+      properties:
+        facing:
+          type: 4-direction
+          default: south
+        waterlogged:
+          type: boolean
+          default: false
+      appearances:
+        '0':
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_nether/doll/doll_1
+            display_transform: none
+            yaw: 0
+        '1':
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_nether/doll/doll_1
+            display_transform: none
+            yaw: 90
+        '2':
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_nether/doll/doll_1
+            display_transform: none
+            yaw: 180
+        '3':
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_nether/doll/doll_1
+            display_transform: none
+            yaw: 270
+      variants:
+        facing=north,waterlogged=false:
+          appearance: '0'
+          settings:
+            fluid_state: empty
+        facing=north,waterlogged=true:
+          appearance: '0'
+          settings:
+            fluid_state: water
+        facing=east,waterlogged=false:
+          appearance: '1'
+          settings:
+            fluid_state: empty
+        facing=east,waterlogged=true:
+          appearance: '1'
+          settings:
+            fluid_state: water
+        facing=south,waterlogged=false:
+          appearance: '2'
+          settings:
+            fluid_state: empty
+        facing=south,waterlogged=true:
+          appearance: '2'
+          settings:
+            fluid_state: water
+        facing=west,waterlogged=false:
+          appearance: '3'
+          settings:
+            fluid_state: empty
+        facing=west,waterlogged=true:
+          appearance: '3'
+          settings:
+            fluid_state: water
+    loot:
+      pools:
+        - rolls: 1
+          entries:
+            - type: item
+              item: kaleidoscope_nether:doll_1
+          conditions:
+            - type: survives_explosion
+  kaleidoscope_nether:doll_2:
+    settings:
+      item: kaleidoscope_nether:doll_2
+      hardness: 0
+      resistance: 10
+      instrument: basedrum
+      can_occlude: false
+      is_suffocating: false
+      is_view_blocking: false
+      is_redstone_conductor: false
+      sounds:
+        break: minecraft:block.wool.break
+        step: minecraft:block.wool.step
+        place: minecraft:block.wool.place
+        hit: minecraft:block.wool.hit
+        fall: minecraft:block.wool.fall
+    behavior:
+      type: kaleidoscope_nether:doll
+    states:
+      properties:
+        facing:
+          type: 4-direction
+          default: south
+        waterlogged:
+          type: boolean
+          default: false
+      appearances:
+        '0':
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_nether/doll/doll_2
+            display_transform: none
+            yaw: 0
+        '1':
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_nether/doll/doll_2
+            display_transform: none
+            yaw: 90
+        '2':
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_nether/doll/doll_2
+            display_transform: none
+            yaw: 180
+        '3':
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_nether/doll/doll_2
+            display_transform: none
+            yaw: 270
+      variants:
+        facing=north,waterlogged=false:
+          appearance: '0'
+          settings:
+            fluid_state: empty
+        facing=north,waterlogged=true:
+          appearance: '0'
+          settings:
+            fluid_state: water
+        facing=east,waterlogged=false:
+          appearance: '1'
+          settings:
+            fluid_state: empty
+        facing=east,waterlogged=true:
+          appearance: '1'
+          settings:
+            fluid_state: water
+        facing=south,waterlogged=false:
+          appearance: '2'
+          settings:
+            fluid_state: empty
+        facing=south,waterlogged=true:
+          appearance: '2'
+          settings:
+            fluid_state: water
+        facing=west,waterlogged=false:
+          appearance: '3'
+          settings:
+            fluid_state: empty
+        facing=west,waterlogged=true:
+          appearance: '3'
+          settings:
+            fluid_state: water
+    loot:
+      pools:
+        - rolls: 1
+          entries:
+            - type: item
+              item: kaleidoscope_nether:doll_2
+          conditions:
+            - type: survives_explosion
+  kaleidoscope_nether:doll_3:
+    settings:
+      item: kaleidoscope_nether:doll_3
+      hardness: 0
+      resistance: 10
+      instrument: basedrum
+      can_occlude: false
+      is_suffocating: false
+      is_view_blocking: false
+      is_redstone_conductor: false
+      sounds:
+        break: minecraft:block.wool.break
+        step: minecraft:block.wool.step
+        place: minecraft:block.wool.place
+        hit: minecraft:block.wool.hit
+        fall: minecraft:block.wool.fall
+    behavior:
+      type: kaleidoscope_nether:doll
+    states:
+      properties:
+        facing:
+          type: 4-direction
+          default: south
+        waterlogged:
+          type: boolean
+          default: false
+      appearances:
+        '0':
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_nether/doll/doll_3
+            display_transform: none
+            yaw: 0
+        '1':
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_nether/doll/doll_3
+            display_transform: none
+            yaw: 90
+        '2':
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_nether/doll/doll_3
+            display_transform: none
+            yaw: 180
+        '3':
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_nether/doll/doll_3
+            display_transform: none
+            yaw: 270
+      variants:
+        facing=north,waterlogged=false:
+          appearance: '0'
+          settings:
+            fluid_state: empty
+        facing=north,waterlogged=true:
+          appearance: '0'
+          settings:
+            fluid_state: water
+        facing=east,waterlogged=false:
+          appearance: '1'
+          settings:
+            fluid_state: empty
+        facing=east,waterlogged=true:
+          appearance: '1'
+          settings:
+            fluid_state: water
+        facing=south,waterlogged=false:
+          appearance: '2'
+          settings:
+            fluid_state: empty
+        facing=south,waterlogged=true:
+          appearance: '2'
+          settings:
+            fluid_state: water
+        facing=west,waterlogged=false:
+          appearance: '3'
+          settings:
+            fluid_state: empty
+        facing=west,waterlogged=true:
+          appearance: '3'
+          settings:
+            fluid_state: water
+    loot:
+      pools:
+        - rolls: 1
+          entries:
+            - type: item
+              item: kaleidoscope_nether:doll_3
+          conditions:
+            - type: survives_explosion
+  kaleidoscope_nether:doll_4:
+    settings:
+      item: kaleidoscope_nether:doll_4
+      hardness: 0
+      resistance: 10
+      instrument: basedrum
+      can_occlude: false
+      is_suffocating: false
+      is_view_blocking: false
+      is_redstone_conductor: false
+      sounds:
+        break: minecraft:block.wool.break
+        step: minecraft:block.wool.step
+        place: minecraft:block.wool.place
+        hit: minecraft:block.wool.hit
+        fall: minecraft:block.wool.fall
+    behavior:
+      type: kaleidoscope_nether:doll
+    states:
+      properties:
+        facing:
+          type: 4-direction
+          default: south
+        waterlogged:
+          type: boolean
+          default: false
+      appearances:
+        '0':
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_nether/doll/doll_4
+            display_transform: none
+            yaw: 0
+        '1':
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_nether/doll/doll_4
+            display_transform: none
+            yaw: 90
+        '2':
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_nether/doll/doll_4
+            display_transform: none
+            yaw: 180
+        '3':
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_nether/doll/doll_4
+            display_transform: none
+            yaw: 270
+      variants:
+        facing=north,waterlogged=false:
+          appearance: '0'
+          settings:
+            fluid_state: empty
+        facing=north,waterlogged=true:
+          appearance: '0'
+          settings:
+            fluid_state: water
+        facing=east,waterlogged=false:
+          appearance: '1'
+          settings:
+            fluid_state: empty
+        facing=east,waterlogged=true:
+          appearance: '1'
+          settings:
+            fluid_state: water
+        facing=south,waterlogged=false:
+          appearance: '2'
+          settings:
+            fluid_state: empty
+        facing=south,waterlogged=true:
+          appearance: '2'
+          settings:
+            fluid_state: water
+        facing=west,waterlogged=false:
+          appearance: '3'
+          settings:
+            fluid_state: empty
+        facing=west,waterlogged=true:
+          appearance: '3'
+          settings:
+            fluid_state: water
+    loot:
+      pools:
+        - rolls: 1
+          entries:
+            - type: item
+              item: kaleidoscope_nether:doll_4
+          conditions:
+            - type: survives_explosion
+  kaleidoscope_nether:doll_5:
+    settings:
+      item: kaleidoscope_nether:doll_5
+      hardness: 0
+      resistance: 10
+      instrument: basedrum
+      can_occlude: false
+      is_suffocating: false
+      is_view_blocking: false
+      is_redstone_conductor: false
+      sounds:
+        break: minecraft:block.wool.break
+        step: minecraft:block.wool.step
+        place: minecraft:block.wool.place
+        hit: minecraft:block.wool.hit
+        fall: minecraft:block.wool.fall
+    behavior:
+      type: kaleidoscope_nether:doll
+    states:
+      properties:
+        facing:
+          type: 4-direction
+          default: south
+        waterlogged:
+          type: boolean
+          default: false
+      appearances:
+        '0':
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_nether/doll/doll_5
+            display_transform: none
+            yaw: 0
+        '1':
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_nether/doll/doll_5
+            display_transform: none
+            yaw: 90
+        '2':
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_nether/doll/doll_5
+            display_transform: none
+            yaw: 180
+        '3':
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_nether/doll/doll_5
+            display_transform: none
+            yaw: 270
+      variants:
+        facing=north,waterlogged=false:
+          appearance: '0'
+          settings:
+            fluid_state: empty
+        facing=north,waterlogged=true:
+          appearance: '0'
+          settings:
+            fluid_state: water
+        facing=east,waterlogged=false:
+          appearance: '1'
+          settings:
+            fluid_state: empty
+        facing=east,waterlogged=true:
+          appearance: '1'
+          settings:
+            fluid_state: water
+        facing=south,waterlogged=false:
+          appearance: '2'
+          settings:
+            fluid_state: empty
+        facing=south,waterlogged=true:
+          appearance: '2'
+          settings:
+            fluid_state: water
+        facing=west,waterlogged=false:
+          appearance: '3'
+          settings:
+            fluid_state: empty
+        facing=west,waterlogged=true:
+          appearance: '3'
+          settings:
+            fluid_state: water
+    loot:
+      pools:
+        - rolls: 1
+          entries:
+            - type: item
+              item: kaleidoscope_nether:doll_5
+          conditions:
+            - type: survives_explosion
+  kaleidoscope_nether:doll_6:
+    settings:
+      item: kaleidoscope_nether:doll_6
+      hardness: 0
+      resistance: 10
+      instrument: basedrum
+      can_occlude: false
+      is_suffocating: false
+      is_view_blocking: false
+      is_redstone_conductor: false
+      sounds:
+        break: minecraft:block.wool.break
+        step: minecraft:block.wool.step
+        place: minecraft:block.wool.place
+        hit: minecraft:block.wool.hit
+        fall: minecraft:block.wool.fall
+    behavior:
+      type: kaleidoscope_nether:doll
+    states:
+      properties:
+        facing:
+          type: 4-direction
+          default: south
+        waterlogged:
+          type: boolean
+          default: false
+      appearances:
+        '0':
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_nether/doll/doll_6
+            display_transform: none
+            yaw: 0
+        '1':
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_nether/doll/doll_6
+            display_transform: none
+            yaw: 90
+        '2':
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_nether/doll/doll_6
+            display_transform: none
+            yaw: 180
+        '3':
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_nether/doll/doll_6
+            display_transform: none
+            yaw: 270
+      variants:
+        facing=north,waterlogged=false:
+          appearance: '0'
+          settings:
+            fluid_state: empty
+        facing=north,waterlogged=true:
+          appearance: '0'
+          settings:
+            fluid_state: water
+        facing=east,waterlogged=false:
+          appearance: '1'
+          settings:
+            fluid_state: empty
+        facing=east,waterlogged=true:
+          appearance: '1'
+          settings:
+            fluid_state: water
+        facing=south,waterlogged=false:
+          appearance: '2'
+          settings:
+            fluid_state: empty
+        facing=south,waterlogged=true:
+          appearance: '2'
+          settings:
+            fluid_state: water
+        facing=west,waterlogged=false:
+          appearance: '3'
+          settings:
+            fluid_state: empty
+        facing=west,waterlogged=true:
+          appearance: '3'
+          settings:
+            fluid_state: water
+    loot:
+      pools:
+        - rolls: 1
+          entries:
+            - type: item
+              item: kaleidoscope_nether:doll_6
+          conditions:
+            - type: survives_explosion
+  kaleidoscope_nether:doll_7:
+    settings:
+      item: kaleidoscope_nether:doll_7
+      hardness: 0
+      resistance: 10
+      instrument: basedrum
+      can_occlude: false
+      is_suffocating: false
+      is_view_blocking: false
+      is_redstone_conductor: false
+      sounds:
+        break: minecraft:block.wool.break
+        step: minecraft:block.wool.step
+        place: minecraft:block.wool.place
+        hit: minecraft:block.wool.hit
+        fall: minecraft:block.wool.fall
+    behavior:
+      type: kaleidoscope_nether:doll
+    states:
+      properties:
+        facing:
+          type: 4-direction
+          default: south
+        waterlogged:
+          type: boolean
+          default: false
+      appearances:
+        '0':
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_nether/doll/doll_7
+            display_transform: none
+            yaw: 0
+        '1':
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_nether/doll/doll_7
+            display_transform: none
+            yaw: 90
+        '2':
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_nether/doll/doll_7
+            display_transform: none
+            yaw: 180
+        '3':
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_nether/doll/doll_7
+            display_transform: none
+            yaw: 270
+      variants:
+        facing=north,waterlogged=false:
+          appearance: '0'
+          settings:
+            fluid_state: empty
+        facing=north,waterlogged=true:
+          appearance: '0'
+          settings:
+            fluid_state: water
+        facing=east,waterlogged=false:
+          appearance: '1'
+          settings:
+            fluid_state: empty
+        facing=east,waterlogged=true:
+          appearance: '1'
+          settings:
+            fluid_state: water
+        facing=south,waterlogged=false:
+          appearance: '2'
+          settings:
+            fluid_state: empty
+        facing=south,waterlogged=true:
+          appearance: '2'
+          settings:
+            fluid_state: water
+        facing=west,waterlogged=false:
+          appearance: '3'
+          settings:
+            fluid_state: empty
+        facing=west,waterlogged=true:
+          appearance: '3'
+          settings:
+            fluid_state: water
+    loot:
+      pools:
+        - rolls: 1
+          entries:
+            - type: item
+              item: kaleidoscope_nether:doll_7
+          conditions:
+            - type: survives_explosion
+  kaleidoscope_nether:doll_8:
+    settings:
+      item: kaleidoscope_nether:doll_8
+      hardness: 0
+      resistance: 10
+      instrument: basedrum
+      can_occlude: false
+      is_suffocating: false
+      is_view_blocking: false
+      is_redstone_conductor: false
+      sounds:
+        break: minecraft:block.wool.break
+        step: minecraft:block.wool.step
+        place: minecraft:block.wool.place
+        hit: minecraft:block.wool.hit
+        fall: minecraft:block.wool.fall
+    behavior:
+      type: kaleidoscope_nether:doll
+    states:
+      properties:
+        facing:
+          type: 4-direction
+          default: south
+        waterlogged:
+          type: boolean
+          default: false
+      appearances:
+        '0':
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_nether/doll/doll_8
+            display_transform: none
+            yaw: 0
+        '1':
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_nether/doll/doll_8
+            display_transform: none
+            yaw: 90
+        '2':
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_nether/doll/doll_8
+            display_transform: none
+            yaw: 180
+        '3':
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_nether/doll/doll_8
+            display_transform: none
+            yaw: 270
+      variants:
+        facing=north,waterlogged=false:
+          appearance: '0'
+          settings:
+            fluid_state: empty
+        facing=north,waterlogged=true:
+          appearance: '0'
+          settings:
+            fluid_state: water
+        facing=east,waterlogged=false:
+          appearance: '1'
+          settings:
+            fluid_state: empty
+        facing=east,waterlogged=true:
+          appearance: '1'
+          settings:
+            fluid_state: water
+        facing=south,waterlogged=false:
+          appearance: '2'
+          settings:
+            fluid_state: empty
+        facing=south,waterlogged=true:
+          appearance: '2'
+          settings:
+            fluid_state: water
+        facing=west,waterlogged=false:
+          appearance: '3'
+          settings:
+            fluid_state: empty
+        facing=west,waterlogged=true:
+          appearance: '3'
+          settings:
+            fluid_state: water
+    loot:
+      pools:
+        - rolls: 1
+          entries:
+            - type: item
+              item: kaleidoscope_nether:doll_8
+          conditions:
+            - type: survives_explosion
+  kaleidoscope_nether:doll_9:
+    settings:
+      item: kaleidoscope_nether:doll_9
+      hardness: 0
+      resistance: 10
+      instrument: basedrum
+      can_occlude: false
+      is_suffocating: false
+      is_view_blocking: false
+      is_redstone_conductor: false
+      sounds:
+        break: minecraft:block.wool.break
+        step: minecraft:block.wool.step
+        place: minecraft:block.wool.place
+        hit: minecraft:block.wool.hit
+        fall: minecraft:block.wool.fall
+    behavior:
+      type: kaleidoscope_nether:doll
+    states:
+      properties:
+        facing:
+          type: 4-direction
+          default: south
+        waterlogged:
+          type: boolean
+          default: false
+      appearances:
+        '0':
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_nether/doll/doll_9
+            display_transform: none
+            yaw: 0
+        '1':
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_nether/doll/doll_9
+            display_transform: none
+            yaw: 90
+        '2':
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_nether/doll/doll_9
+            display_transform: none
+            yaw: 180
+        '3':
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_nether/doll/doll_9
+            display_transform: none
+            yaw: 270
+      variants:
+        facing=north,waterlogged=false:
+          appearance: '0'
+          settings:
+            fluid_state: empty
+        facing=north,waterlogged=true:
+          appearance: '0'
+          settings:
+            fluid_state: water
+        facing=east,waterlogged=false:
+          appearance: '1'
+          settings:
+            fluid_state: empty
+        facing=east,waterlogged=true:
+          appearance: '1'
+          settings:
+            fluid_state: water
+        facing=south,waterlogged=false:
+          appearance: '2'
+          settings:
+            fluid_state: empty
+        facing=south,waterlogged=true:
+          appearance: '2'
+          settings:
+            fluid_state: water
+        facing=west,waterlogged=false:
+          appearance: '3'
+          settings:
+            fluid_state: empty
+        facing=west,waterlogged=true:
+          appearance: '3'
+          settings:
+            fluid_state: water
+    loot:
+      pools:
+        - rolls: 1
+          entries:
+            - type: item
+              item: kaleidoscope_nether:doll_9
+          conditions:
+            - type: survives_explosion
+  kaleidoscope_nether:doll_10:
+    settings:
+      item: kaleidoscope_nether:doll_10
+      hardness: 0
+      resistance: 10
+      instrument: basedrum
+      can_occlude: false
+      is_suffocating: false
+      is_view_blocking: false
+      is_redstone_conductor: false
+      sounds:
+        break: minecraft:block.wool.break
+        step: minecraft:block.wool.step
+        place: minecraft:block.wool.place
+        hit: minecraft:block.wool.hit
+        fall: minecraft:block.wool.fall
+    behavior:
+      type: kaleidoscope_nether:doll
+    states:
+      properties:
+        facing:
+          type: 4-direction
+          default: south
+        waterlogged:
+          type: boolean
+          default: false
+      appearances:
+        '0':
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_nether/doll/doll_10
+            display_transform: none
+            yaw: 0
+        '1':
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_nether/doll/doll_10
+            display_transform: none
+            yaw: 90
+        '2':
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_nether/doll/doll_10
+            display_transform: none
+            yaw: 180
+        '3':
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_nether/doll/doll_10
+            display_transform: none
+            yaw: 270
+      variants:
+        facing=north,waterlogged=false:
+          appearance: '0'
+          settings:
+            fluid_state: empty
+        facing=north,waterlogged=true:
+          appearance: '0'
+          settings:
+            fluid_state: water
+        facing=east,waterlogged=false:
+          appearance: '1'
+          settings:
+            fluid_state: empty
+        facing=east,waterlogged=true:
+          appearance: '1'
+          settings:
+            fluid_state: water
+        facing=south,waterlogged=false:
+          appearance: '2'
+          settings:
+            fluid_state: empty
+        facing=south,waterlogged=true:
+          appearance: '2'
+          settings:
+            fluid_state: water
+        facing=west,waterlogged=false:
+          appearance: '3'
+          settings:
+            fluid_state: empty
+        facing=west,waterlogged=true:
+          appearance: '3'
+          settings:
+            fluid_state: water
+    loot:
+      pools:
+        - rolls: 1
+          entries:
+            - type: item
+              item: kaleidoscope_nether:doll_10
+          conditions:
+            - type: survives_explosion
+  kaleidoscope_nether:doll_11:
+    settings:
+      item: kaleidoscope_nether:doll_11
+      hardness: 0
+      resistance: 10
+      instrument: basedrum
+      can_occlude: false
+      is_suffocating: false
+      is_view_blocking: false
+      is_redstone_conductor: false
+      sounds:
+        break: minecraft:block.wool.break
+        step: minecraft:block.wool.step
+        place: minecraft:block.wool.place
+        hit: minecraft:block.wool.hit
+        fall: minecraft:block.wool.fall
+    behavior:
+      type: kaleidoscope_nether:doll
+    states:
+      properties:
+        facing:
+          type: 4-direction
+          default: south
+        waterlogged:
+          type: boolean
+          default: false
+      appearances:
+        '0':
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_nether/doll/doll_11
+            display_transform: none
+            yaw: 0
+        '1':
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_nether/doll/doll_11
+            display_transform: none
+            yaw: 90
+        '2':
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_nether/doll/doll_11
+            display_transform: none
+            yaw: 180
+        '3':
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_nether/doll/doll_11
+            display_transform: none
+            yaw: 270
+      variants:
+        facing=north,waterlogged=false:
+          appearance: '0'
+          settings:
+            fluid_state: empty
+        facing=north,waterlogged=true:
+          appearance: '0'
+          settings:
+            fluid_state: water
+        facing=east,waterlogged=false:
+          appearance: '1'
+          settings:
+            fluid_state: empty
+        facing=east,waterlogged=true:
+          appearance: '1'
+          settings:
+            fluid_state: water
+        facing=south,waterlogged=false:
+          appearance: '2'
+          settings:
+            fluid_state: empty
+        facing=south,waterlogged=true:
+          appearance: '2'
+          settings:
+            fluid_state: water
+        facing=west,waterlogged=false:
+          appearance: '3'
+          settings:
+            fluid_state: empty
+        facing=west,waterlogged=true:
+          appearance: '3'
+          settings:
+            fluid_state: water
+    loot:
+      pools:
+        - rolls: 1
+          entries:
+            - type: item
+              item: kaleidoscope_nether:doll_11
+          conditions:
+            - type: survives_explosion
+  kaleidoscope_nether:doll_12:
+    settings:
+      item: kaleidoscope_nether:doll_12
+      hardness: 0
+      resistance: 10
+      instrument: basedrum
+      can_occlude: false
+      is_suffocating: false
+      is_view_blocking: false
+      is_redstone_conductor: false
+      sounds:
+        break: minecraft:block.wool.break
+        step: minecraft:block.wool.step
+        place: minecraft:block.wool.place
+        hit: minecraft:block.wool.hit
+        fall: minecraft:block.wool.fall
+    behavior:
+      type: kaleidoscope_nether:doll
+    states:
+      properties:
+        facing:
+          type: 4-direction
+          default: south
+        waterlogged:
+          type: boolean
+          default: false
+      appearances:
+        '0':
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_nether/doll/doll_12
+            display_transform: none
+            yaw: 0
+        '1':
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_nether/doll/doll_12
+            display_transform: none
+            yaw: 90
+        '2':
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_nether/doll/doll_12
+            display_transform: none
+            yaw: 180
+        '3':
+          state: minecraft:barrier
+          transparent: true
+          entity_renderer:
+            item: show:kaleidoscope_nether/doll/doll_12
+            display_transform: none
+            yaw: 270
+      variants:
+        facing=north,waterlogged=false:
+          appearance: '0'
+          settings:
+            fluid_state: empty
+        facing=north,waterlogged=true:
+          appearance: '0'
+          settings:
+            fluid_state: water
+        facing=east,waterlogged=false:
+          appearance: '1'
+          settings:
+            fluid_state: empty
+        facing=east,waterlogged=true:
+          appearance: '1'
+          settings:
+            fluid_state: water
+        facing=south,waterlogged=false:
+          appearance: '2'
+          settings:
+            fluid_state: empty
+        facing=south,waterlogged=true:
+          appearance: '2'
+          settings:
+            fluid_state: water
+        facing=west,waterlogged=false:
+          appearance: '3'
+          settings:
+            fluid_state: empty
+        facing=west,waterlogged=true:
+          appearance: '3'
+          settings:
+            fluid_state: water
+    loot:
+      pools:
+        - rolls: 1
+          entries:
+            - type: item
+              item: kaleidoscope_nether:doll_12
+          conditions:
+            - type: survives_explosion
+items:
+  show:kaleidoscope_nether/doll/doll_0:
+    material: minecraft:paper
+    model: kaleidoscope_nether:block/doll_0
+  show:kaleidoscope_nether/doll/doll_1:
+    material: minecraft:paper
+    model: kaleidoscope_nether:block/doll_1
+  show:kaleidoscope_nether/doll/doll_2:
+    material: minecraft:paper
+    model: kaleidoscope_nether:block/doll_2
+  show:kaleidoscope_nether/doll/doll_3:
+    material: minecraft:paper
+    model: kaleidoscope_nether:block/doll_3
+  show:kaleidoscope_nether/doll/doll_4:
+    material: minecraft:paper
+    model: kaleidoscope_nether:block/doll_4
+  show:kaleidoscope_nether/doll/doll_5:
+    material: minecraft:paper
+    model: kaleidoscope_nether:block/doll_5
+  show:kaleidoscope_nether/doll/doll_6:
+    material: minecraft:paper
+    model: kaleidoscope_nether:block/doll_6
+  show:kaleidoscope_nether/doll/doll_7:
+    material: minecraft:paper
+    model: kaleidoscope_nether:block/doll_7
+  show:kaleidoscope_nether/doll/doll_8:
+    material: minecraft:paper
+    model: kaleidoscope_nether:block/doll_8
+  show:kaleidoscope_nether/doll/doll_9:
+    material: minecraft:paper
+    model: kaleidoscope_nether:block/doll_9
+  show:kaleidoscope_nether/doll/doll_10:
+    material: minecraft:paper
+    model: kaleidoscope_nether:block/doll_10
+  show:kaleidoscope_nether/doll/doll_11:
+    material: minecraft:paper
+    model: kaleidoscope_nether:block/doll_11
+  show:kaleidoscope_nether/doll/doll_12:
+    material: minecraft:paper
+    model: kaleidoscope_nether:block/doll_12

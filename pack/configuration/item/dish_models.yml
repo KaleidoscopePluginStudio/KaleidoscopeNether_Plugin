@@ -1,0 +1,58 @@
+items:
+  show:kaleidoscope_nether/dish/soul_lamb_chop/0:
+    material: minecraft:paper
+    model: kaleidoscope_nether:block/food/soul_lamb_chop/soul_lamb_chop_0
+  show:kaleidoscope_nether/dish/soul_lamb_chop/1:
+    material: minecraft:paper
+    model: kaleidoscope_nether:block/food/soul_lamb_chop/soul_lamb_chop_1
+  show:kaleidoscope_nether/dish/soul_lamb_chop/2:
+    material: minecraft:paper
+    model: kaleidoscope_nether:block/food/soul_lamb_chop/soul_lamb_chop_2
+  show:kaleidoscope_nether/dish/soul_lamb_chop/3:
+    material: minecraft:paper
+    model: kaleidoscope_nether:block/food/soul_lamb_chop/soul_lamb_chop_3
+  show:kaleidoscope_nether/dish/braised_pork_rice/0:
+    material: minecraft:paper
+    model: kaleidoscope_nether:block/food/braised_pork_rice/braised_pork_rice_0
+  show:kaleidoscope_nether/dish/braised_pork_rice/1:
+    material: minecraft:paper
+    model: kaleidoscope_nether:block/food/braised_pork_rice/braised_pork_rice_1
+  show:kaleidoscope_nether/dish/braised_pork_rice/2:
+    material: minecraft:paper
+    model: kaleidoscope_nether:block/food/braised_pork_rice/braised_pork_rice_2
+  show:kaleidoscope_nether/dish/braised_pork_rice/3:
+    material: minecraft:paper
+    model: kaleidoscope_nether:block/food/braised_pork_rice/braised_pork_rice_3
+  show:kaleidoscope_nether/dish/braised_pork_rice/4:
+    material: minecraft:paper
+    model: kaleidoscope_nether:block/food/braised_pork_rice/braised_pork_rice_4
+  show:kaleidoscope_nether/dish/braised_lion_head/0:
+    material: minecraft:paper
+    model: kaleidoscope_nether:block/food/braised_lion_head/braised_lion_head_0
+  show:kaleidoscope_nether/dish/braised_lion_head/1:
+    material: minecraft:paper
+    model: kaleidoscope_nether:block/food/braised_lion_head/braised_lion_head_1
+  show:kaleidoscope_nether/dish/braised_lion_head/2:
+    material: minecraft:paper
+    model: kaleidoscope_nether:block/food/braised_lion_head/braised_lion_head_2
+  show:kaleidoscope_nether/dish/braised_lion_head/3:
+    material: minecraft:paper
+    model: kaleidoscope_nether:block/food/braised_lion_head/braised_lion_head_3
+  show:kaleidoscope_nether/dish/braised_lion_head/4:
+    material: minecraft:paper
+    model: kaleidoscope_nether:block/food/braised_lion_head/braised_lion_head_4
+  show:kaleidoscope_nether/dish/braised_lion_head/5:
+    material: minecraft:paper
+    model: kaleidoscope_nether:block/food/braised_lion_head/braised_lion_head_5
+  show:kaleidoscope_nether/dish/corn_carrot_pork_rib_soup/0:
+    material: minecraft:paper
+    model: kaleidoscope_nether:block/food/corn_carrot_pork_rib_soup/corn_carrot_pork_rib_soup_0
+  show:kaleidoscope_nether/dish/corn_carrot_pork_rib_soup/1:
+    material: minecraft:paper
+    model: kaleidoscope_nether:block/food/corn_carrot_pork_rib_soup/corn_carrot_pork_rib_soup_1
+  show:kaleidoscope_nether/dish/corn_carrot_pork_rib_soup/2:
+    material: minecraft:paper
+    model: kaleidoscope_nether:block/food/corn_carrot_pork_rib_soup/corn_carrot_pork_rib_soup_2
+  show:kaleidoscope_nether/dish/corn_carrot_pork_rib_soup/3:
+    material: minecraft:paper
+    model: kaleidoscope_nether:block/food/corn_carrot_pork_rib_soup/corn_carrot_pork_rib_soup_3

@@ -1,0 +1,19 @@
+items:
+  show:kaleidoscope_nether/chopping_board/ham/0:
+    material: minecraft:paper
+    model: kaleidoscope_nether:chopping_board/ham/0
+  show:kaleidoscope_nether/chopping_board/ham/1:
+    material: minecraft:paper
+    model: kaleidoscope_nether:chopping_board/ham/1
+  show:kaleidoscope_nether/chopping_board/ham/2:
+    material: minecraft:paper
+    model: kaleidoscope_nether:chopping_board/ham/2
+  show:kaleidoscope_nether/chopping_board/ham/3:
+    material: minecraft:paper
+    model: kaleidoscope_nether:chopping_board/ham/3
+  show:kaleidoscope_nether/chopping_board/ham/4:
+    material: minecraft:paper
+    model: kaleidoscope_nether:chopping_board/ham/4
+  show:kaleidoscope_nether/chopping_board/ham/5:
+    material: minecraft:paper
+    model: kaleidoscope_nether:chopping_board/ham/5
