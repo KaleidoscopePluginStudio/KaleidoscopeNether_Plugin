@@ -3,6 +3,7 @@ package ict.minesunshineone.nether.effect;
 import ict.minesunshineone.nether.NetherPlatform;
 import ict.minesunshineone.nether.plugin.KaleidoscopeNetherPlugin;
 import io.papermc.paper.event.entity.EntityKnockbackEvent;
+import net.kaleidoscope.lib.combat.DamageArmorHooks;
 import net.kaleidoscope.lib.combat.RangedActors;
 import net.kaleidoscope.lib.effect.EffectCategory;
 import net.kaleidoscope.lib.effect.EffectDefinition;
@@ -165,6 +166,7 @@ public final class NetherEffects extends LivingEffects {
         } else {
             this.crimsonUsers.remove(actor.getUniqueId());
         }
+        DamageArmorHooks.instance().setActive(this.plugin, DamageArmorHooks.Stage.ARMOR, !this.crimsonUsers.isEmpty());
         boolean tropical = has(actor, TROPICAL);
         if (tropical) {
             this.striderUsers.add(actor.getUniqueId());
@@ -187,6 +189,7 @@ public final class NetherEffects extends LivingEffects {
     @Override
     protected void departed(LivingEntity actor) {
         this.crimsonUsers.remove(actor.getUniqueId());
+        DamageArmorHooks.instance().setActive(this.plugin, DamageArmorHooks.Stage.ARMOR, !this.crimsonUsers.isEmpty());
         this.striderUsers.remove(actor.getUniqueId());
         syncSpeedHook();
         this.tropicalProjection.departed(actor);

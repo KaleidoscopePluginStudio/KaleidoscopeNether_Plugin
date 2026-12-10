@@ -65,7 +65,8 @@ public final class KaleidoscopeNetherPlugin extends AddonPlugin {
     private StateBlockShape poisonShape;
     private StateBlockShape pepperShape;
     private GhastPendantListener pendant;
-    private AutoCloseable heartHooks;
+    private BlazeHeartBehavior heart;
+    private NetherPlatform.ActiveHook heartHooks;
     private final List<StateBlockShape> vineShapes = new ArrayList<>();
     private final ThreadLocal<ArrayDeque<Boolean>> blowgunScopes = new ThreadLocal<>();
 
@@ -226,9 +227,12 @@ public final class KaleidoscopeNetherPlugin extends AddonPlugin {
         getServer().getPluginManager().registerEvents(this.potions, this);
         this.potions.start();
 
-        BlazeHeartBehavior heart = new BlazeHeartBehavior(this.platform);
-        ItemBehaviors.register(Key.of(BlazeHeartBehavior.ID), (pack, path, id, section) -> heart);
-        this.heartHooks = this.platform.installBlazeHeartHooks(heart::tick, heart::hit, heart::skipEntityHit);
+        this.heart = new BlazeHeartBehavior(this.platform);
+        getServer().getPluginManager().registerEvents(this.heart, this);
+        ItemBehaviors.register(Key.of(BlazeHeartBehavior.ID), (pack, path, id, section) -> this.heart);
+        this.heartHooks = this.platform.installBlazeHeartHooks(
+                this.heart::tick, this.heart::hit, this.heart::skipEntityHit, this.heart::hasActiveProjectiles);
+        this.heart.onActiveChanged(this.heartHooks::syncActive);
 
         for (NetherVineBehavior.Profile profile : List.of(NetherVineBehavior.TWISTING, NetherVineBehavior.WEEPING)) {
             for (String id : List.of(profile.head(), profile.body())) {
@@ -277,6 +281,7 @@ public final class KaleidoscopeNetherPlugin extends AddonPlugin {
 
         // Crimson armor reduction registered at priority 10 (ahead of End Void armor bypass at priority 20).
         DamageArmorHooks.instance().register(this, DamageArmorHooks.Stage.ARMOR, 10, this.effects::armor);
+        DamageArmorHooks.instance().setActive(this, DamageArmorHooks.Stage.ARMOR, false);
         this.speedHook = this.platform.installSpeedHook(this.effects::nativeSpeed, this.effects::speedNeeded);
         this.effects.onSpeedUsersChanged(this.speedHook::syncActive);
         this.effects.start();
@@ -341,10 +346,16 @@ public final class KaleidoscopeNetherPlugin extends AddonPlugin {
             closeQuietly(this.heartHooks);
         } finally {
             try {
-                this.vineShapes.forEach(StateBlockShape::close);
-                this.vineShapes.clear();
+                if (this.heart != null) {
+                    this.heart.close();
+                }
             } finally {
-                closeItems();
+                try {
+                    this.vineShapes.forEach(StateBlockShape::close);
+                    this.vineShapes.clear();
+                } finally {
+                    closeItems();
+                }
             }
         }
     }

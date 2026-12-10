@@ -1,5 +1,7 @@
 package ict.minesunshineone.nether.item;
 
+import com.destroystokyo.paper.event.entity.EntityAddToWorldEvent;
+import com.destroystokyo.paper.event.entity.EntityRemoveFromWorldEvent;
 import ict.minesunshineone.nether.NetherPlatform;
 import net.kaleidoscope.lib.item.Items;
 import net.momirealms.craftengine.bukkit.plugin.BukkitCraftEngine;
@@ -22,21 +24,87 @@ import org.bukkit.entity.Entity;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.entity.Snowball;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.HandlerList;
+import org.bukkit.event.Listener;
+import org.bukkit.event.world.EntitiesLoadEvent;
 import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.persistence.PersistentDataType;
 
+import java.util.Set;
+import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ThreadLocalRandom;
 
 /** Vanilla collision/drag/tracking plus source-only gravity and hit behavior. */
-public final class BlazeHeartBehavior extends ItemBehavior {
+public final class BlazeHeartBehavior extends ItemBehavior implements Listener, AutoCloseable {
     public static final String ID = "kaleidoscope_nether:blaze_heart";
     private static final NamespacedKey MARK = new NamespacedKey("kaleidoscope_nether", "blaze_heart_projectile");
 
     private final NetherPlatform platform;
+    private final Set<UUID> activeProjectiles = ConcurrentHashMap.newKeySet();
+    private volatile Runnable activeSync;
 
     public BlazeHeartBehavior(NetherPlatform platform) {
         this.platform = platform;
+    }
+
+    public boolean hasActiveProjectiles() {
+        return !this.activeProjectiles.isEmpty();
+    }
+
+    public void onActiveChanged(Runnable sync) {
+        this.activeSync = sync;
+        if (sync != null) {
+            sync.run();
+        }
+    }
+
+    private void syncHook() {
+        Runnable sync = this.activeSync;
+        if (sync != null) {
+            sync.run();
+        }
+    }
+
+    private void track(UUID id) {
+        if (this.activeProjectiles.add(id)) {
+            syncHook();
+        }
+    }
+
+    private void untrack(UUID id) {
+        if (!this.activeProjectiles.isEmpty() && this.activeProjectiles.remove(id)) {
+            syncHook();
+        }
+    }
+
+    @EventHandler
+    public void added(EntityAddToWorldEvent event) {
+        if (event.getEntity() instanceof Snowball snowball
+                && Bukkit.isOwnedByCurrentRegion(snowball)
+                && snowball.getPersistentDataContainer().has(MARK, PersistentDataType.BYTE)) {
+            track(snowball.getUniqueId());
+        }
+    }
+
+    @EventHandler
+    public void loaded(EntitiesLoadEvent event) {
+        for (Entity entity : event.getEntities()) {
+            if (entity instanceof Snowball snowball
+                    && Bukkit.isOwnedByCurrentRegion(snowball)
+                    && snowball.getPersistentDataContainer().has(MARK, PersistentDataType.BYTE)) {
+                track(snowball.getUniqueId());
+            }
+        }
+    }
+
+    @EventHandler
+    public void removed(EntityRemoveFromWorldEvent event) {
+        if (event.getEntity() instanceof Snowball) {
+            untrack(event.getEntity().getUniqueId());
+        }
     }
 
     private static boolean known(Location at) {
@@ -73,8 +141,10 @@ public final class BlazeHeartBehavior extends ItemBehavior {
             entity.setItem(held.asOne());
             entity.getPersistentDataContainer().set(MARK, PersistentDataType.BYTE, (byte) 1);
             this.platform.shootFromRotation(entity, player.minecraftPlayer(), before.getPitch(), before.getYaw(), 0f, 1.5f, 1f);
+            track(entity.getUniqueId());
         });
         if (!projectile.isValid() || !ready(actor, before, slot, held)) {
+            untrack(projectile.getUniqueId());
             if (Bukkit.isOwnedByCurrentRegion(projectile) && projectile.isValid()) {
                 projectile.remove();
             }
@@ -88,7 +158,10 @@ public final class BlazeHeartBehavior extends ItemBehavior {
         return InteractionResult.SUCCESS_AND_CANCEL;
     }
 
-    private static Snowball marked(Object raw) {
+    private Snowball marked(Object raw) {
+        if (this.activeProjectiles.isEmpty() || !this.activeProjectiles.contains(EntityProxy.INSTANCE.getUUID(raw))) {
+            return null;
+        }
         Entity entity = EntityProxy.INSTANCE.getBukkitEntity(raw);
         return entity instanceof Snowball snowball
                 && Bukkit.isOwnedByCurrentRegion(snowball)
@@ -130,6 +203,7 @@ public final class BlazeHeartBehavior extends ItemBehavior {
             }
             at.getWorld().createExplosion(at.getX(), at.getY(), at.getZ(), 3f, false, false, source);
         } finally {
+            untrack(projectile.getUniqueId());
             projectile.remove();
         }
         return true;
@@ -145,5 +219,12 @@ public final class BlazeHeartBehavior extends ItemBehavior {
             }
         }
         return true;
+    }
+
+    @Override
+    public void close() {
+        this.activeSync = null;
+        this.activeProjectiles.clear();
+        HandlerList.unregisterAll(this);
     }
 }

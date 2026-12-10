@@ -1,5 +1,7 @@
 package ict.minesunshineone.nether.item;
 
+import com.destroystokyo.paper.event.entity.EntityAddToWorldEvent;
+import com.destroystokyo.paper.event.entity.EntityRemoveFromWorldEvent;
 import ict.minesunshineone.nether.NetherPlatform;
 import ict.minesunshineone.nether.effect.NetherEffectRules;
 import ict.minesunshineone.nether.plugin.KaleidoscopeNetherPlugin;
@@ -28,6 +30,7 @@ import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.entity.LingeringPotionSplashEvent;
 import org.bukkit.event.entity.PotionSplashEvent;
 import org.bukkit.event.entity.ProjectileLaunchEvent;
+import org.bukkit.event.world.EntitiesLoadEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.projectiles.ProjectileSource;
@@ -37,6 +40,8 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
 
 public final class PoisonPotions implements Listener, AutoCloseable {
     public static final String EFFECT = "kaleidoscope_nether:mysterious_poison";
@@ -52,12 +57,36 @@ public final class PoisonPotions implements Listener, AutoCloseable {
 
     private final KaleidoscopeNetherPlugin plugin;
     private final NetherPlatform platform;
-    private AutoCloseable hooks;
+    private final Set<UUID> activeClouds = ConcurrentHashMap.newKeySet();
+    private NetherPlatform.ActiveHook hooks;
     private volatile boolean closed;
 
     public PoisonPotions(KaleidoscopeNetherPlugin plugin, NetherPlatform platform) {
         this.plugin = plugin;
         this.platform = platform;
+    }
+
+    public boolean hasActiveClouds() {
+        return !this.activeClouds.isEmpty();
+    }
+
+    private void syncCloudHook() {
+        NetherPlatform.ActiveHook active = this.hooks;
+        if (active != null) {
+            active.syncActive();
+        }
+    }
+
+    private void trackCloud(UUID id) {
+        if (this.activeClouds.add(id)) {
+            syncCloudHook();
+        }
+    }
+
+    private void untrackCloud(UUID id) {
+        if (!this.activeClouds.isEmpty() && this.activeClouds.remove(id)) {
+            syncCloudHook();
+        }
     }
 
     public void start() {
@@ -67,8 +96,36 @@ public final class PoisonPotions implements Listener, AutoCloseable {
                     this::marked,
                     this::customTarget,
                     this::validateRecipient,
-                    this::applyCloud
+                    this::applyCloud,
+                    this::hasActiveClouds
             );
+        }
+    }
+
+    @EventHandler
+    public void cloudAdded(EntityAddToWorldEvent event) {
+        if (event.getEntity() instanceof AreaEffectCloud cloud
+                && Bukkit.isOwnedByCurrentRegion(cloud)
+                && cloud.getPersistentDataContainer().has(CLOUD, PersistentDataType.BYTE)) {
+            trackCloud(cloud.getUniqueId());
+        }
+    }
+
+    @EventHandler
+    public void cloudsLoaded(EntitiesLoadEvent event) {
+        for (Entity entity : event.getEntities()) {
+            if (entity instanceof AreaEffectCloud cloud
+                    && Bukkit.isOwnedByCurrentRegion(cloud)
+                    && cloud.getPersistentDataContainer().has(CLOUD, PersistentDataType.BYTE)) {
+                trackCloud(cloud.getUniqueId());
+            }
+        }
+    }
+
+    @EventHandler
+    public void cloudRemoved(EntityRemoveFromWorldEvent event) {
+        if (event.getEntity() instanceof AreaEffectCloud) {
+            untrackCloud(event.getEntity().getUniqueId());
         }
     }
 
@@ -199,6 +256,7 @@ public final class PoisonPotions implements Listener, AutoCloseable {
         }
         event.allowsEmptyCreation(true);
         cloud.getPersistentDataContainer().set(CLOUD, PersistentDataType.BYTE, (byte) 1);
+        trackCloud(cloud.getUniqueId());
         ProjectileSource source = cloud.getSource();
         if (source == null && owner != null && EntityProxy.INSTANCE.getBukkitEntity(owner) instanceof LivingEntity actor) {
             source = actor;
@@ -229,6 +287,7 @@ public final class PoisonPotions implements Listener, AutoCloseable {
 
     private boolean marked(Object raw) {
         return !this.closed
+                && this.activeClouds.contains(EntityProxy.INSTANCE.getUUID(raw))
                 && EntityProxy.INSTANCE.getBukkitEntity(raw) instanceof AreaEffectCloud cloud
                 && cloud.getPersistentDataContainer().has(CLOUD, PersistentDataType.BYTE);
     }
@@ -276,6 +335,7 @@ public final class PoisonPotions implements Listener, AutoCloseable {
     @Override
     public void close() {
         this.closed = true;
+        this.activeClouds.clear();
         try {
             if (this.hooks != null) {
                 this.hooks.close();

@@ -8,6 +8,7 @@ import java.util.function.Predicate;
 
 /** Server-loader boundary for AreaEffectCloud's native effect traversal (pure JDK, zero inner classes). */
 public final class PoisonCloudBridge {
+    public static volatile boolean active;
     public static volatile Predicate<Object> marked;
     public static volatile BiPredicate<Object, Object> target;
     public static volatile Predicate<Object[]> validate;
@@ -17,6 +18,9 @@ public final class PoisonCloudBridge {
     }
 
     private static boolean custom(Object cloud) {
+        if (!active) {
+            return false;
+        }
         Predicate<Object> marker = marked;
         return marker != null && marker.test(cloud);
     }
@@ -29,11 +33,17 @@ public final class PoisonCloudBridge {
         if (!noNativeEffect) {
             return false;
         }
+        if (!active) {
+            return true;
+        }
         BiPredicate<Object, Object> test = target;
         return test == null || !custom(cloud) || !test.test(cloud, entity);
     }
 
     public static boolean accept(Object cloud, Object entity, List<?> effects, Map<?, ?> victims) {
+        if (!active) {
+            return true;
+        }
         Predicate<Object[]> guard = validate;
         if (guard == null || !custom(cloud)) {
             return true;
@@ -42,6 +52,9 @@ public final class PoisonCloudBridge {
     }
 
     public static void apply(Object cloud, Object entity) {
+        if (!active) {
+            return;
+        }
         BiConsumer<Object, Object> effect = apply;
         if (effect != null && custom(cloud)) {
             effect.accept(cloud, entity);

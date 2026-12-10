@@ -262,8 +262,9 @@ public final class NetherPlatformImpl implements NetherPlatform {
     }
 
     @Override
-    public AutoCloseable installBlazeHeartHooks(Consumer<Object> tick, BiPredicate<Object, Object> hit, Predicate<Object> skipEntityHit) {
-        return new BlazeHeartCompat(tick, hit, skipEntityHit);
+    public ActiveHook installBlazeHeartHooks(Consumer<Object> tick, BiPredicate<Object, Object> hit,
+                                             Predicate<Object> skipEntityHit, BooleanSupplier active) {
+        return new BlazeHeartCompat(tick, hit, skipEntityHit, active);
     }
 
     @Override
@@ -272,8 +273,8 @@ public final class NetherPlatformImpl implements NetherPlatform {
     }
 
     @Override
-    public AutoCloseable installPoisonCloudHooks(ClassLoader loader, Predicate<Object> marked, BiPredicate<Object, Object> eligible,
-                                                 Predicate<Object[]> guard, BiConsumer<Object, Object> effect) {
-        return new PoisonCloudHooks(loader, marked, eligible, guard, effect);
+    public ActiveHook installPoisonCloudHooks(ClassLoader loader, Predicate<Object> marked, BiPredicate<Object, Object> eligible,
+                                              Predicate<Object[]> guard, BiConsumer<Object, Object> effect, BooleanSupplier active) {
+        return new PoisonCloudHooks(loader, marked, eligible, guard, effect, active);
     }
 }

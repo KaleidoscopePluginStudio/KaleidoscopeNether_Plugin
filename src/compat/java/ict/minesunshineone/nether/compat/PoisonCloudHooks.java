@@ -1,5 +1,6 @@
 package ict.minesunshineone.nether.compat;
 
+import ict.minesunshineone.nether.NetherPlatform;
 import net.kaleidoscope.lib.compat.NativeHookInstaller;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.AreaEffectCloud;
@@ -24,13 +25,14 @@ import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicReference;
 import java.util.function.BiConsumer;
 import java.util.function.BiPredicate;
+import java.util.function.BooleanSupplier;
 import java.util.function.Predicate;
 
 import static net.momirealms.craftengine.libraries.bytebuddy.matcher.ElementMatchers.hasDescriptor;
 import static net.momirealms.craftengine.libraries.bytebuddy.matcher.ElementMatchers.named;
 
 /** Multi-version (1.21.1 tick() / >=1.21.2 serverTick(ServerLevel); 1-arg / 2-arg forEachEffect) AreaEffectCloud weave. */
-final class PoisonCloudHooks implements AutoCloseable {
+final class PoisonCloudHooks implements NetherPlatform.ActiveHook {
     static final String TARGET = "net.minecraft.world.entity.AreaEffectCloud";
     private static final String CLOUD = TARGET.replace('.', '/');
     private static final String BRIDGE = PoisonCloudBridge.class.getName().replace('.', '/');
@@ -39,16 +41,22 @@ final class PoisonCloudHooks implements AutoCloseable {
 
     private final Instrumentation agent;
     private final ResettableClassFileTransformer transformer;
+    private final Field activeField;
     private final Field marker;
     private final Field target;
     private final Field validate;
     private final Field apply;
+    private final BooleanSupplier activeCheck;
+    private final Object activeLock = new Object();
+    private boolean activeState;
+    private boolean closed;
 
     PoisonCloudHooks(ClassLoader loader, Predicate<Object> marked, BiPredicate<Object, Object> eligible,
-                     Predicate<Object[]> guard, BiConsumer<Object, Object> effect) {
+                     Predicate<Object[]> guard, BiConsumer<Object, Object> effect, BooleanSupplier activeCheck) {
         boolean useServerTick = VersionHelper.isOrAbove1_21_2;
         String methodName = useServerTick ? "serverTick" : "tick";
         String methodDescriptor = useServerTick ? "(Lnet/minecraft/server/level/ServerLevel;)V" : "()V";
+        this.activeCheck = activeCheck;
         try {
             if (useServerTick) {
                 AreaEffectCloud.class.getDeclaredMethod("serverTick", ServerLevel.class);
@@ -56,6 +64,7 @@ final class PoisonCloudHooks implements AutoCloseable {
                 AreaEffectCloud.class.getDeclaredMethod("tick");
             }
             Class<?> bridge = NativeHookInstaller.injectClass(AreaEffectCloud.class.getClassLoader(), PoisonCloudBridge.class);
+            this.activeField = bridge.getField("active");
             this.marker = bridge.getField("marked");
             this.target = bridge.getField("target");
             this.validate = bridge.getField("validate");
@@ -91,6 +100,7 @@ final class PoisonCloudHooks implements AutoCloseable {
             throw new IllegalStateException("Native poison cloud hook failed", failure.get());
         }
         try {
+            this.activeField.setBoolean(null, false);
             this.target.set(null, eligible);
             this.validate.set(null, guard);
             this.apply.set(null, effect);
@@ -98,6 +108,26 @@ final class PoisonCloudHooks implements AutoCloseable {
         } catch (IllegalAccessException error) {
             this.transformer.reset(this.agent, AgentBuilder.RedefinitionStrategy.RETRANSFORMATION);
             throw new IllegalStateException(error);
+        }
+        syncActive();
+    }
+
+    @Override
+    public void syncActive() {
+        synchronized (this.activeLock) {
+            if (this.closed) {
+                return;
+            }
+            boolean want = this.activeCheck.getAsBoolean();
+            if (want == this.activeState) {
+                return;
+            }
+            try {
+                this.activeField.setBoolean(null, want);
+                this.activeState = want;
+            } catch (IllegalAccessException error) {
+                throw new IllegalStateException(error);
+            }
         }
     }
 
@@ -235,13 +265,18 @@ final class PoisonCloudHooks implements AutoCloseable {
 
     @Override
     public void close() {
-        try {
-            this.marker.set(null, null);
-            this.target.set(null, null);
-            this.validate.set(null, null);
-            this.apply.set(null, null);
-        } catch (IllegalAccessException error) {
-            throw new IllegalStateException(error);
+        synchronized (this.activeLock) {
+            this.closed = true;
+            this.activeState = false;
+            try {
+                this.activeField.setBoolean(null, false);
+                this.marker.set(null, null);
+                this.target.set(null, null);
+                this.validate.set(null, null);
+                this.apply.set(null, null);
+            } catch (IllegalAccessException error) {
+                throw new IllegalStateException(error);
+            }
         }
         if (!this.transformer.reset(this.agent, AgentBuilder.RedefinitionStrategy.RETRANSFORMATION)) {
             throw new IllegalStateException("Native poison cloud hook reset rejected");

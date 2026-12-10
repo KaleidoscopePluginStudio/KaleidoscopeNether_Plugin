@@ -80,10 +80,11 @@ public interface NetherPlatform {
 
     ActiveHook installSpeedHook(Function<Object, Float> speedCallback, BooleanSupplier speedActive);
 
-    AutoCloseable installBlazeHeartHooks(Consumer<Object> tick, BiPredicate<Object, Object> hit, Predicate<Object> skipEntityHit);
+    ActiveHook installBlazeHeartHooks(Consumer<Object> tick, BiPredicate<Object, Object> hit,
+                                      Predicate<Object> skipEntityHit, BooleanSupplier active);
 
     AutoCloseable installBlowgunHooks(Function<Object, AutoCloseable> scope, IntFunction<Float> power);
 
-    AutoCloseable installPoisonCloudHooks(ClassLoader loader, Predicate<Object> marked, BiPredicate<Object, Object> eligible,
-                                          Predicate<Object[]> guard, BiConsumer<Object, Object> effect);
+    ActiveHook installPoisonCloudHooks(ClassLoader loader, Predicate<Object> marked, BiPredicate<Object, Object> eligible,
+                                       Predicate<Object[]> guard, BiConsumer<Object, Object> effect, BooleanSupplier active);
 }
