@@ -60,6 +60,7 @@ public final class NetherEffects extends LivingEffects {
     private final TropicalProjection tropicalProjection;
     private final Set<UUID> crimsonUsers = ConcurrentHashMap.newKeySet();
     private final Set<UUID> striderUsers = ConcurrentHashMap.newKeySet();
+    private volatile Runnable speedSync;
 
     public NetherEffects(KaleidoscopeNetherPlugin plugin, NetherPlatform platform) {
         super(plugin, plugin.namespace());
@@ -133,8 +134,23 @@ public final class NetherEffects extends LivingEffects {
         });
     }
 
+    public void onSpeedUsersChanged(Runnable sync) {
+        this.speedSync = sync;
+        if (sync != null) {
+            sync.run();
+        }
+    }
+
+    private void syncSpeedHook() {
+        Runnable sync = this.speedSync;
+        if (sync != null) {
+            sync.run();
+        }
+    }
+
     @Override
     public void close() {
+        this.speedSync = null;
         try {
             this.tropicalProjection.close();
         } finally {
@@ -155,6 +171,7 @@ public final class NetherEffects extends LivingEffects {
         } else {
             this.striderUsers.remove(actor.getUniqueId());
         }
+        syncSpeedHook();
         this.tropicalProjection.update(actor, tropical);
         if (actor instanceof Player player && Bukkit.isOwnedByCurrentRegion(player) && has(actor, STAR_BLESSING)) {
             Advancement advancement = Bukkit.getAdvancement(NamespacedKey.minecraft("kaleidoscope_nether/star_blessing_buff"));
@@ -171,6 +188,7 @@ public final class NetherEffects extends LivingEffects {
     protected void departed(LivingEntity actor) {
         this.crimsonUsers.remove(actor.getUniqueId());
         this.striderUsers.remove(actor.getUniqueId());
+        syncSpeedHook();
         this.tropicalProjection.departed(actor);
     }
 

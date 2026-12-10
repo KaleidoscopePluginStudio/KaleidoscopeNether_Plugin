@@ -11,6 +11,7 @@ import org.bukkit.inventory.ItemStack;
 
 import java.util.function.BiConsumer;
 import java.util.function.BiPredicate;
+import java.util.function.BooleanSupplier;
 import java.util.function.Consumer;
 import java.util.function.Function;
 import java.util.function.IntFunction;
@@ -20,6 +21,13 @@ import java.util.function.Predicate;
  * Strongly typed boundary between Paper-1.21.1-clean main code and multi-version NMS/ByteBuddy compat adapters.
  */
 public interface NetherPlatform {
+    interface ActiveHook extends AutoCloseable {
+        void syncActive();
+
+        @Override
+        void close();
+    }
+
     static NetherPlatform load() {
         try {
             return (NetherPlatform) Class.forName("ict.minesunshineone.nether.compat.NetherPlatformImpl")
@@ -70,7 +78,7 @@ public interface NetherPlatform {
 
     boolean dispatchBlazeSuperHit(Object rawProjectile, Object hitResult);
 
-    AutoCloseable installSpeedHook(Function<Object, Float> speedCallback);
+    ActiveHook installSpeedHook(Function<Object, Float> speedCallback, BooleanSupplier speedActive);
 
     AutoCloseable installBlazeHeartHooks(Consumer<Object> tick, BiPredicate<Object, Object> hit, Predicate<Object> skipEntityHit);
 

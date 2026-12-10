@@ -61,7 +61,7 @@ public final class KaleidoscopeNetherPlugin extends AddonPlugin {
     private AutoCloseable blowgunHooks;
     private PoisonPotions potions;
     private NetherEffects effects;
-    private AutoCloseable speedHook;
+    private NetherPlatform.ActiveHook speedHook;
     private StateBlockShape poisonShape;
     private StateBlockShape pepperShape;
     private GhastPendantListener pendant;
@@ -277,7 +277,8 @@ public final class KaleidoscopeNetherPlugin extends AddonPlugin {
 
         // Crimson armor reduction registered at priority 10 (ahead of End Void armor bypass at priority 20).
         DamageArmorHooks.instance().register(this, DamageArmorHooks.Stage.ARMOR, 10, this.effects::armor);
-        this.speedHook = this.platform.installSpeedHook(this.effects::nativeSpeed);
+        this.speedHook = this.platform.installSpeedHook(this.effects::nativeSpeed, this.effects::speedNeeded);
+        this.effects.onSpeedUsersChanged(this.speedHook::syncActive);
         this.effects.start();
 
         this.stars = new StarDustRecipes();

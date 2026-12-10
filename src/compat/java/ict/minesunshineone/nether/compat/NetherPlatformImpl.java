@@ -37,6 +37,7 @@ import java.lang.invoke.MethodType;
 import java.lang.reflect.Method;
 import java.util.function.BiConsumer;
 import java.util.function.BiPredicate;
+import java.util.function.BooleanSupplier;
 import java.util.function.Consumer;
 import java.util.function.Function;
 import java.util.function.IntFunction;
@@ -256,8 +257,8 @@ public final class NetherPlatformImpl implements NetherPlatform {
     }
 
     @Override
-    public AutoCloseable installSpeedHook(Function<Object, Float> speedCallback) {
-        return new NetherSpeedHook(speedCallback);
+    public ActiveHook installSpeedHook(Function<Object, Float> speedCallback, BooleanSupplier speedActive) {
+        return new NetherSpeedHook(speedCallback, speedActive);
     }
 
     @Override
