@@ -2,6 +2,9 @@ package ict.minesunshineone.nether.item;
 
 import ict.minesunshineone.nether.plugin.KaleidoscopeNetherPlugin;
 import ict.minesunshineone.nether.effect.NetherEffectRules;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.momirealms.craftengine.proxy.bukkit.craftbukkit.entity.CraftEntityProxy;
+import net.momirealms.craftengine.proxy.minecraft.world.entity.EntityProxy;
 import org.bukkit.*;
 import org.bukkit.entity.*;
 import org.bukkit.event.*;
@@ -10,9 +13,6 @@ import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.PotionMeta;
 import org.bukkit.persistence.PersistentDataType;
 import java.util.*;
-import java.lang.invoke.*;
-import net.momirealms.craftengine.proxy.bukkit.craftbukkit.entity.CraftEntityProxy;
-import net.momirealms.craftengine.proxy.minecraft.world.entity.EntityProxy;
 
 public final class PoisonPotions implements Listener,AutoCloseable {
     public static final String EFFECT="kaleidoscope_nether:mysterious_poison",MARK="ict_kaleidoscope_nether_mysterious_poison";
@@ -20,13 +20,13 @@ public final class PoisonPotions implements Listener,AutoCloseable {
     private static final NamespacedKey CLOUD_PLAYER=new NamespacedKey("kaleidoscope_nether","poison_cloud_player");
     private final KaleidoscopeNetherPlugin plugin;
     private PoisonCloudHooks hooks;
-    private static final MethodHandle AFFECTED,CAN_RECEIVE,CLOUD_OWNER;
-    private static final Class<?> LIVING;
-    static{try{LIVING=Class.forName("net.minecraft.world.entity.LivingEntity");AFFECTED=MethodHandles.publicLookup().findVirtual(LIVING,"isAffectedByPotions",MethodType.methodType(boolean.class)).asType(MethodType.methodType(boolean.class,Object.class));CAN_RECEIVE=MethodHandles.publicLookup().findVirtual(LIVING,"canBeAffected",MethodType.methodType(boolean.class,Class.forName("net.minecraft.world.effect.MobEffectInstance"))).asType(MethodType.methodType(boolean.class,Object.class,Object.class));CLOUD_OWNER=MethodHandles.publicLookup().findVirtual(Class.forName("net.minecraft.world.entity.AreaEffectCloud"),"setOwner",MethodType.methodType(void.class,LIVING)).asType(MethodType.methodType(void.class,Object.class,Object.class));}catch(ReflectiveOperationException error){throw new IllegalStateException("Native potion eligibility/ownership changed",error);}}
     private volatile boolean closed;
     public PoisonPotions(KaleidoscopeNetherPlugin plugin){this.plugin=plugin;}
     public void start(){if(!closed&&hooks==null)hooks=new PoisonCloudHooks(getClass().getClassLoader(), this::marked, this::customTarget, this::validateRecipient, this::applyCloud);}
-    private static boolean eligible(LivingEntity target){if(!Bukkit.isOwnedByCurrentRegion(target)||target.isDead()||target instanceof Player player&&player.getGameMode()==GameMode.SPECTATOR)return false;try{return (boolean)AFFECTED.invokeExact(CraftEntityProxy.INSTANCE.getEntity(target));}catch(Throwable error){throw new IllegalStateException("Cannot evaluate native potion target",error);}}
+    private static boolean eligible(LivingEntity target){
+        if(!Bukkit.isOwnedByCurrentRegion(target)||target.isDead()||target instanceof Player player&&player.getGameMode()==GameMode.SPECTATOR)return false;
+        return ((net.minecraft.world.entity.LivingEntity) CraftEntityProxy.INSTANCE.getEntity(target)).isAffectedByPotions();
+    }
     public static boolean isPoison(ItemStack stack){return stack!=null&&stack.getItemMeta() instanceof PotionMeta meta&&MARK.equals(meta.getCustomPotionName());}
     public void consumed(LivingEntity actor,ItemStack stack){if(stack.getType()==Material.POTION&&isPoison(stack))plugin.effects().apply(actor,EFFECT,1500,0);}
     @EventHandler(priority=EventPriority.MONITOR,ignoreCancelled=true) public void arrow(EntityDamageByEntityEvent event){if(event.getDamager() instanceof AbstractArrow arrow&&Bukkit.isOwnedByCurrentRegion(arrow)&&isPoison(arrow.getItem())&&event.getEntity() instanceof LivingEntity target)plugin.effects().arrowPoison(target);}
@@ -77,9 +77,9 @@ public final class PoisonPotions implements Listener,AutoCloseable {
         if (!isPoison(potion.getItem())) return;
         var cloud=event.getAreaEffectCloud();
         Object owner=ict.minesunshineone.addons.util.RangedActors.nativeOwner(potion);
-        if (owner!=null && LIVING.isInstance(owner) && cloud.getSource()==null) try {
-            CLOUD_OWNER.invokeExact(CraftEntityProxy.INSTANCE.getEntity(cloud),owner);
-        } catch (Throwable error) { throw new IllegalStateException("Cannot restore poison cloud shooter identity",error); }
+        if (owner instanceof net.minecraft.world.entity.LivingEntity livingOwner && cloud.getSource() == null) {
+            ((net.minecraft.world.entity.AreaEffectCloud) CraftEntityProxy.INSTANCE.getEntity(cloud)).setOwner(livingOwner);
+        }
         event.allowsEmptyCreation(true);
         cloud.getPersistentDataContainer().set(CLOUD,PersistentDataType.BYTE,(byte)1);
         // EntityReference may only retain a UUID after the player disconnects. Carry the known player type across saves, too.
@@ -116,10 +116,13 @@ public final class PoisonPotions implements Listener,AutoCloseable {
                 || !cloud.isValid() || !Bukkit.isOwnedByCurrentRegion(cloud) || !eligible(target) || target.getWorld()!=cloud.getWorld()) return false;
         if (cloudPvp(target, cloud)) return true;
         // PvP denial applies to custom poison, not to otherwise valid ordinary effects carried by a mixed potion.
-        try {
-            for (Object effect : (List<?>) args[2]) if ((boolean) CAN_RECEIVE.invokeExact(rawTarget, effect)) return true;
-            return false;
-        } catch (Throwable error) { throw new IllegalStateException("Cannot revalidate cloud recipient", error); }
+        net.minecraft.world.entity.LivingEntity nativeTarget = (net.minecraft.world.entity.LivingEntity) rawTarget;
+        for (Object effect : (List<?>) args[2]) {
+            if (nativeTarget.canBeAffected((MobEffectInstance) effect)) {
+                return true;
+            }
+        }
+        return false;
     }
     private void applyCloud(Object rawCloud, Object rawTarget) {
         if (customTarget(rawCloud, rawTarget)) plugin.effects().apply((LivingEntity) EntityProxy.INSTANCE.getBukkitEntity(rawTarget), EFFECT, 375, 0);

@@ -1,5 +1,7 @@
 package ict.minesunshineone.nether.effect;
 
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.LivingEntity;
 import net.momirealms.craftengine.libraries.bytebuddy.agent.ByteBuddyAgent;
 import net.momirealms.craftengine.libraries.bytebuddy.agent.builder.*;
 import net.momirealms.craftengine.libraries.bytebuddy.asm.Advice;
@@ -18,10 +20,8 @@ public final class NetherEffectHooks implements AutoCloseable {
     private final ResettableClassFileTransformer transformer;
     public NetherEffectHooks() {
         try {
-            Class<?> entity = Class.forName("net.minecraft.world.entity.Entity"), living = Class.forName("net.minecraft.world.entity.LivingEntity"), damage = Class.forName("net.minecraft.world.damagesource.DamageSource");
-            living.getDeclaredMethod("getDamageAfterArmorAbsorb", damage, float.class);
-            living.getMethod("getArmorValue"); living.getDeclaredMethod("getBlockSpeedFactor");
-            entity.getMethod("getBukkitEntity"); damage.getMethod("getEntity");
+            LivingEntity.class.getDeclaredMethod("getDamageAfterArmorAbsorb", DamageSource.class, float.class);
+            LivingEntity.class.getDeclaredMethod("getBlockSpeedFactor");
         } catch (ReflectiveOperationException error) { throw new IllegalStateException("Native Nether effect hook signatures changed", error); }
         Instrumentation agent;
         try { agent = ByteBuddyAgent.getInstrumentation(); } catch (IllegalStateException unavailable) { agent = ByteBuddyAgent.install(); }

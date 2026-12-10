@@ -2,6 +2,8 @@ package ict.minesunshineone.nether.item;
 
 import ict.minesunshineone.addons.util.SourceItems;
 import ict.minesunshineone.nether.plugin.KaleidoscopeNetherPlugin;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.Entity;
 import net.momirealms.craftengine.bukkit.util.ItemStackUtils;
 import net.momirealms.craftengine.core.entity.player.InteractionHand;
 import net.momirealms.craftengine.core.entity.player.InteractionResult;
@@ -13,7 +15,6 @@ import org.bukkit.entity.*;
 import org.bukkit.event.*;
 import org.bukkit.event.player.*;
 import org.bukkit.inventory.ItemStack;
-import java.lang.invoke.*;
 import java.util.function.UnaryOperator;
 
 /** Successful native completion owns food settlement; Bukkit events only gate cancelled consumption. */
@@ -22,9 +23,6 @@ public final class NetherFoodListener extends ItemBehavior implements Listener {
     private record Settings(boolean enabled,int cooldown){}
     private final KaleidoscopeNetherPlugin plugin;
     private volatile Settings settings;
-    private static final MethodHandle IGNITE,RESPAWN;
-    static {try{var lookup=MethodHandles.publicLookup();IGNITE=lookup.unreflect(Class.forName("net.minecraft.world.entity.Entity").getMethod("igniteForSeconds",float.class));RESPAWN=lookup.unreflect(Class.forName("net.minecraft.server.level.ServerPlayer").getMethod("getRespawnConfig"));}
-        catch(ReflectiveOperationException error){throw new ExceptionInInitializerError(error);}}
     public NetherFoodListener(KaleidoscopeNetherPlugin plugin) { this.plugin = plugin;reload(); }
     public void reload(){boolean enabled=plugin.getConfig().getBoolean("everlasting-flame-steak.enabled",true);int cooldown=plugin.getConfig().getInt("everlasting-flame-steak.cooldown",300);if(cooldown<0||cooldown>1200)throw new IllegalArgumentException("不灭牛排冷却应为0..1200 tick；保留上一份可用设置");settings=new Settings(enabled,cooldown);}
     @Override public InteractionResult use(net.momirealms.craftengine.core.world.World world,net.momirealms.craftengine.core.entity.player.Player player,InteractionHand hand){if(player==null)return InteractionResult.PASS;var actor=(Player)player.platformPlayer();var stack=(ItemStack)player.getItemInHand(hand).platformItem();return !settings.enabled||actor.hasCooldown(stack)?InteractionResult.FAIL:InteractionResult.PASS;}
@@ -48,7 +46,7 @@ public final class NetherFoodListener extends ItemBehavior implements Listener {
             player.setCooldown(food,settings.cooldown);
         } else if (id.equals("kaleidoscope_nether:lava_roasted_chicken")) {
             player.getWorld().playSound(player.getLocation(),"kaleidoscope_nether:lava_roasted_chicken_eat",SoundCategory.PLAYERS,1,1);
-            try{IGNITE.invoke(CraftEntityProxy.INSTANCE.getEntity(player),29f);}catch(Throwable error){throw new IllegalStateException("Cannot apply source chicken ignition",error);}
+            ((Entity) CraftEntityProxy.INSTANCE.getEntity(player)).igniteForSeconds(29f);
         } else if (id.equals("kaleidoscope_nether:soul_return_rice")||id.equals("kaleidoscope_nether:forgetfulness_soup")) {
             Location target=teleportTarget(player,id);
             if(target!=null)teleport(player,target);
@@ -60,7 +58,9 @@ public final class NetherFoodListener extends ItemBehavior implements Listener {
         else {
             target = player.getRespawnLocation(false);
             if (target == null) {
-                try{if(RESPAWN.invoke(CraftEntityProxy.INSTANCE.getEntity(player))!=null)return null;}catch(Throwable error){throw new IllegalStateException("Cannot read source respawn position",error);}
+                if (((ServerPlayer) CraftEntityProxy.INSTANCE.getEntity(player)).getRespawnConfig() != null) {
+                    return null;
+                }
                 var world=Bukkit.getWorld(NamespacedKey.minecraft("overworld"));
                 if(world==null)return null;
                 target = world.getSpawnLocation();

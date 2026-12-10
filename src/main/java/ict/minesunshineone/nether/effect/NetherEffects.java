@@ -162,11 +162,22 @@ public final class NetherEffects extends LivingEffects {
         if (source.getDirectEntity() instanceof LivingEntity directAttacker) {
             directCrimson = amplifier(directAttacker, "kaleidoscope_nether:crimson");
         }
-        if (!blessing && directCrimson < 0 || !event.isApplicable(EntityDamageEvent.DamageModifier.MAGIC) || !event.isApplicable(EntityDamageEvent.DamageModifier.ABSORPTION)) return;
-        double before = event.getFinalDamage() - event.getDamage(EntityDamageEvent.DamageModifier.ABSORPTION);
-        var after = NetherEffectRules.preDamage(before, target.getAbsorptionAmount(), directCrimson, blessing);
+        if (!blessing && directCrimson < 0) {
+            return;
+        }
+        boolean hasAbsorption = event.isApplicable(EntityDamageEvent.DamageModifier.ABSORPTION);
+        double before = event.getFinalDamage() - (hasAbsorption ? event.getDamage(EntityDamageEvent.DamageModifier.ABSORPTION) : 0.0);
+        if (!Double.isFinite(before) || before < 0.0) {
+            return;
+        }
+        NetherEffectRules.PreDamage after = NetherEffectRules.preDamage(before, target.getAbsorptionAmount(), directCrimson, blessing);
         // Native Pre modifies the post-reduction amount without recalculating armor, then absorption consumes it.
-        event.setDamage(EntityDamageEvent.DamageModifier.MAGIC, event.getDamage(EntityDamageEvent.DamageModifier.MAGIC) + after.reduced() - before);
-        event.setDamage(EntityDamageEvent.DamageModifier.ABSORPTION, -after.absorbed());
+        EntityDamageEvent.DamageModifier modifier = event.isApplicable(EntityDamageEvent.DamageModifier.MAGIC)
+                ? EntityDamageEvent.DamageModifier.MAGIC
+                : EntityDamageEvent.DamageModifier.BASE;
+        event.setDamage(modifier, event.getDamage(modifier) + after.reduced() - before);
+        if (hasAbsorption) {
+            event.setDamage(EntityDamageEvent.DamageModifier.ABSORPTION, -after.absorbed());
+        }
     }
 }

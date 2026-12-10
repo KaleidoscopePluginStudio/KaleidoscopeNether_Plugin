@@ -1,6 +1,8 @@
 package ict.minesunshineone.nether.item;
 
 import ict.minesunshineone.kaleidoscope.util.BridgeBytecode;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.AreaEffectCloud;
 import net.momirealms.craftengine.libraries.bytebuddy.ByteBuddy;
 import net.momirealms.craftengine.libraries.bytebuddy.agent.ByteBuddyAgent;
 import net.momirealms.craftengine.libraries.bytebuddy.agent.builder.*;
@@ -37,8 +39,8 @@ final class PoisonCloudHooks implements AutoCloseable {
     PoisonCloudHooks(ClassLoader loader, Predicate<Object> marked, BiPredicate<Object,Object> eligible,
                      Predicate<Object[]> guard, BiConsumer<Object,Object> effect) {
         try {
-            var cloud = Class.forName(TARGET);
-            cloud.getDeclaredMethod("serverTick", Class.forName("net.minecraft.server.level.ServerLevel"));
+            Class<AreaEffectCloud> cloud = AreaEffectCloud.class;
+            cloud.getDeclaredMethod("serverTick", ServerLevel.class);
             ClassLoader server = cloud.getClassLoader();
             Class<?> bridge;
             try { bridge = Class.forName(BRIDGE_CLASS, false, server); }
