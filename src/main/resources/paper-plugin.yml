@@ -1,7 +1,7 @@
 name: KaleidoscopeNetherPlugin
 version: '${version}'
 main: ict.minesunshineone.nether.plugin.KaleidoscopeNetherPlugin
-bootstrapper: net.kaleidoscope.lib.plugin.SourceEnchantmentsBootstrap
+bootstrapper: ict.minesunshineone.nether.bootstrap.NetherBootstrap
 api-version: '1.21'
 folia-supported: true
 authors: [MineSunshineOne]
