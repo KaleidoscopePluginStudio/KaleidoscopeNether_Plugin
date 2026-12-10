@@ -1,8 +1,8 @@
 package ict.minesunshineone.nether.item;
 
-import ict.minesunshineone.addons.recipe.SourceRules;
-import ict.minesunshineone.addons.util.SourceItems;
 import ict.minesunshineone.nether.plugin.KaleidoscopeNetherPlugin;
+import net.kaleidoscope.lib.item.Items;
+import net.kaleidoscope.lib.recipe.SourceRules;
 import net.momirealms.craftengine.bukkit.util.ItemStackUtils;
 import org.bukkit.*;
 import org.bukkit.entity.Player;
@@ -21,14 +21,14 @@ public final class StarDustListener implements Listener {
                 || !Bukkit.isOwnedByCurrentRegion(player) || player.getGameMode() == GameMode.SPECTATOR
                 || event.getSlotType() == InventoryType.SlotType.RESULT || event.getSlotType() == InventoryType.SlotType.OUTSIDE) return;
         ItemStack cursor = event.getCursor(), slot = event.getCurrentItem();
-        boolean cursorDust = SourceItems.id(cursor).equals("kaleidoscope_nether:star_dust");
-        boolean slotDust = SourceItems.id(slot).equals("kaleidoscope_nether:star_dust");
+        boolean cursorDust = Items.id(cursor).equals("kaleidoscope_nether:star_dust");
+        boolean slotDust = Items.id(slot).equals("kaleidoscope_nether:star_dust");
         if (cursorDust == slotDust || cursor == null || cursor.isEmpty() || slot == null || slot.isEmpty()) return;
         ItemStack dust = (cursorDust ? cursor : slot).clone(), target = (cursorDust ? slot : cursor).clone();
         ItemStack replacement = null, extra = null;
-        var upgrade = plugin.stars().find(SourceItems.id(target));
+        var upgrade = plugin.stars().find(Items.id(target));
         if (upgrade != null) {
-            ItemStack result = SourceItems.create(upgrade.result(), upgrade.count());
+            ItemStack result = Items.create(upgrade.result(), upgrade.count());
             if (result == null || result.getAmount() > result.getMaxStackSize()) { event.setCancelled(true); return; }
             target.subtract(1);
             if (target.isEmpty()) replacement = result;

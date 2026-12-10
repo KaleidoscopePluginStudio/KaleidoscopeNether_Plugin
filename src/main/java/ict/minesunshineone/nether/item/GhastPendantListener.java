@@ -1,7 +1,8 @@
 package ict.minesunshineone.nether.item;
 
-import ict.minesunshineone.addons.util.SourceItems;
 import com.destroystokyo.paper.event.player.PlayerArmorChangeEvent;
+import net.kaleidoscope.lib.item.Items;
+import net.kaleidoscope.lib.scheduler.SafeScheduler;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Ghast;
 import org.bukkit.entity.Player;
@@ -20,15 +21,15 @@ public final class GhastPendantListener implements Listener,AutoCloseable {
     private volatile boolean closed;
     public GhastPendantListener(JavaPlugin plugin) { this.plugin=plugin; }
     public void start() { for(Player player:Bukkit.getOnlinePlayers())schedule(player); }
-    private void schedule(Player player) { player.getScheduler().run(plugin,task->refresh(player),null); }
+    private void schedule(Player player) { SafeScheduler.runEntity(plugin, player, () -> refresh(player)); }
     private void refresh(Player player) {
         if(closed||!Bukkit.isOwnedByCurrentRegion(player)||!player.isValid()||player.isDead())return;
-        update(player.getUniqueId(),SourceItems.id(player.getInventory().getChestplate()).equals(ID));
+        update(player.getUniqueId(),Items.id(player.getInventory().getChestplate()).equals(ID));
     }
     private void update(UUID id,boolean wearing) { var current=wearers;if(closed)return;if(wearing)current.add(id);else current.remove(id); }
     @EventHandler(priority=EventPriority.MONITOR) public void armor(PlayerArmorChangeEvent event) {
         if(!closed&&Bukkit.isOwnedByCurrentRegion(event.getPlayer())&&event.getSlotType()==PlayerArmorChangeEvent.SlotType.CHEST)
-            update(event.getPlayer().getUniqueId(),SourceItems.id(event.getNewItem()).equals(ID));
+            update(event.getPlayer().getUniqueId(),Items.id(event.getNewItem()).equals(ID));
     }
     @EventHandler(priority=EventPriority.MONITOR) public void join(PlayerJoinEvent event) { schedule(event.getPlayer()); }
     @EventHandler(priority=EventPriority.MONITOR) public void respawn(PlayerRespawnEvent event) { schedule(event.getPlayer()); }

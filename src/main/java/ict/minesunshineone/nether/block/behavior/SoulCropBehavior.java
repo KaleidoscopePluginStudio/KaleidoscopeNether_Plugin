@@ -1,7 +1,8 @@
 package ict.minesunshineone.nether.block.behavior;
 
-import ict.minesunshineone.addons.util.SourceItems;
 import ict.minesunshineone.nether.plugin.KaleidoscopeNetherPlugin;
+import net.kaleidoscope.lib.compat.GameRuleCompat;
+import net.kaleidoscope.lib.item.Items;
 import net.momirealms.craftengine.bukkit.api.*;
 import net.momirealms.craftengine.bukkit.block.behavior.*;
 import net.momirealms.craftengine.bukkit.plugin.BukkitCraftEngine;
@@ -53,7 +54,7 @@ public final class SoulCropBehavior extends BukkitBlockBehavior implements Rando
         if(!new io.papermc.paper.event.entity.EntityInsideBlockEvent(entity,at.getBlock()).callEvent()||!Bukkit.isOwnedByCurrentRegion(entity)||entity.getWorld()!=world||CraftEngineBlocks.getCustomBlockState(at.getBlock())!=state)return;
         if(poisonous&&entity instanceof Player player)plugin.effects().plantPoison(player);
         if(entity instanceof org.bukkit.entity.Ravager){
-            var event=new org.bukkit.event.entity.EntityChangeBlockEvent(entity,at.getBlock(),Material.AIR.createBlockData());event.setCancelled(!Boolean.TRUE.equals(world.getGameRuleValue(GameRule.MOB_GRIEFING)));event.callEvent();
+            var event=new org.bukkit.event.entity.EntityChangeBlockEvent(entity,at.getBlock(),Material.AIR.createBlockData());event.setCancelled(!GameRuleCompat.mobGriefing(world));event.callEvent();
             if(!event.isCancelled()&&Bukkit.isOwnedByCurrentRegion(entity)&&entity.isValid()&&!entity.isDead()&&entity.getWorld()==world&&CraftEngineBlocks.getCustomBlockState(at.getBlock())==state)LevelWriterProxy.INSTANCE.destroyBlock(args[1],args[2],true);
         }
     }
@@ -61,7 +62,7 @@ public final class SoulCropBehavior extends BukkitBlockBehavior implements Rando
         if(context.getPlayer()==null)return InteractionResult.PASS;
         var actor=(Player)context.getPlayer().platformPlayer();var pos=context.getClickedPos();var at=new Location((World)context.getLevel().platformWorld(),pos.x(),pos.y(),pos.z());
         if(!Bukkit.isOwnedByCurrentRegion(actor)||!Bukkit.isOwnedByCurrentRegion(at))return InteractionResult.FAIL;
-        if(SourceItems.id(actor.getInventory().getItemInMainHand()).equals("kaleidoscopecookery:sickle")||SourceItems.id(actor.getInventory().getItemInOffHand()).equals("kaleidoscopecookery:sickle"))return InteractionResult.PASS;
+        if(Items.id(actor.getInventory().getItemInMainHand()).equals("kaleidoscopecookery:sickle")||Items.id(actor.getInventory().getItemInOffHand()).equals("kaleidoscopecookery:sickle"))return InteractionResult.PASS;
         if(state.get(age)==7)return harvest(context,false)?InteractionResult.SUCCESS_AND_CANCEL:InteractionResult.FAIL;
         return bonemeal.useOnBlock(context,state);
     }
@@ -83,7 +84,7 @@ public final class SoulCropBehavior extends BukkitBlockBehavior implements Rando
         var event=new PlayerHarvestBlockEvent(actor,at.getBlock(),hand,drops);
         if(!event.callEvent()||!unchanged(actor,before,at,state))return false;
         if(!CraftEngineBlocks.place(at,state.with(age,sickle?0:5),false))return false;
-        if(Boolean.TRUE.equals(at.getWorld().getGameRuleValue(GameRule.DO_TILE_DROPS)))for(var drop:event.getItemsHarvested())if(drop!=null&&!drop.isEmpty())at.getWorld().dropItemNaturally(at.clone().add(.5,.5,.5),drop);
+        if(GameRuleCompat.blockDrops(at.getWorld()))for(var drop:event.getItemsHarvested())if(drop!=null&&!drop.isEmpty())at.getWorld().dropItemNaturally(at.clone().add(.5,.5,.5),drop);
         at.getWorld().playSound(at,Sound.BLOCK_CROP_BREAK,SoundCategory.BLOCKS,1,1);if(hand==EquipmentSlot.HAND)actor.swingMainHand();else actor.swingOffHand();return true;
     }
 }

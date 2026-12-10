@@ -1,9 +1,7 @@
 package ict.minesunshineone.nether.item;
 
-import ict.minesunshineone.addons.util.SourceItems;
-import net.minecraft.world.entity.projectile.Projectile;
-import net.minecraft.world.phys.HitResult;
-import net.momirealms.craftengine.bukkit.api.BukkitAdaptor;
+import ict.minesunshineone.nether.NetherPlatform;
+import net.kaleidoscope.lib.item.Items;
 import net.momirealms.craftengine.bukkit.plugin.BukkitCraftEngine;
 import net.momirealms.craftengine.core.entity.player.InteractionHand;
 import net.momirealms.craftengine.core.entity.player.InteractionResult;
@@ -28,38 +26,17 @@ import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.persistence.PersistentDataType;
 
-import java.lang.invoke.MethodHandle;
-import java.lang.invoke.MethodHandles;
-import java.lang.invoke.MethodType;
 import java.util.concurrent.ThreadLocalRandom;
 
 /** Vanilla collision/drag/tracking plus source-only gravity and hit behavior. */
 public final class BlazeHeartBehavior extends ItemBehavior {
     public static final String ID = "kaleidoscope_nether:blaze_heart";
     private static final NamespacedKey MARK = new NamespacedKey("kaleidoscope_nether", "blaze_heart_projectile");
-    private static final MethodHandle SUPER_HIT = superHit();
-    private static final MethodHandle HIT_CANCELLED = cancelled();
 
-    private static MethodHandle superHit() {
-        try {
-            Class<net.minecraft.world.entity.projectile.throwableitemprojectile.Snowball> snowball =
-                    net.minecraft.world.entity.projectile.throwableitemprojectile.Snowball.class;
-            return MethodHandles.privateLookupIn(snowball, MethodHandles.lookup())
-                    .findSpecial(Projectile.class, "onHit", MethodType.methodType(void.class, HitResult.class), snowball)
-                    .asType(MethodType.methodType(void.class, Object.class, Object.class));
-        } catch (ReflectiveOperationException error) {
-            throw new ExceptionInInitializerError(error);
-        }
-    }
+    private final NetherPlatform platform;
 
-    private static MethodHandle cancelled() {
-        try {
-            return MethodHandles.privateLookupIn(Projectile.class, MethodHandles.lookup())
-                    .findGetter(Projectile.class, "hitCancelled", boolean.class)
-                    .asType(MethodType.methodType(boolean.class, Object.class));
-        } catch (ReflectiveOperationException error) {
-            throw new ExceptionInInitializerError(error);
-        }
+    public BlazeHeartBehavior(NetherPlatform platform) {
+        this.platform = platform;
     }
 
     private static boolean known(Location at) {
@@ -84,7 +61,7 @@ public final class BlazeHeartBehavior extends ItemBehavior {
         EquipmentSlot slot = hand == InteractionHand.MAIN_HAND ? EquipmentSlot.HAND : EquipmentSlot.OFF_HAND;
         ItemStack held = actor.getInventory().getItem(slot).clone();
         Location before = actor.getLocation();
-        if (!SourceItems.id(held).equals(ID) || !ready(actor, before, slot, held)) {
+        if (!Items.id(held).equals(ID) || !ready(actor, before, slot, held)) {
             return InteractionResult.FAIL;
         }
         Location spawn = actor.getEyeLocation().subtract(0, 0.1, 0);
@@ -95,14 +72,7 @@ public final class BlazeHeartBehavior extends ItemBehavior {
             entity.setShooter(actor);
             entity.setItem(held.asOne());
             entity.getPersistentDataContainer().set(MARK, PersistentDataType.BYTE, (byte) 1);
-            ((Projectile) BukkitAdaptor.adapt(entity).minecraftEntity()).shootFromRotation(
-                    (net.minecraft.world.entity.Entity) player.minecraftPlayer(),
-                    before.getPitch(),
-                    before.getYaw(),
-                    0f,
-                    1.5f,
-                    1f
-            );
+            this.platform.shootFromRotation(entity, player.minecraftPlayer(), before.getPitch(), before.getYaw(), 0f, 1.5f, 1f);
         });
         if (!projectile.isValid() || !ready(actor, before, slot, held)) {
             if (Bukkit.isOwnedByCurrentRegion(projectile) && projectile.isValid()) {
@@ -114,7 +84,6 @@ public final class BlazeHeartBehavior extends ItemBehavior {
             player.getItemInHand(hand).shrink(1);
         }
         before.getWorld().playSound(before, Sound.ENTITY_SNOWBALL_THROW, SoundCategory.NEUTRAL, 0.5f, 0.4f / (ThreadLocalRandom.current().nextFloat() * 0.4f + 0.8f));
-        // shortcut: native clients have no Mod item-use statistic; track the CE paper carrier until custom statistics exist.
         actor.incrementStatistic(Statistic.USE_ITEM, Material.PAPER);
         return InteractionResult.SUCCESS_AND_CANCEL;
     }
@@ -144,17 +113,11 @@ public final class BlazeHeartBehavior extends ItemBehavior {
         if (projectile == null) {
             return false;
         }
-        try {
-            SUPER_HIT.invokeExact(raw, result);
-            if ((boolean) HIT_CANCELLED.invokeExact(raw) || !projectile.isValid()) {
-                return true;
-            }
-        } catch (Throwable error) {
-            throw new IllegalStateException("Cannot dispatch source projectile hit", error);
+        if (this.platform.dispatchBlazeSuperHit(raw, result) || !projectile.isValid()) {
+            return true;
         }
         Location at = projectile.getLocation();
         try {
-            // shortcut: impacts outside the loaded owning-region explosion envelope are refused; validate a cross-region explosion path before relaxing this guard.
             if (!explosionRegion(at)) {
                 return true;
             }

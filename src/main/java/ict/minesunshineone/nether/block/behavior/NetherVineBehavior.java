@@ -1,6 +1,6 @@
 package ict.minesunshineone.nether.block.behavior;
 
-import ict.minesunshineone.addons.block.FruitVineBehavior;
+import net.kaleidoscope.lib.block.FruitVineBehavior;
 import net.momirealms.craftengine.core.block.*;
 import net.momirealms.craftengine.core.util.Direction;
 
