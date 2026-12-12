@@ -5,8 +5,6 @@ import net.kaleidoscope.lib.compat.NativeHookInstaller;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.AreaEffectCloud;
 import net.momirealms.craftengine.core.util.VersionHelper;
-import net.momirealms.craftengine.libraries.bytebuddy.agent.builder.AgentBuilder;
-import net.momirealms.craftengine.libraries.bytebuddy.agent.builder.ResettableClassFileTransformer;
 import net.momirealms.craftengine.libraries.bytebuddy.asm.AsmVisitorWrapper;
 import net.momirealms.craftengine.libraries.bytebuddy.description.method.MethodDescription;
 import net.momirealms.craftengine.libraries.bytebuddy.description.type.TypeDescription;
@@ -17,12 +15,8 @@ import net.momirealms.craftengine.libraries.bytebuddy.jar.asm.Label;
 import net.momirealms.craftengine.libraries.bytebuddy.jar.asm.MethodVisitor;
 import net.momirealms.craftengine.libraries.bytebuddy.jar.asm.Opcodes;
 import net.momirealms.craftengine.libraries.bytebuddy.pool.TypePool;
-import net.momirealms.craftengine.libraries.bytebuddy.utility.JavaModule;
 
-import java.lang.instrument.Instrumentation;
 import java.lang.reflect.Field;
-import java.util.concurrent.atomic.AtomicBoolean;
-import java.util.concurrent.atomic.AtomicReference;
 import java.util.function.BiConsumer;
 import java.util.function.BiPredicate;
 import java.util.function.BooleanSupplier;
@@ -39,8 +33,7 @@ final class PoisonCloudHooks implements NetherPlatform.ActiveHook {
     private static final String NATIVE_LIVING = "net/minecraft/world/entity/LivingEntity";
     private static final String CRAFT_LIVING = "org/bukkit/craftbukkit/entity/CraftLivingEntity";
 
-    private final Instrumentation agent;
-    private final ResettableClassFileTransformer transformer;
+    private final NativeHookInstaller.InstalledHook hook;
     private final Field activeField;
     private final Field marker;
     private final Field target;
@@ -75,30 +68,11 @@ final class PoisonCloudHooks implements NetherPlatform.ActiveHook {
         } catch (ReflectiveOperationException error) {
             throw new IllegalStateException("Native poison cloud link changed", error);
         }
-        this.agent = NativeHookInstaller.instrumentation();
-        AtomicReference<Throwable> failure = new AtomicReference<>();
-        AtomicBoolean applied = new AtomicBoolean();
-        this.transformer = new AgentBuilder.Default()
-                .disableClassFormatChanges()
-                .with(AgentBuilder.RedefinitionStrategy.RETRANSFORMATION)
-                .with(new AgentBuilder.Listener.Adapter() {
-                    @Override
-                    public void onError(String name, ClassLoader l, JavaModule module, boolean loaded, Throwable error) {
-                        failure.compareAndSet(null, error);
-                    }
-
-                    @Override
-                    public void onTransformation(TypeDescription type, ClassLoader l, JavaModule module, boolean loaded, DynamicType dynamic) {
-                        applied.set(true);
-                    }
-                })
-                .type(named(TARGET))
-                .transform((builder, type, actualLoader, module, domain) -> visitor(builder, methodName, methodDescriptor))
-                .installOn(this.agent);
-        if (failure.get() != null || !applied.get()) {
-            this.transformer.reset(this.agent, AgentBuilder.RedefinitionStrategy.RETRANSFORMATION);
-            throw new IllegalStateException("Native poison cloud hook failed", failure.get());
-        }
+        this.hook = NativeHookInstaller.retransform(
+                "Native poison cloud",
+                named(TARGET),
+                1,
+                (builder, type, actualLoader, module, domain) -> visitor(builder, methodName, methodDescriptor));
         try {
             this.activeField.setBoolean(null, false);
             this.target.set(null, eligible);
@@ -106,7 +80,7 @@ final class PoisonCloudHooks implements NetherPlatform.ActiveHook {
             this.apply.set(null, effect);
             this.marker.set(null, marked);
         } catch (IllegalAccessException error) {
-            this.transformer.reset(this.agent, AgentBuilder.RedefinitionStrategy.RETRANSFORMATION);
+            this.hook.close();
             throw new IllegalStateException(error);
         }
         syncActive();
@@ -278,8 +252,6 @@ final class PoisonCloudHooks implements NetherPlatform.ActiveHook {
                 throw new IllegalStateException(error);
             }
         }
-        if (!this.transformer.reset(this.agent, AgentBuilder.RedefinitionStrategy.RETRANSFORMATION)) {
-            throw new IllegalStateException("Native poison cloud hook reset rejected");
-        }
+        this.hook.close();
     }
 }

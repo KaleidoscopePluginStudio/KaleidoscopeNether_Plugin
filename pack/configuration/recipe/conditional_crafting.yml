@@ -40,21 +40,7 @@ kaleidoscope_nether:conditional_crafting:
           - '#c:hoglin_hide'
         B: minecraft:bone_block
         G: minecraft:gold_ingot
-        W:
-          - minecraft:acacia_planks
-          - minecraft:bamboo_planks
-          - minecraft:birch_planks
-          - minecraft:cherry_planks
-          - minecraft:crimson_planks
-          - minecraft:dark_oak_planks
-          - minecraft:jungle_planks
-          - minecraft:mangrove_planks
-          - minecraft:oak_planks
-          - minecraft:pale_oak_planks
-          - minecraft:poplar_planks
-          - minecraft:spruce_planks
-          - minecraft:warped_planks
-          - '#minecraft:planks'
+        W: '#minecraft:planks'
         b: minecraft:bone
       group: nether_trophy
       show_notification: true

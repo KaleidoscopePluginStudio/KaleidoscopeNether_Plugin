@@ -4,6 +4,7 @@ import ict.minesunshineone.nether.NetherPlatform;
 import ict.minesunshineone.nether.effect.NetherEffectRules;
 import net.kaleidoscope.lib.combat.RangedActors;
 import net.kaleidoscope.lib.compat.EntityClassResolver;
+import net.kaleidoscope.lib.compat.ItemCompat;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.DamageTypeTags;
@@ -46,8 +47,6 @@ import java.util.function.Predicate;
 /** Multi-version (1.21.1-26.3) NMS and ByteBuddy adapter for Kaleidoscope Nether. */
 public final class NetherPlatformImpl implements NetherPlatform {
     private static final MethodHandle RESPAWN_GETTER = resolveRespawnGetter();
-    private static final MethodHandle HAS_STACK_COOLDOWN = resolveOptional(Player.class, "hasCooldown", ItemStack.class);
-    private static final MethodHandle SET_STACK_COOLDOWN = resolveOptional(Player.class, "setCooldown", ItemStack.class, int.class);
     private static final MethodHandle BLAZE_SUPER_HIT = resolveBlazeSuperHit();
     private static final MethodHandle HIT_CANCELLED = resolveHitCancelled();
 
@@ -62,14 +61,6 @@ public final class NetherPlatformImpl implements NetherPlatform {
             }
         }
         throw new IllegalStateException("Cannot locate ServerPlayer respawn getter");
-    }
-
-    private static MethodHandle resolveOptional(Class<?> owner, String name, Class<?>... params) {
-        try {
-            return MethodHandles.publicLookup().unreflect(owner.getMethod(name, params));
-        } catch (ReflectiveOperationException absentOn1211) {
-            return null;
-        }
     }
 
     private static MethodHandle resolveBlazeSuperHit() {
@@ -197,29 +188,12 @@ public final class NetherPlatformImpl implements NetherPlatform {
 
     @Override
     public boolean hasItemCooldown(Player player, ItemStack stack) {
-        if (HAS_STACK_COOLDOWN != null) {
-            try {
-                return (boolean) HAS_STACK_COOLDOWN.invoke(player, stack);
-            } catch (Throwable error) {
-                throw new IllegalStateException("Cannot query item cooldown", error);
-            }
-        }
-        Material material = stack == null ? Material.AIR : stack.getType();
-        return player.hasCooldown(material);
+        return ItemCompat.hasCooldown(player, stack);
     }
 
     @Override
     public void setItemCooldown(Player player, ItemStack stack, int ticks) {
-        if (SET_STACK_COOLDOWN != null) {
-            try {
-                SET_STACK_COOLDOWN.invoke(player, stack, ticks);
-                return;
-            } catch (Throwable error) {
-                throw new IllegalStateException("Cannot set item cooldown", error);
-            }
-        }
-        Material material = stack == null ? Material.AIR : stack.getType();
-        player.setCooldown(material, ticks);
+        ItemCompat.setCooldown(player, stack, ticks);
     }
 
     @Override
