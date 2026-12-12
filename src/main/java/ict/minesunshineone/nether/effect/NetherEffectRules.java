@@ -6,7 +6,7 @@ public final class NetherEffectRules {
     public static float crimsonMultiplier(int amplifier) { return 1.5f + amplifier * .5f; }
     public static float crimsonArmor(float damage, int armor, int amplifier) {
         float effective = Math.max(0, armor - (armor * .3f + 10));
-        return (damage - effective * .04f * damage) * crimsonMultiplier(amplifier);
+        return Math.max(0, damage - effective * .04f * damage);
     }
     public static float starBlessingHeal(float maximumHealth) { return maximumHealth * .02f; }
     public static int poisonInterval(int amplifier) { return Math.max(20 - amplifier * 3, 5); }

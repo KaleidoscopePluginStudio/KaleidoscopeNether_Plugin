@@ -1107,8 +1107,8 @@ conditional_exact_foods:
       - minecraft:cod
       - minecraft:kelp
       - kaleidoscopecookery:green_chili|kaleidoscopecookery:red_chili
-      - '#c:vegetables|kaleidoscope_chinesefood:eggplant|kaleidoscope_grilling:houttuynia|kaleidoscope_grilling:onion|kaleidoscope_grilling:sweet_potato|kaleidoscope_nether:soul_pepper|kaleidoscopecookery:green_chili|kaleidoscopecookery:lettuce|kaleidoscopecookery:red_chili|kaleidoscopecookery:tomato|minecraft:carrot|minecraft:potato'
-      - '#c:vegetables|kaleidoscope_chinesefood:eggplant|kaleidoscope_grilling:houttuynia|kaleidoscope_grilling:onion|kaleidoscope_grilling:sweet_potato|kaleidoscope_nether:soul_pepper|kaleidoscopecookery:green_chili|kaleidoscopecookery:lettuce|kaleidoscopecookery:red_chili|kaleidoscopecookery:tomato|minecraft:carrot|minecraft:potato'
+      - '#c:vegetables|kaleidoscope_grilling:houttuynia|kaleidoscope_grilling:onion|kaleidoscope_grilling:sweet_potato|kaleidoscope_nether:soul_pepper|kaleidoscopecookery:green_chili|kaleidoscopecookery:lettuce|kaleidoscopecookery:red_chili|kaleidoscopecookery:tomato|minecraft:carrot|minecraft:potato'
+      - '#c:vegetables|kaleidoscope_grilling:houttuynia|kaleidoscope_grilling:onion|kaleidoscope_grilling:sweet_potato|kaleidoscope_nether:soul_pepper|kaleidoscopecookery:green_chili|kaleidoscopecookery:lettuce|kaleidoscopecookery:red_chili|kaleidoscopecookery:tomato|minecraft:carrot|minecraft:potato'
     carrier: minecraft:bowl
     cooking_time: 300
     liquid:
@@ -1302,3 +1302,13 @@ conditional_exact_foods:
     cooking_time: 300
     liquid:
       - minecraft:water_bucket
+
+# 1.21.1 has no use_remainder. Hand-held food returns the empty container, not its recipe input.
+$$<1.21.2:
+  dish_carrier:
+    kaleidoscope_nether:caramel_nether_caterpillar_rice: minecraft:bowl
+    kaleidoscope_nether:magma_cream_stir_fry_rice: minecraft:bowl
+    kaleidoscope_nether:mapo_tofu_rice: minecraft:bowl
+    kaleidoscope_nether:pepper_pork_belly_chicken_soup: minecraft:bowl
+    kaleidoscope_nether:soul_stir_fry_meat_rice: minecraft:bowl
+    kaleidoscope_nether:spicy_pot_rice: minecraft:bowl

@@ -19,7 +19,9 @@ public final class StarDustListener implements Listener {
     public void use(InventoryClickEvent event) {
         if (event.getClick() != ClickType.RIGHT || event.getClickedInventory() == null || !(event.getWhoClicked() instanceof Player player)
                 || !Bukkit.isOwnedByCurrentRegion(player) || player.getGameMode() == GameMode.SPECTATOR
-                || event.getSlotType() == InventoryType.SlotType.RESULT || event.getSlotType() == InventoryType.SlotType.OUTSIDE) return;
+                || event.getClickedInventory() != player.getInventory()
+                || (event.getSlotType() != InventoryType.SlotType.CONTAINER && event.getSlotType() != InventoryType.SlotType.QUICKBAR)
+                || event.getSlot() < 0 || event.getSlot() >= 36) return;
         ItemStack cursor = event.getCursor(), slot = event.getCurrentItem();
         boolean cursorDust = Items.id(cursor).equals("kaleidoscope_nether:star_dust");
         boolean slotDust = Items.id(slot).equals("kaleidoscope_nether:star_dust");

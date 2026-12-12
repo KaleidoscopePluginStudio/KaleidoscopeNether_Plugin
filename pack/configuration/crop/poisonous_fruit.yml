@@ -61,49 +61,65 @@ blocks:
           default: 0
       appearances:
         '0':
-          state: minecraft:wheat[age=0]
+          auto_state:
+            type: sugar_cane
+            id: kaleidoscope_nether/crop_hidden
           transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/poisonous_fruit/0
             yaw: 180
         '1':
-          state: minecraft:wheat[age=1]
+          auto_state:
+            type: sugar_cane
+            id: kaleidoscope_nether/crop_hidden
           transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/poisonous_fruit/1
             yaw: 180
         '2':
-          state: minecraft:wheat[age=2]
+          auto_state:
+            type: sugar_cane
+            id: kaleidoscope_nether/crop_hidden
           transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/poisonous_fruit/2
             yaw: 180
         '3':
-          state: minecraft:wheat[age=3]
+          auto_state:
+            type: sugar_cane
+            id: kaleidoscope_nether/crop_hidden
           transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/poisonous_fruit/3
             yaw: 180
         '4':
-          state: minecraft:wheat[age=4]
+          auto_state:
+            type: sugar_cane
+            id: kaleidoscope_nether/crop_hidden
           transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/poisonous_fruit/4
             yaw: 180
         '5':
-          state: minecraft:wheat[age=5]
+          auto_state:
+            type: sugar_cane
+            id: kaleidoscope_nether/crop_hidden
           transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/poisonous_fruit/5
             yaw: 180
         '6':
-          state: minecraft:wheat[age=6]
+          auto_state:
+            type: sugar_cane
+            id: kaleidoscope_nether/crop_hidden
           transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/poisonous_fruit/6
             yaw: 180
         '7':
-          state: minecraft:wheat[age=7]
+          auto_state:
+            type: sugar_cane
+            id: kaleidoscope_nether/crop_hidden
           transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/poisonous_fruit/7
