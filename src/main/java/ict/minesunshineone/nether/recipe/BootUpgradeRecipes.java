@@ -26,8 +26,9 @@ public final class BootUpgradeRecipes extends IdSectionConfigParser {
     @Override protected void parseSection(Pack pack,Path path,Key id,ConfigSection section){
         Key ingredient=section.getNonNullIdentifier("ingredient");var stack=Item.byId(ingredient);if(stack==null||stack.isEmpty())throw new IllegalArgumentException("Unknown boot-upgrade ingredient: "+ingredient);
         Key enchantment=section.getNonNullIdentifier("enchantment");var enchant=Registry.ENCHANTMENT.get(NamespacedKey.fromString(enchantment.asString()));
+        if(enchant==null)return;
         int level=section.getInt("level",1),experience=section.getInt("experience_cost",1),materials=section.getInt("material_cost",1);
-        if(enchant==null||level<1||level>enchant.getMaxLevel()||experience<1||experience>39||materials<1||materials>64)throw new IllegalArgumentException("Invalid boot anvil upgrade");
+        if(level<1||level>enchant.getMaxLevel()||experience<1||experience>39||materials<1||materials>64)throw new IllegalArgumentException("Invalid boot anvil upgrade");
         if(pending.putIfAbsent(ingredient.asString(),new Upgrade(enchant,level,experience,materials))!=null)throw new IllegalArgumentException("Overlapping boot-upgrade ingredient");
     }
     @Override public void postProcess(){if(!failed)recipes=Map.copyOf(pending);}
