@@ -56,3 +56,15 @@ items:
   show:kaleidoscope_nether/dish/corn_carrot_pork_rib_soup/3:
     material: minecraft:paper
     model: kaleidoscope_nether:block/food/corn_carrot_pork_rib_soup/corn_carrot_pork_rib_soup_3
+  show:kaleidoscope_nether/dish/nether_caterpillar_sashimi/0:
+    material: minecraft:paper
+    model: kaleidoscope_nether:block/food/nether_caterpillar_sashimi/nether_caterpillar_sashimi_0
+  show:kaleidoscope_nether/dish/nether_caterpillar_sashimi/1:
+    material: minecraft:paper
+    model: kaleidoscope_nether:block/food/nether_caterpillar_sashimi/nether_caterpillar_sashimi_1
+  show:kaleidoscope_nether/dish/nether_caterpillar_sashimi/2:
+    material: minecraft:paper
+    model: kaleidoscope_nether:block/food/nether_caterpillar_sashimi/nether_caterpillar_sashimi_2
+  show:kaleidoscope_nether/dish/nether_caterpillar_sashimi/3:
+    material: minecraft:paper
+    model: kaleidoscope_nether:block/food/nether_caterpillar_sashimi/nether_caterpillar_sashimi_3

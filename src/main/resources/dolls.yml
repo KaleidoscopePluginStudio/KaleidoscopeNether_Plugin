@@ -12,3 +12,7 @@ blocks:
   - kaleidoscope_nether:doll_10
   - kaleidoscope_nether:doll_11
   - kaleidoscope_nether:doll_12
+
+# Dedicated doll_8 skin outside the numbered doll texture set.
+extra-assets:
+  - textures/block/diamond_block.png

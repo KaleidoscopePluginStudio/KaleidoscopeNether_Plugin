@@ -300,7 +300,7 @@ public final class KaleidoscopeNetherPlugin extends AddonPlugin {
         registerRecipeHub(
                 "森罗下界",
                 "kaleidoscope_nether:star_dust",
-                List.of("下界星尘转换、铁砧靴子升级、神秘毒药酿造与合成"),
+                List.of("下界星尘转换、铁砧靴子升级、神秘毒药酿造、条件合成与熔炼"),
                 NetherRecipeGuide.stations(this.stars, this.bootUpgrades)
         );
         registerRecipeHubCommand();

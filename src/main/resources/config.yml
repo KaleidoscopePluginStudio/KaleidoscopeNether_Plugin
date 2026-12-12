@@ -5,3 +5,8 @@ star-dust:
 everlasting-flame-steak:
   enabled: true
   cooldown: 300
+
+# 玩偶系列（含 CE 分类、方块、实体和配方）。修改后须完整重启服务器。
+# 旧存档已有玩偶时建议先备份并设为 true；关闭不会主动清理存档。
+dolls:
+  enabled: false

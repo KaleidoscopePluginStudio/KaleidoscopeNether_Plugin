@@ -277,6 +277,9 @@
   "tooltip.kaleidoscope_nether.ported.everlasting_flame_steak.line1.0": "食用后不会被消耗",
   "tooltip.kaleidoscope_nether.ported.forgetfulness_soup.line1.0": "食用后传送回重生点",
   "tooltip.kaleidoscope_nether.ported.soul_return_rice.line1.0": "食用后回到死亡点",
+  "tooltip.kaleidoscope_nether.kitchen_knife": "击杀猪/猪灵/疣猪兽获得油脂",
+  "tooltip.kaleidoscope_nether.placeable": "可放置",
+  "tooltip.kaleidoscope_nether.placeable_sneak": "[潜行 + 右键] 放置",
   "category.kaleidoscope_nether.foods": "食物与茶饮",
   "category.kaleidoscope_nether.others": "其他物品",
   "category.kaleidoscope_nether.dolls": "玩偶"

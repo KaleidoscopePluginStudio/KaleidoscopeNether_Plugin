@@ -13,7 +13,7 @@ items:
         minecraft:consumable:
           consume_seconds: 1.6
           animation: eat
-      $$>=26.1:
+      $$>=26.3:
         remove_components:
           - minecraft:compostable
       lore:
@@ -27,7 +27,7 @@ items:
       item_name: <!i><lang:item.kaleidoscope_nether.blaze_heart>
       components:
         minecraft:max_stack_size: 16
-        $$>=26.1:
+        $$>=26.3:
           minecraft:cooking_fuel:
             burn_time: 3000
             speed_multiplier: 1.0
@@ -35,7 +35,7 @@ items:
     behavior:
       type: kaleidoscope_nether:blaze_heart
     settings:
-      $$<26.1:
+      $$<26.3:
         fuel_time: 3000
       projectile:
         display:
@@ -63,7 +63,7 @@ items:
         minecraft:consumable:
           consume_seconds: 1.6
           animation: eat
-      $$>=26.1:
+      $$>=26.3:
         remove_components:
           - minecraft:compostable
       lore:
@@ -85,7 +85,7 @@ items:
         minecraft:consumable:
           consume_seconds: 1.6
           animation: eat
-      $$>=26.1:
+      $$>=26.3:
         remove_components:
           - minecraft:compostable
       lore:
@@ -122,7 +122,7 @@ items:
           consume_seconds: 1.6
           animation: eat
         minecraft:max_stack_size: 16
-      $$>=26.1:
+      $$>=26.3:
         remove_components:
           - minecraft:compostable
       use_remainder:
@@ -145,7 +145,7 @@ items:
           consume_seconds: 1.6
           animation: eat
         minecraft:max_stack_size: 16
-      $$>=26.1:
+      $$>=26.3:
         remove_components:
           - minecraft:compostable
       use_remainder:
@@ -169,7 +169,7 @@ items:
         minecraft:consumable:
           consume_seconds: 1.6
           animation: eat
-      $$>=26.1:
+      $$>=26.3:
         remove_components:
           - minecraft:compostable
       lore:
@@ -191,7 +191,7 @@ items:
         minecraft:consumable:
           consume_seconds: 1.6
           animation: eat
-      $$>=26.1:
+      $$>=26.3:
         remove_components:
           - minecraft:compostable
       lore:
@@ -213,7 +213,7 @@ items:
         minecraft:consumable:
           consume_seconds: 1.6
           animation: eat
-      $$>=26.1:
+      $$>=26.3:
         remove_components:
           - minecraft:compostable
       lore:
@@ -235,7 +235,7 @@ items:
         minecraft:consumable:
           consume_seconds: 1.6
           animation: eat
-      $$>=26.1:
+      $$>=26.3:
         remove_components:
           - minecraft:compostable
       lore:
@@ -255,7 +255,7 @@ items:
         minecraft:consumable:
           consume_seconds: 1.6
           animation: eat
-      $$>=26.1:
+      $$>=26.3:
         remove_components:
           - minecraft:compostable
     model: kaleidoscope_nether:item/cooked_piglin_meat
@@ -273,7 +273,7 @@ items:
         minecraft:consumable:
           consume_seconds: 1.6
           animation: eat
-      $$>=26.1:
+      $$>=26.3:
         remove_components:
           - minecraft:compostable
     model: kaleidoscope_nether:item/cooked_strider_meat
@@ -292,7 +292,7 @@ items:
           consume_seconds: 1.6
           animation: eat
         minecraft:max_stack_size: 16
-      $$>=26.1:
+      $$>=26.3:
         remove_components:
           - minecraft:compostable
       use_remainder:
@@ -316,7 +316,7 @@ items:
         minecraft:consumable:
           consume_seconds: 1.6
           animation: eat
-      $$>=26.1:
+      $$>=26.3:
         remove_components:
           - minecraft:compostable
       lore:
@@ -336,9 +336,12 @@ items:
         minecraft:consumable:
           consume_seconds: 1.6
           animation: eat
-        minecraft:compostable:
-          layers: minecraft:compostable/medium
+        $$>=26.3:
+          minecraft:compostable:
+            layers: minecraft:compostable/medium
         minecraft:rarity: common
+      lore:
+        - <dark_gray><i><lang:tooltip.kaleidoscope_nether.placeable>
     model: kaleidoscope_nether:item/crimson_fruit
     behavior:
       type: kaleidoscope_nether:weeping_cave_vines
@@ -359,7 +362,7 @@ items:
         minecraft:consumable:
           consume_seconds: 1.6
           animation: eat
-      $$>=26.1:
+      $$>=26.3:
         remove_components:
           - minecraft:compostable
       lore:
@@ -381,7 +384,7 @@ items:
         minecraft:consumable:
           consume_seconds: 1.6
           animation: eat
-      $$>=26.1:
+      $$>=26.3:
         remove_components:
           - minecraft:compostable
       lore:
@@ -403,7 +406,7 @@ items:
         minecraft:consumable:
           consume_seconds: 1.6
           animation: eat
-      $$>=26.1:
+      $$>=26.3:
         remove_components:
           - minecraft:compostable
       lore:
@@ -427,7 +430,7 @@ items:
           seconds: 15
           cooldown_group: kaleidoscope_nether:everlasting_flame_steak
         minecraft:rarity: epic
-      $$>=26.1:
+      $$>=26.3:
         remove_components:
           - minecraft:compostable
       lore:
@@ -452,7 +455,7 @@ items:
         minecraft:consumable:
           consume_seconds: 1.6
           animation: eat
-      $$>=26.1:
+      $$>=26.3:
         remove_components:
           - minecraft:compostable
       lore:
@@ -475,7 +478,7 @@ items:
         minecraft:consumable:
           consume_seconds: 1.6
           animation: eat
-      $$>=26.1:
+      $$>=26.3:
         remove_components:
           - minecraft:compostable
       lore:
@@ -497,7 +500,7 @@ items:
         minecraft:consumable:
           consume_seconds: 1.6
           animation: eat
-      $$>=26.1:
+      $$>=26.3:
         remove_components:
           - minecraft:compostable
       lore:
@@ -526,7 +529,7 @@ items:
         minecraft:consumable:
           consume_seconds: 1.6
           animation: eat
-      $$>=26.1:
+      $$>=26.3:
         remove_components:
           - minecraft:compostable
       lore:
@@ -548,7 +551,7 @@ items:
         minecraft:consumable:
           consume_seconds: 1.6
           animation: eat
-      $$>=26.1:
+      $$>=26.3:
         remove_components:
           - minecraft:compostable
       lore:
@@ -591,7 +594,7 @@ items:
         minecraft:consumable:
           consume_seconds: 1.6
           animation: eat
-      $$>=26.1:
+      $$>=26.3:
         remove_components:
           - minecraft:compostable
       lore:
@@ -611,7 +614,7 @@ items:
         minecraft:consumable:
           consume_seconds: 1.6
           animation: eat
-      $$>=26.1:
+      $$>=26.3:
         remove_components:
           - minecraft:compostable
     model: kaleidoscope_nether:item/ghast_tentacle
@@ -631,7 +634,7 @@ items:
         minecraft:consumable:
           consume_seconds: 1.6
           animation: eat
-      $$>=26.1:
+      $$>=26.3:
         remove_components:
           - minecraft:compostable
       lore:
@@ -660,7 +663,7 @@ items:
         minecraft:consumable:
           consume_seconds: 1.6
           animation: eat
-      $$>=26.1:
+      $$>=26.3:
         remove_components:
           - minecraft:compostable
       lore:
@@ -682,7 +685,7 @@ items:
         minecraft:consumable:
           consume_seconds: 1.6
           animation: eat
-      $$>=26.1:
+      $$>=26.3:
         remove_components:
           - minecraft:compostable
       lore:
@@ -702,7 +705,7 @@ items:
         minecraft:consumable:
           consume_seconds: 1.6
           animation: eat
-      $$>=26.1:
+      $$>=26.3:
         remove_components:
           - minecraft:compostable
     model: kaleidoscope_nether:item/ham
@@ -720,7 +723,7 @@ items:
         minecraft:consumable:
           consume_seconds: 1.6
           animation: eat
-      $$>=26.1:
+      $$>=26.3:
         remove_components:
           - minecraft:compostable
     model: kaleidoscope_nether:item/ham_slice
@@ -740,7 +743,7 @@ items:
         minecraft:consumable:
           consume_seconds: 1.6
           animation: eat
-      $$>=26.1:
+      $$>=26.3:
         remove_components:
           - minecraft:compostable
       lore:
@@ -774,7 +777,7 @@ items:
         minecraft:consumable:
           consume_seconds: 1.6
           animation: eat
-      $$>=26.1:
+      $$>=26.3:
         remove_components:
           - minecraft:compostable
       lore:
@@ -796,7 +799,7 @@ items:
         minecraft:consumable:
           consume_seconds: 1.6
           animation: eat
-      $$>=26.1:
+      $$>=26.3:
         remove_components:
           - minecraft:compostable
       lore:
@@ -816,7 +819,7 @@ items:
         minecraft:consumable:
           consume_seconds: 1.6
           animation: eat
-      $$>=26.1:
+      $$>=26.3:
         remove_components:
           - minecraft:compostable
     model: kaleidoscope_nether:item/lava_roasted_chicken
@@ -836,7 +839,7 @@ items:
         minecraft:consumable:
           consume_seconds: 1.6
           animation: eat
-      $$>=26.1:
+      $$>=26.3:
         remove_components:
           - minecraft:compostable
       lore:
@@ -858,7 +861,7 @@ items:
         minecraft:consumable:
           consume_seconds: 1.6
           animation: eat
-      $$>=26.1:
+      $$>=26.3:
         remove_components:
           - minecraft:compostable
       lore:
@@ -880,7 +883,7 @@ items:
         minecraft:consumable:
           consume_seconds: 1.6
           animation: eat
-      $$>=26.1:
+      $$>=26.3:
         remove_components:
           - minecraft:compostable
       lore:
@@ -902,7 +905,7 @@ items:
         minecraft:consumable:
           consume_seconds: 1.6
           animation: eat
-      $$>=26.1:
+      $$>=26.3:
         remove_components:
           - minecraft:compostable
       lore:
@@ -924,7 +927,7 @@ items:
         minecraft:consumable:
           consume_seconds: 1.6
           animation: eat
-      $$>=26.1:
+      $$>=26.3:
         remove_components:
           - minecraft:compostable
       lore:
@@ -946,7 +949,7 @@ items:
         minecraft:consumable:
           consume_seconds: 1.6
           animation: eat
-      $$>=26.1:
+      $$>=26.3:
         remove_components:
           - minecraft:compostable
       lore:
@@ -968,7 +971,7 @@ items:
         minecraft:consumable:
           consume_seconds: 1.6
           animation: eat
-      $$>=26.1:
+      $$>=26.3:
         remove_components:
           - minecraft:compostable
       lore:
@@ -995,8 +998,9 @@ items:
                   duration: 200
                   amplifier: 0
               probability: 1.0
-        minecraft:compostable:
-          layers: minecraft:compostable/always_add_one
+        $$>=26.3:
+          minecraft:compostable:
+            layers: minecraft:compostable/always_add_one
       lore:
         - <gray><lang:tooltip.kaleidoscope_cookery.nether_caterpillar>
     model: kaleidoscope_nether:item/nether_caterpillar
@@ -1017,7 +1021,7 @@ items:
         minecraft:consumable:
           consume_seconds: 1.6
           animation: eat
-      $$>=26.1:
+      $$>=26.3:
         remove_components:
           - minecraft:compostable
       lore:
@@ -1039,7 +1043,7 @@ items:
         minecraft:consumable:
           consume_seconds: 1.6
           animation: eat
-      $$>=26.1:
+      $$>=26.3:
         remove_components:
           - minecraft:compostable
       lore:
@@ -1061,7 +1065,7 @@ items:
         minecraft:consumable:
           consume_seconds: 1.6
           animation: eat
-      $$>=26.1:
+      $$>=26.3:
         remove_components:
           - minecraft:compostable
       lore:
@@ -1088,7 +1092,7 @@ items:
         minecraft:consumable:
           consume_seconds: 1.6
           animation: eat
-      $$>=26.1:
+      $$>=26.3:
         remove_components:
           - minecraft:compostable
       lore:
@@ -1108,9 +1112,12 @@ items:
         minecraft:consumable:
           consume_seconds: 1.6
           animation: eat
-        minecraft:compostable:
-          layers: minecraft:compostable/medium
+        $$>=26.3:
+          minecraft:compostable:
+            layers: minecraft:compostable/medium
         minecraft:rarity: common
+      lore:
+        - <dark_gray><i><lang:tooltip.kaleidoscope_nether.placeable>
     model: kaleidoscope_nether:item/poisonous_fruit
     behavior:
       type: block_item
@@ -1132,7 +1139,7 @@ items:
         minecraft:consumable:
           consume_seconds: 1.6
           animation: eat
-      $$>=26.1:
+      $$>=26.3:
         remove_components:
           - minecraft:compostable
       lore:
@@ -1154,7 +1161,7 @@ items:
         minecraft:consumable:
           consume_seconds: 1.6
           animation: eat
-      $$>=26.1:
+      $$>=26.3:
         remove_components:
           - minecraft:compostable
       lore:
@@ -1188,6 +1195,8 @@ items:
           id: minecraft:base_attack_speed
           amount: -2.4
           operation: add_value
+      lore:
+        - <!i><gray><lang:tooltip.kaleidoscope_nether.kitchen_knife>
     model: kaleidoscope_nether:item/primitive_machete
     settings:
       trigger_advancement: true
@@ -1203,7 +1212,7 @@ items:
         minecraft:consumable:
           consume_seconds: 1.6
           animation: eat
-      $$>=26.1:
+      $$>=26.3:
         remove_components:
           - minecraft:compostable
     model: kaleidoscope_nether:item/raw_piglin_meat
@@ -1221,7 +1230,7 @@ items:
         minecraft:consumable:
           consume_seconds: 1.6
           animation: eat
-      $$>=26.1:
+      $$>=26.3:
         remove_components:
           - minecraft:compostable
     model: kaleidoscope_nether:item/raw_strider_meat
@@ -1239,7 +1248,7 @@ items:
         minecraft:consumable:
           consume_seconds: 1.6
           animation: eat
-      $$>=26.1:
+      $$>=26.3:
         remove_components:
           - minecraft:compostable
     model: kaleidoscope_nether:item/roasted_ghast_tentacle
@@ -1257,7 +1266,7 @@ items:
         minecraft:consumable:
           consume_seconds: 1.6
           animation: eat
-      $$>=26.1:
+      $$>=26.3:
         remove_components:
           - minecraft:compostable
     model: kaleidoscope_nether:item/roasted_ham
@@ -1275,7 +1284,7 @@ items:
         minecraft:consumable:
           consume_seconds: 1.6
           animation: eat
-      $$>=26.1:
+      $$>=26.3:
         remove_components:
           - minecraft:compostable
       lore:
@@ -1297,7 +1306,7 @@ items:
         minecraft:consumable:
           consume_seconds: 1.6
           animation: eat
-      $$>=26.1:
+      $$>=26.3:
         remove_components:
           - minecraft:compostable
       lore:
@@ -1319,7 +1328,7 @@ items:
         minecraft:consumable:
           consume_seconds: 1.6
           animation: eat
-      $$>=26.1:
+      $$>=26.3:
         remove_components:
           - minecraft:compostable
       lore:
@@ -1341,7 +1350,7 @@ items:
         minecraft:consumable:
           consume_seconds: 1.6
           animation: eat
-      $$>=26.1:
+      $$>=26.3:
         remove_components:
           - minecraft:compostable
       lore:
@@ -1362,7 +1371,7 @@ items:
           consume_seconds: 1.6
           animation: eat
         minecraft:max_stack_size: 16
-      $$>=26.1:
+      $$>=26.3:
         remove_components:
           - minecraft:compostable
       use_remainder:
@@ -1382,8 +1391,9 @@ items:
         minecraft:consumable:
           consume_seconds: 1.6
           animation: eat
-        minecraft:compostable:
-          layers: minecraft:compostable/medium
+        $$>=26.3:
+          minecraft:compostable:
+            layers: minecraft:compostable/medium
     model: kaleidoscope_nether:item/soul_pepper
     settings:
       compost_probability: 0.65
@@ -1402,7 +1412,7 @@ items:
         minecraft:consumable:
           consume_seconds: 1.6
           animation: eat
-      $$>=26.1:
+      $$>=26.3:
         remove_components:
           - minecraft:compostable
       lore:
@@ -1420,7 +1430,7 @@ items:
         minecraft:consumable:
           consume_seconds: 1.6
           animation: eat
-      $$>=26.1:
+      $$>=26.3:
         remove_components:
           - minecraft:compostable
       lore:
@@ -1443,7 +1453,7 @@ items:
         minecraft:consumable:
           consume_seconds: 1.6
           animation: eat
-      $$>=26.1:
+      $$>=26.3:
         remove_components:
           - minecraft:compostable
       lore:
@@ -1465,7 +1475,7 @@ items:
         minecraft:consumable:
           consume_seconds: 1.6
           animation: eat
-      $$>=26.1:
+      $$>=26.3:
         remove_components:
           - minecraft:compostable
       lore:
@@ -1487,7 +1497,7 @@ items:
         minecraft:consumable:
           consume_seconds: 1.6
           animation: eat
-      $$>=26.1:
+      $$>=26.3:
         remove_components:
           - minecraft:compostable
       lore:
@@ -1509,7 +1519,7 @@ items:
         minecraft:consumable:
           consume_seconds: 1.6
           animation: eat
-      $$>=26.1:
+      $$>=26.3:
         remove_components:
           - minecraft:compostable
       lore:
@@ -1531,7 +1541,7 @@ items:
         minecraft:consumable:
           consume_seconds: 1.6
           animation: eat
-      $$>=26.1:
+      $$>=26.3:
         remove_components:
           - minecraft:compostable
       lore:
@@ -1553,7 +1563,7 @@ items:
         minecraft:consumable:
           consume_seconds: 1.6
           animation: eat
-      $$>=26.1:
+      $$>=26.3:
         remove_components:
           - minecraft:compostable
       lore:
@@ -1575,7 +1585,7 @@ items:
         minecraft:consumable:
           consume_seconds: 1.6
           animation: eat
-      $$>=26.1:
+      $$>=26.3:
         remove_components:
           - minecraft:compostable
       lore:
@@ -1606,7 +1616,7 @@ items:
         minecraft:consumable:
           consume_seconds: 1.6
           animation: eat
-      $$>=26.1:
+      $$>=26.3:
         remove_components:
           - minecraft:compostable
       lore:
@@ -1628,7 +1638,7 @@ items:
         minecraft:consumable:
           consume_seconds: 1.6
           animation: eat
-      $$>=26.1:
+      $$>=26.3:
         remove_components:
           - minecraft:compostable
       lore:
@@ -1650,7 +1660,7 @@ items:
         minecraft:consumable:
           consume_seconds: 1.6
           animation: eat
-      $$>=26.1:
+      $$>=26.3:
         remove_components:
           - minecraft:compostable
       lore:
@@ -1672,7 +1682,7 @@ items:
         minecraft:consumable:
           consume_seconds: 1.6
           animation: eat
-      $$>=26.1:
+      $$>=26.3:
         remove_components:
           - minecraft:compostable
       lore:
@@ -1704,7 +1714,7 @@ items:
         minecraft:consumable:
           consume_seconds: 1.6
           animation: eat
-      $$>=26.1:
+      $$>=26.3:
         remove_components:
           - minecraft:compostable
       lore:
@@ -1724,8 +1734,9 @@ items:
         minecraft:consumable:
           consume_seconds: 1.6
           animation: eat
-        minecraft:compostable:
-          layers: minecraft:compostable/always_add_one
+        $$>=26.3:
+          minecraft:compostable:
+            layers: minecraft:compostable/always_add_one
       lore:
         - <dark_gray><i><lang:tooltip.kaleidoscope_nether.warped_cake.maxim>
     model: kaleidoscope_nether:item/warped_cake
@@ -1744,9 +1755,12 @@ items:
         minecraft:consumable:
           consume_seconds: 1.6
           animation: eat
-        minecraft:compostable:
-          layers: minecraft:compostable/medium
+        $$>=26.3:
+          minecraft:compostable:
+            layers: minecraft:compostable/medium
         minecraft:rarity: common
+      lore:
+        - <dark_gray><i><lang:tooltip.kaleidoscope_nether.placeable>
     model: kaleidoscope_nether:item/warped_fruit
     behavior:
       type: kaleidoscope_nether:twisting_cave_vines
@@ -1767,7 +1781,7 @@ items:
         minecraft:consumable:
           consume_seconds: 1.6
           animation: eat
-      $$>=26.1:
+      $$>=26.3:
         remove_components:
           - minecraft:compostable
       lore:
@@ -1789,7 +1803,7 @@ items:
         minecraft:consumable:
           consume_seconds: 1.6
           animation: eat
-      $$>=26.1:
+      $$>=26.3:
         remove_components:
           - minecraft:compostable
       lore:
@@ -1811,7 +1825,7 @@ items:
         minecraft:consumable:
           consume_seconds: 1.6
           animation: eat
-      $$>=26.1:
+      $$>=26.3:
         remove_components:
           - minecraft:compostable
       lore:
@@ -1833,7 +1847,7 @@ items:
         minecraft:consumable:
           consume_seconds: 1.6
           animation: eat
-      $$>=26.1:
+      $$>=26.3:
         remove_components:
           - minecraft:compostable
       lore:
@@ -1946,6 +1960,7 @@ items:
       item_name: <!i><lang:block.kaleidoscope_nether.doll>
       lore:
         - <!i><dark_gray><lang:tooltip.kaleidoscope_nether.doll.contributor_0>
+        - <dark_gray><i><lang:tooltip.kaleidoscope_nether.placeable>
       components:
         minecraft:equippable:
           slot: head
@@ -1983,6 +1998,7 @@ items:
       item_name: <!i><lang:block.kaleidoscope_nether.doll>
       lore:
         - <!i><dark_gray><lang:tooltip.kaleidoscope_nether.doll.contributor_1>
+        - <dark_gray><i><lang:tooltip.kaleidoscope_nether.placeable>
       components:
         minecraft:equippable:
           slot: head
@@ -2020,6 +2036,7 @@ items:
       item_name: <!i><lang:block.kaleidoscope_nether.doll>
       lore:
         - <!i><dark_gray><lang:tooltip.kaleidoscope_nether.doll.contributor_2>
+        - <dark_gray><i><lang:tooltip.kaleidoscope_nether.placeable>
       components:
         minecraft:equippable:
           slot: head
@@ -2057,6 +2074,7 @@ items:
       item_name: <!i><lang:block.kaleidoscope_nether.doll>
       lore:
         - <!i><dark_gray><lang:tooltip.kaleidoscope_nether.doll.contributor_3>
+        - <dark_gray><i><lang:tooltip.kaleidoscope_nether.placeable>
       components:
         minecraft:equippable:
           slot: head
@@ -2094,6 +2112,7 @@ items:
       item_name: <!i><lang:block.kaleidoscope_nether.doll>
       lore:
         - <!i><dark_gray><lang:tooltip.kaleidoscope_nether.doll.contributor_4>
+        - <dark_gray><i><lang:tooltip.kaleidoscope_nether.placeable>
       components:
         minecraft:equippable:
           slot: head
@@ -2131,6 +2150,7 @@ items:
       item_name: <!i><lang:block.kaleidoscope_nether.doll>
       lore:
         - <!i><dark_gray><lang:tooltip.kaleidoscope_nether.doll.contributor_5>
+        - <dark_gray><i><lang:tooltip.kaleidoscope_nether.placeable>
       components:
         minecraft:equippable:
           slot: head
@@ -2168,6 +2188,7 @@ items:
       item_name: <!i><lang:block.kaleidoscope_nether.doll>
       lore:
         - <!i><dark_gray><lang:tooltip.kaleidoscope_nether.doll.contributor_6>
+        - <dark_gray><i><lang:tooltip.kaleidoscope_nether.placeable>
       components:
         minecraft:equippable:
           slot: head
@@ -2205,6 +2226,7 @@ items:
       item_name: <!i><lang:block.kaleidoscope_nether.doll>
       lore:
         - <!i><dark_gray><lang:tooltip.kaleidoscope_nether.doll.contributor_7>
+        - <dark_gray><i><lang:tooltip.kaleidoscope_nether.placeable>
       components:
         minecraft:equippable:
           slot: head
@@ -2242,6 +2264,7 @@ items:
       item_name: <!i><lang:block.kaleidoscope_nether.doll>
       lore:
         - <!i><dark_gray><lang:tooltip.kaleidoscope_nether.doll.contributor_8>
+        - <dark_gray><i><lang:tooltip.kaleidoscope_nether.placeable>
       components:
         minecraft:equippable:
           slot: head
@@ -2279,6 +2302,7 @@ items:
       item_name: <!i><lang:block.kaleidoscope_nether.doll>
       lore:
         - <!i><dark_gray><lang:tooltip.kaleidoscope_nether.doll.contributor_9>
+        - <dark_gray><i><lang:tooltip.kaleidoscope_nether.placeable>
       components:
         minecraft:equippable:
           slot: head
@@ -2316,6 +2340,7 @@ items:
       item_name: <!i><lang:block.kaleidoscope_nether.doll>
       lore:
         - <!i><dark_gray><lang:tooltip.kaleidoscope_nether.doll.contributor_10>
+        - <dark_gray><i><lang:tooltip.kaleidoscope_nether.placeable>
       components:
         minecraft:equippable:
           slot: head
@@ -2353,6 +2378,7 @@ items:
       item_name: <!i><lang:block.kaleidoscope_nether.doll>
       lore:
         - <!i><dark_gray><lang:tooltip.kaleidoscope_nether.doll.contributor_11>
+        - <dark_gray><i><lang:tooltip.kaleidoscope_nether.placeable>
       components:
         minecraft:equippable:
           slot: head
@@ -2390,6 +2416,7 @@ items:
       item_name: <!i><lang:block.kaleidoscope_nether.doll>
       lore:
         - <!i><dark_gray><lang:tooltip.kaleidoscope_nether.doll.contributor_12>
+        - <dark_gray><i><lang:tooltip.kaleidoscope_nether.placeable>
       components:
         minecraft:equippable:
           slot: head

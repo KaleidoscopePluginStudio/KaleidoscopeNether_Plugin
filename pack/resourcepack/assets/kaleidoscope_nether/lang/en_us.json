@@ -12,6 +12,7 @@
   "item.kaleidoscope_nether.blowgun": "Blowgun",
   "item.kaleidoscope_nether.nether_caterpillar": "Nether Caterpillar",
   "item.kaleidoscope_nether.nether_caterpillar.tooltip.line1": "§7Drops when harvesting Nether Wart",
+  "tooltip.kaleidoscope_cookery.nether_caterpillar": "Drops when harvesting Nether Wart",
   "item.kaleidoscope_nether.crimson_fruit": "Crimson Fruit",
   "item.kaleidoscope_nether.warped_fruit": "Warped Fruit",
   "item.kaleidoscope_nether.raw_strider_meat": "Raw Strider Meat",
@@ -287,5 +288,8 @@
   "block.kaleidoscope_nether.nether_stove": "Nether Stove",
   "item.kaleidoscope_nether.pepper_pork_belly_chicken_soup": "Peppery Pork Tripe and Chicken Soup",
   "tooltip.kaleidoscope_nether.pepper_pork_belly_chicken_soup.maxim": "Warming white pepper, springy tripe and a rich Cantonese chicken broth.",
-  "item.kaleidoscope_nether.primitive_machete": "Primitive Machete"
+  "item.kaleidoscope_nether.primitive_machete": "Primitive Machete",
+  "tooltip.kaleidoscope_nether.kitchen_knife": "Used to kill pigs/piglins/hoglins to get oil.",
+  "tooltip.kaleidoscope_nether.placeable": "Placeable",
+  "tooltip.kaleidoscope_nether.placeable_sneak": "[Sneak + Right-click] Place"
 }
