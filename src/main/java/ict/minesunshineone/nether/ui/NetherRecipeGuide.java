@@ -67,14 +67,7 @@ public final class NetherRecipeGuide {
                         "联动条件合成",
                         "minecraft:knowledge_book",
                         List.of("跨包联动条件合成配方", "需安装对应联动包后自动激活"),
-                        () -> craftingEntries(true)
-                ),
-                RecipeHub.Station.of(
-                        "crafting",
-                        "下界工作台合成",
-                        "minecraft:crafting_table",
-                        List.of("下界专属物品、工具与玩偶合成"),
-                        () -> craftingEntries(false)
+                        NetherRecipeGuide::conditionalCraftingEntries
                 ),
                 RecipeHub.Station.of(
                         "cooking",
@@ -87,7 +80,7 @@ public final class NetherRecipeGuide {
     }
 
     public static Set<String> stationIds() {
-        return Set.of("star_dust", "boot_anvil", "brewing", "conditional_crafting", "crafting", "cooking");
+        return Set.of("star_dust", "boot_anvil", "brewing", "conditional_crafting", "cooking");
     }
 
     public static List<String> describe(String station, StarDustRecipes stars, BootUpgradeRecipes bootUpgrades) {
@@ -257,25 +250,21 @@ public final class NetherRecipeGuide {
         return list;
     }
 
-    private static List<RecipeEntry> craftingEntries(boolean conditionalOnly) {
+    private static List<RecipeEntry> conditionalCraftingEntries() {
         RecipeManager manager = CraftEngine.instance().recipeManager();
         List<RecipeEntry> list = new ArrayList<>();
         for (Recipe recipe : manager.recipesByType(RecipeType.CRAFTING)) {
             Key id = recipe.id();
-            if (!NAMESPACE.equals(id.namespace())) {
-                continue;
-            }
-            boolean isOptional = id.value().startsWith("optional/");
-            if (conditionalOnly != isOptional) {
+            if (!NAMESPACE.equals(id.namespace()) || !id.value().startsWith("optional/")) {
                 continue;
             }
             if (recipe instanceof CustomShapedRecipe shaped) {
-                RecipeEntry entry = buildShapedEntry(shaped, isOptional);
+                RecipeEntry entry = buildShapedEntry(shaped);
                 if (entry != null) {
                     list.add(entry);
                 }
             } else if (recipe instanceof CustomShapelessRecipe shapeless) {
-                RecipeEntry entry = buildShapelessEntry(shapeless, isOptional);
+                RecipeEntry entry = buildShapelessEntry(shapeless);
                 if (entry != null) {
                     list.add(entry);
                 }
@@ -322,7 +311,7 @@ public final class NetherRecipeGuide {
         }
     }
 
-    private static RecipeEntry buildShapedEntry(CustomShapedRecipe shaped, boolean isOptional) {
+    private static RecipeEntry buildShapedEntry(CustomShapedRecipe shaped) {
         String[] rows = shaped.pattern().pattern();
         Map<Character, Ingredient> map = shaped.pattern().ingredients();
         Map<List<String>, Integer> aggregated = new LinkedHashMap<>();
@@ -359,13 +348,13 @@ public final class NetherRecipeGuide {
             builder.input(entry.getKey(), clampCount(entry.getValue()));
             slots++;
         }
-        builder.note(isOptional ? "条件有序合成（工作台）" : "有序合成（工作台）");
+        builder.note("条件有序合成（工作台）");
         builder.note("排布格式：" + String.join(" / ", rows));
-        builder.searchTerm(isOptional ? "条件合成" : "工作台");
+        builder.searchTerm("条件合成");
         return builder.build();
     }
 
-    private static RecipeEntry buildShapelessEntry(CustomShapelessRecipe shapeless, boolean isOptional) {
+    private static RecipeEntry buildShapelessEntry(CustomShapelessRecipe shapeless) {
         Map<List<String>, Integer> aggregated = new LinkedHashMap<>();
         for (Ingredient ingredient : shapeless.ingredientsInUse()) {
             List<String> choices = ingredientIds(ingredient);
@@ -390,8 +379,8 @@ public final class NetherRecipeGuide {
             builder.input(entry.getKey(), clampCount(entry.getValue()));
             slots++;
         }
-        builder.note(isOptional ? "条件无序合成（工作台）" : "无序合成（工作台）");
-        builder.searchTerm(isOptional ? "条件合成" : "工作台");
+        builder.note("条件无序合成（工作台）");
+        builder.searchTerm("条件合成");
         return builder.build();
     }
 

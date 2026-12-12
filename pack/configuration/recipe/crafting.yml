@@ -156,7 +156,9 @@ recipes:
     result:
       id: kaleidoscope_nether:cooked_piglin_meat
       count: 1
-    time: 100
+    time:
+      $$>=26.3: 200
+      $$<26.3: 100
     experience: 0.35
   kaleidoscope_nether:imported/kaleidoscope_nether/smoking/cooked_strider_meat:
     type: smoking
@@ -166,7 +168,9 @@ recipes:
     result:
       id: kaleidoscope_nether:cooked_strider_meat
       count: 1
-    time: 100
+    time:
+      $$>=26.3: 200
+      $$<26.3: 100
     experience: 0.35
   kaleidoscope_nether:imported/kaleidoscope_nether/smoking/roasted_ghast_tentacle:
     type: smoking
@@ -176,7 +180,9 @@ recipes:
     result:
       id: kaleidoscope_nether:roasted_ghast_tentacle
       count: 1
-    time: 100
+    time:
+      $$>=26.3: 200
+      $$<26.3: 100
     experience: 0.35
   kaleidoscope_nether:imported/kaleidoscope_nether/smoking/roasted_ham:
     type: smoking
@@ -186,7 +192,9 @@ recipes:
     result:
       id: kaleidoscope_nether:roasted_ham
       count: 1
-    time: 100
+    time:
+      $$>=26.3: 200
+      $$<26.3: 100
     experience: 0.35
   kaleidoscope_nether:imported/kaleidoscope_nether/warped_cake:
     type: shaped
