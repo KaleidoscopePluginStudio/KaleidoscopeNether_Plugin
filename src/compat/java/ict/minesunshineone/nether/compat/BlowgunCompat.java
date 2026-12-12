@@ -6,16 +6,8 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.BowItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
-import net.momirealms.craftengine.libraries.bytebuddy.agent.builder.AgentBuilder;
-import net.momirealms.craftengine.libraries.bytebuddy.agent.builder.ResettableClassFileTransformer;
 import net.momirealms.craftengine.libraries.bytebuddy.asm.Advice;
-import net.momirealms.craftengine.libraries.bytebuddy.description.type.TypeDescription;
-import net.momirealms.craftengine.libraries.bytebuddy.dynamic.DynamicType;
-import net.momirealms.craftengine.libraries.bytebuddy.utility.JavaModule;
 
-import java.lang.instrument.Instrumentation;
-import java.util.concurrent.atomic.AtomicInteger;
-import java.util.concurrent.atomic.AtomicReference;
 import java.util.function.Function;
 import java.util.function.IntFunction;
 
@@ -28,8 +20,7 @@ final class BlowgunCompat implements AutoCloseable {
     public static final String KEY_POWER = "kaleidoscope_nether:blowgun_power";
 
     private final ClassLoader serverLoader;
-    private final Instrumentation instrumentation;
-    private final ResettableClassFileTransformer transformer;
+    private final NativeHookInstaller.InstalledHook hook;
     private final Function<Object, AutoCloseable> scopeCallback;
     private final IntFunction<Float> powerCallback;
 
@@ -45,42 +36,28 @@ final class BlowgunCompat implements AutoCloseable {
         this.powerCallback = power;
         NativeHookInstaller.bind(this.serverLoader, KEY_SCOPE, scope);
         NativeHookInstaller.bind(this.serverLoader, KEY_POWER, power);
-        this.instrumentation = NativeHookInstaller.instrumentation();
-        AtomicReference<Throwable> failure = new AtomicReference<>();
-        AtomicInteger applied = new AtomicInteger();
-        this.transformer = new AgentBuilder.Default()
-                .disableClassFormatChanges()
-                .with(AgentBuilder.RedefinitionStrategy.RETRANSFORMATION)
-                .with(new AgentBuilder.Listener.Adapter() {
-                    @Override
-                    public void onError(String name, ClassLoader loader, JavaModule module, boolean loaded, Throwable error) {
-                        failure.compareAndSet(null, error);
-                    }
-
-                    @Override
-                    public void onTransformation(TypeDescription type, ClassLoader loader, JavaModule module, boolean loaded, DynamicType dynamic) {
-                        applied.incrementAndGet();
-                    }
-                })
-                .type(named("net.minecraft.world.item.BowItem"))
-                .transform((builder, type, loader, module, domain) -> builder
-                        .visit(Advice.to(Release.class).on(named("releaseUsing").and(takesArguments(4))))
-                        .visit(Advice.to(Power.class).on(named("getPowerForTime").and(takesArguments(int.class)))))
-                .installOn(this.instrumentation);
-        if (failure.get() != null || applied.get() != 1) {
-            this.transformer.reset(this.instrumentation, AgentBuilder.RedefinitionStrategy.RETRANSFORMATION);
+        try {
+            this.hook = NativeHookInstaller.retransform(
+                    "Native blowgun charge",
+                    named("net.minecraft.world.item.BowItem"),
+                    1,
+                    (builder, type, loader, module, domain) -> builder
+                            .visit(Advice.to(Release.class).on(named("releaseUsing").and(takesArguments(4))))
+                            .visit(Advice.to(Power.class).on(named("getPowerForTime").and(takesArguments(int.class)))));
+        } catch (Throwable error) {
             NativeHookInstaller.unbind(this.serverLoader, KEY_SCOPE, scope);
             NativeHookInstaller.unbind(this.serverLoader, KEY_POWER, power);
-            throw new IllegalStateException("Native blowgun charge hook not installed", failure.get());
+            throw error;
         }
     }
 
     @Override
     public void close() {
-        NativeHookInstaller.unbind(this.serverLoader, KEY_SCOPE, this.scopeCallback);
-        NativeHookInstaller.unbind(this.serverLoader, KEY_POWER, this.powerCallback);
-        if (!this.transformer.reset(this.instrumentation, AgentBuilder.RedefinitionStrategy.RETRANSFORMATION)) {
-            throw new IllegalStateException("Native blowgun charge reset rejected");
+        try {
+            this.hook.close();
+        } finally {
+            NativeHookInstaller.unbind(this.serverLoader, KEY_SCOPE, this.scopeCallback);
+            NativeHookInstaller.unbind(this.serverLoader, KEY_POWER, this.powerCallback);
         }
     }
 

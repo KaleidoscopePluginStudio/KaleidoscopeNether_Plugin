@@ -45,7 +45,7 @@ import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ThreadLocalRandom;
 
-public final class NetherEffects extends LivingEffects {
+public final class NetherEffects extends LivingEffects implements AutoCloseable {
     private static final String CRIMSON = "kaleidoscope_nether:crimson";
     private static final String WARPED = "kaleidoscope_nether:warped";
     private static final String STAR_BLESSING = "kaleidoscope_nether:star_blessing";
@@ -54,8 +54,9 @@ public final class NetherEffects extends LivingEffects {
     private static final String POISON = "kaleidoscope_nether:mysterious_poison";
     private static final Set<String> IDS = Set.of(CRIMSON, WARPED, STAR_BLESSING, GHOST, TROPICAL, POISON);
 
-    private static final Attribute MAX_HEALTH = resolveAttribute("max_health", "generic.max_health");
-    private static final Attribute MOVEMENT_EFFICIENCY = resolveAttribute("movement_efficiency", "generic.movement_efficiency");
+    private static final Attribute MAX_HEALTH = net.kaleidoscope.lib.compat.RegistryCompat.maxHealth();
+    private static final Attribute MOVEMENT_EFFICIENCY = net.kaleidoscope.lib.compat.RegistryCompat.attribute(
+            "movement_efficiency", "generic.movement_efficiency");
 
     private final NetherPlatform platform;
     private final TropicalProjection tropicalProjection;
@@ -67,11 +68,6 @@ public final class NetherEffects extends LivingEffects {
         super(plugin, plugin.namespace());
         this.platform = platform;
         this.tropicalProjection = new TropicalProjection(plugin, platform);
-    }
-
-    private static Attribute resolveAttribute(String modern, String legacy) {
-        Attribute attr = Registry.ATTRIBUTE.get(NamespacedKey.minecraft(modern));
-        return attr != null ? attr : Registry.ATTRIBUTE.get(NamespacedKey.minecraft(legacy));
     }
 
     public void arrowPoison(LivingEntity actor) {
@@ -151,6 +147,10 @@ public final class NetherEffects extends LivingEffects {
 
     @Override
     public void close() {
+        this.crimsonUsers.clear();
+        DamageArmorHooks.instance().setActive(this.plugin, DamageArmorHooks.Stage.ARMOR, false);
+        this.striderUsers.clear();
+        syncSpeedHook();
         this.speedSync = null;
         try {
             this.tropicalProjection.close();
