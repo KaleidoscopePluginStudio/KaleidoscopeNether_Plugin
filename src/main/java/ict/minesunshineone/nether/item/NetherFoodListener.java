@@ -2,8 +2,8 @@ package ict.minesunshineone.nether.item;
 
 import ict.minesunshineone.nether.NetherPlatform;
 import ict.minesunshineone.nether.plugin.KaleidoscopeNetherPlugin;
+import io.papermc.paper.threadedregions.scheduler.EntityScheduler;
 import net.kaleidoscope.lib.item.Items;
-import net.kaleidoscope.lib.scheduler.SafeScheduler;
 import net.momirealms.craftengine.core.entity.player.InteractionHand;
 import net.momirealms.craftengine.core.entity.player.InteractionResult;
 import net.momirealms.craftengine.core.item.behavior.ItemBehavior;
@@ -22,6 +22,7 @@ import org.bukkit.event.player.PlayerItemConsumeEvent;
 import org.bukkit.event.player.PlayerTeleportEvent;
 import org.bukkit.inventory.ItemStack;
 
+import java.util.function.Consumer;
 import java.util.logging.Level;
 
 /** Successful native completion owns food settlement; Bukkit events gate cancelled consumption and everlasting steak replacement. */
@@ -90,67 +91,59 @@ public final class NetherFoodListener extends ItemBehavior implements Listener {
             player.getWorld().playSound(player.getLocation(), "kaleidoscope_nether:lava_roasted_chicken_eat", SoundCategory.PLAYERS, 1, 1);
             this.platform.igniteForSeconds(player, 29f);
         } else if ("kaleidoscope_nether:soul_return_rice".equals(id) || "kaleidoscope_nether:forgetfulness_soup".equals(id)) {
-            Location target = teleportTarget(player, id);
-            if (target != null) {
-                teleport(player, target);
-            }
+            teleportToFoodTarget(player, id);
         }
     }
 
-    private Location teleportTarget(Player player, String id) {
-        Location target;
+    private void teleportToFoodTarget(Player player, String id) {
+        // Resolution can finish in another region. Capture the scheduler and consumption-time view here.
+        EntityScheduler scheduler = player.getScheduler();
+        float yaw = player.getYaw();
+        float pitch = player.getPitch();
+        Consumer<Location> onFound = target -> {
+            if (target != null && this.plugin.isEnabled()) {
+                scheduler.execute(this.plugin, () -> teleport(player, target, yaw, pitch), null, 1L);
+            }
+        };
         if ("kaleidoscope_nether:soul_return_rice".equals(id)) {
-            target = player.getLastDeathLocation();
-        } else {
-            target = player.getRespawnLocation();
-            if (target == null) {
-                if (this.platform.hasRespawnConfig(player)) {
-                    return null;
-                }
-                World world = Bukkit.getWorld(NamespacedKey.minecraft("overworld"));
-                if (world == null) {
-                    return null;
-                }
-                target = world.getSpawnLocation();
-            }
+            onFound.accept(player.getLastDeathLocation());
+            return;
         }
-        return target == null || target.getWorld() == null
-                ? null
-                : new Location(target.getWorld(), target.getBlockX() + 0.5, target.getBlockY(), target.getBlockZ() + 0.5, player.getYaw(), player.getPitch());
+        NetherPlatform.RespawnSnapshot respawn = this.platform.snapshotRespawn(player);
+        if (respawn != null) {
+            respawn.resolve(this.plugin, onFound);
+            return;
+        }
+        World world = Bukkit.getWorld(NamespacedKey.minecraft("overworld"));
+        if (world != null) {
+            onFound.accept(world.getSpawnLocation());
+        }
     }
 
-    private void teleport(Player player, Location target) {
-        SafeScheduler.runEntity(this.plugin, player, () -> {
-            if (!this.plugin.isEnabled() || !player.isValid() || player.isDead()) {
-                return;
+    private void teleport(Player player, Location target, float yaw, float pitch) {
+        if (!this.plugin.isEnabled() || !Bukkit.isOwnedByCurrentRegion(player) || !player.isValid() || player.isDead()
+                || !target.isWorldLoaded()) {
+            return;
+        }
+        Location approved = new Location(target.getWorld(), target.getBlockX() + 0.5, target.getBlockY(), target.getBlockZ() + 0.5, yaw, pitch);
+        try {
+            approved.checkFinite();
+        } catch (IllegalArgumentException invalid) {
+            this.plugin.getLogger().warning("Source food teleport destination is non-finite; native food settlement retained");
+            return;
+        }
+        EntityScheduler scheduler = player.getScheduler();
+        player.teleportAsync(approved, PlayerTeleportEvent.TeleportCause.PLUGIN).thenAccept(success -> {
+            if (Boolean.TRUE.equals(success) && this.plugin.isEnabled()) {
+                scheduler.execute(this.plugin, () -> {
+                    if (player.isValid() && !player.isDead()) {
+                        player.getWorld().playSound(player.getLocation(), Sound.ENTITY_ENDERMAN_TELEPORT, SoundCategory.PLAYERS, 1, 1);
+                    }
+                }, null, 1L);
             }
-            PlayerTeleportEvent event = new PlayerTeleportEvent(player, player.getLocation(), target.clone(), PlayerTeleportEvent.TeleportCause.PLUGIN);
-            if (!event.callEvent() || !this.plugin.isEnabled() || !Bukkit.isOwnedByCurrentRegion(player) || !player.isValid() || player.isDead()) {
-                return;
-            }
-            Location approved = event.getTo();
-            if (approved == null || approved.getWorld() == null) {
-                return;
-            }
-            approved = approved.clone();
-            try {
-                approved.checkFinite();
-            } catch (IllegalArgumentException invalid) {
-                this.plugin.getLogger().warning("Source food teleport listener supplied a non-finite destination; native food settlement retained");
-                return;
-            }
-            player.teleportAsync(approved, PlayerTeleportEvent.TeleportCause.PLUGIN).thenAccept(success -> {
-                if (Boolean.TRUE.equals(success) && this.plugin.isEnabled()) {
-                    SafeScheduler.runEntity(this.plugin, player, () -> {
-                        if (player.isValid() && !player.isDead()) {
-                            player.getWorld().playSound(player.getLocation(), Sound.ENTITY_ENDERMAN_TELEPORT, SoundCategory.PLAYERS, 1, 1);
-                        }
-                    });
-                }
-            }).exceptionally(error -> {
-                this.plugin.getLogger().log(Level.WARNING, "Source food teleport failed; native food settlement retained", error);
-                return null;
-            });
+        }).exceptionally(error -> {
+            this.plugin.getLogger().log(Level.WARNING, "Source food teleport failed; native food settlement retained", error);
+            return null;
         });
     }
 }

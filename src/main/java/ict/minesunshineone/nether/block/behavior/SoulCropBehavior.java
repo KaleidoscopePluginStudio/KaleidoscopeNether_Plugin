@@ -1,6 +1,7 @@
 package ict.minesunshineone.nether.block.behavior;
 
 import ict.minesunshineone.nether.plugin.KaleidoscopeNetherPlugin;
+import net.kaleidoscope.lib.compat.BlockGrowCompat;
 import net.kaleidoscope.lib.compat.GameRuleCompat;
 import net.kaleidoscope.lib.item.Items;
 import net.momirealms.craftengine.bukkit.api.*;
@@ -18,7 +19,6 @@ import net.momirealms.craftengine.core.plugin.context.parameter.DirectContextPar
 import net.momirealms.craftengine.core.world.*;
 import net.momirealms.craftengine.core.world.context.*;
 import net.momirealms.craftengine.libraries.antigrieflib.Flag;
-import net.momirealms.craftengine.proxy.bukkit.craftbukkit.event.CraftEventFactoryProxy;
 import net.momirealms.craftengine.proxy.minecraft.world.entity.EntityProxy;
 import net.momirealms.craftengine.proxy.minecraft.world.level.LevelProxy;
 import net.momirealms.craftengine.proxy.minecraft.world.level.LevelWriterProxy;
@@ -42,7 +42,7 @@ public final class SoulCropBehavior extends BukkitBlockBehavior implements Rando
         var pos=LocationUtils.fromBlockPos(args[2]);var world=LevelProxy.INSTANCE.getWorld(args[1]);
         if(!world.isChunkLoaded(pos.x()>>4,pos.z()>>4)||!Bukkit.isOwnedByCurrentRegion(world,pos.x()>>4,pos.z()>>4))return;
         var state=BlockStateUtils.getNullableCustomBlockState(args[0]);if(from(state)!=this||state.get(age)>=7)return;
-        if(ThreadLocalRandom.current().nextInt(10)==0)CraftEventFactoryProxy.INSTANCE.handleBlockGrowEvent(args[1],args[2],state.with(age,state.get(age)+1).customBlockState().minecraftState(),UpdateFlags.UPDATE_CLIENTS);
+        if(ThreadLocalRandom.current().nextInt(10)==0)BlockGrowCompat.handleBlockGrowEvent(args[1],args[2],state.with(age,state.get(age)+1).customBlockState().minecraftState(),UpdateFlags.UPDATE_CLIENTS);
     }
     @Override public boolean isValidBonemealTarget(Object block,Object[] args){return bonemeal.isValidBonemealTarget(block,args);}
     @Override public boolean isBonemealSuccess(Object block,Object[] args){return true;}

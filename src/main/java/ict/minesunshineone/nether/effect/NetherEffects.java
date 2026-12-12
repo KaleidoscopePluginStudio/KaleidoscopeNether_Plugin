@@ -367,11 +367,8 @@ public final class NetherEffects extends LivingEffects implements AutoCloseable 
             }
         }
         boolean blessing = has(target, STAR_BLESSING);
-        int directCrimson = -1;
-        if (source.getDirectEntity() instanceof LivingEntity directAttacker) {
-            directCrimson = amplifier(directAttacker, CRIMSON);
-        }
-        if (!blessing && directCrimson < 0) {
+        int crimsonLevel = attacker != null ? amplifier(attacker, CRIMSON) : -1;
+        if (!blessing && crimsonLevel < 0) {
             return;
         }
         boolean hasAbsorption = event.isApplicable(EntityDamageEvent.DamageModifier.ABSORPTION);
@@ -379,7 +376,7 @@ public final class NetherEffects extends LivingEffects implements AutoCloseable 
         if (!Double.isFinite(before) || before < 0.0) {
             return;
         }
-        NetherEffectRules.PreDamage after = NetherEffectRules.preDamage(before, target.getAbsorptionAmount(), directCrimson, blessing);
+        NetherEffectRules.PreDamage after = NetherEffectRules.preDamage(before, target.getAbsorptionAmount(), crimsonLevel, blessing);
         // Native Pre modifies the post-reduction amount without recalculating armor, then absorption consumes it.
         EntityDamageEvent.DamageModifier modifier = event.isApplicable(EntityDamageEvent.DamageModifier.MAGIC)
                 ? EntityDamageEvent.DamageModifier.MAGIC

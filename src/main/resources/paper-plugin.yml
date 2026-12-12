@@ -26,6 +26,6 @@ dependencies:
       join-classpath: true
 permissions:
   kaleidoscope_nether.recipe.browse:
-    default: true
+    default: op
   kaleidoscope_nether.admin:
     default: op

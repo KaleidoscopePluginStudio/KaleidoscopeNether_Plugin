@@ -6,7 +6,6 @@ import net.kaleidoscope.lib.combat.RangedActors;
 import net.kaleidoscope.lib.compat.EntityClassResolver;
 import net.kaleidoscope.lib.compat.ItemCompat;
 import net.minecraft.core.BlockPos;
-import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.Entity;
@@ -35,7 +34,6 @@ import org.bukkit.inventory.ItemStack;
 import java.lang.invoke.MethodHandle;
 import java.lang.invoke.MethodHandles;
 import java.lang.invoke.MethodType;
-import java.lang.reflect.Method;
 import java.util.function.BiConsumer;
 import java.util.function.BiPredicate;
 import java.util.function.BooleanSupplier;
@@ -46,22 +44,8 @@ import java.util.function.Predicate;
 
 /** Multi-version (1.21.1-26.3) NMS and ByteBuddy adapter for Kaleidoscope Nether. */
 public final class NetherPlatformImpl implements NetherPlatform {
-    private static final MethodHandle RESPAWN_GETTER = resolveRespawnGetter();
     private static final MethodHandle BLAZE_SUPER_HIT = resolveBlazeSuperHit();
     private static final MethodHandle HIT_CANCELLED = resolveHitCancelled();
-
-    private static MethodHandle resolveRespawnGetter() {
-        for (String name : new String[]{"getRespawnConfig", "getRespawnPosition"}) {
-            try {
-                Method method = ServerPlayer.class.getMethod(name);
-                return MethodHandles.publicLookup().unreflect(method)
-                        .asType(MethodType.methodType(Object.class, Object.class));
-            } catch (ReflectiveOperationException ignoredMissing) {
-                // Try fallback
-            }
-        }
-        throw new IllegalStateException("Cannot locate ServerPlayer respawn getter");
-    }
 
     private static MethodHandle resolveBlazeSuperHit() {
         try {
@@ -178,12 +162,8 @@ public final class NetherPlatformImpl implements NetherPlatform {
     }
 
     @Override
-    public boolean hasRespawnConfig(Player player) {
-        try {
-            return RESPAWN_GETTER.invokeExact(CraftEntityProxy.INSTANCE.getEntity(player)) != null;
-        } catch (Throwable error) {
-            throw new IllegalStateException("Cannot read player respawn config", error);
-        }
+    public RespawnSnapshot snapshotRespawn(Player player) {
+        return RespawnCompat.snapshot(player);
     }
 
     @Override
