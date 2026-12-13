@@ -1,6 +1,5 @@
 package ict.minesunshineone.nether;
 
-import org.bukkit.Location;
 import org.bukkit.block.Block;
 import org.bukkit.damage.DamageSource;
 import org.bukkit.entity.AreaEffectCloud;
@@ -9,7 +8,6 @@ import org.bukkit.entity.Mob;
 import org.bukkit.entity.Player;
 import org.bukkit.entity.Snowball;
 import org.bukkit.inventory.ItemStack;
-import org.bukkit.plugin.Plugin;
 
 import java.util.function.BiConsumer;
 import java.util.function.BiPredicate;
@@ -23,11 +21,6 @@ import java.util.function.Predicate;
  * Strongly typed boundary between Paper-1.21.1-clean main code and multi-version NMS/ByteBuddy compat adapters.
  */
 public interface NetherPlatform {
-    interface RespawnSnapshot {
-        /** Reports only a valid stand-up position. The destination region need not own the player. */
-        void resolve(Plugin plugin, Consumer<Location> onFound);
-    }
-
     interface ActiveHook extends AutoCloseable {
         void syncActive();
 
@@ -68,9 +61,6 @@ public interface NetherPlatform {
     void stopTargeting(Mob mob);
 
     void igniteForSeconds(Player player, float seconds);
-
-    /** Read on the player thread. Only an absent configuration returns null, not a missing world or invalid bed. */
-    RespawnSnapshot snapshotRespawn(Player player);
 
     boolean hasItemCooldown(Player player, ItemStack stack);
 

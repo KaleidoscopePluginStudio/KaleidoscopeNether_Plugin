@@ -9,6 +9,8 @@ import net.kaleidoscope.lib.effect.EffectCategory;
 import net.kaleidoscope.lib.effect.EffectDefinition;
 import net.kaleidoscope.lib.effect.EffectService;
 import net.kaleidoscope.lib.effect.LivingEffects;
+import net.kaleidoscope.lib.effect.TrackedLivingEffect;
+import net.kaleidoscope.lib.hud.ClientEnhancedHandshake;
 import net.kaleidoscope.lib.item.Items;
 import net.kaleidoscope.lib.scheduler.SafeScheduler;
 import net.momirealms.craftengine.proxy.minecraft.world.entity.EntityProxy;
@@ -50,6 +52,7 @@ public final class NetherEffects extends LivingEffects implements AutoCloseable 
     private static final String WARPED = "kaleidoscope_nether:warped";
     private static final String STAR_BLESSING = "kaleidoscope_nether:star_blessing";
     private static final String GHOST = "kaleidoscope_nether:ghost";
+    private static final String GHOST_CHANNEL = "ghost_prediction/self_v1";
     private static final String TROPICAL = "kaleidoscope_nether:tropical_strider";
     private static final String POISON = "kaleidoscope_nether:mysterious_poison";
     private static final Set<String> IDS = Set.of(CRIMSON, WARPED, STAR_BLESSING, GHOST, TROPICAL, POISON);
@@ -62,6 +65,7 @@ public final class NetherEffects extends LivingEffects implements AutoCloseable 
     private final TropicalProjection tropicalProjection;
     private final Set<UUID> crimsonUsers = ConcurrentHashMap.newKeySet();
     private final Set<UUID> striderUsers = ConcurrentHashMap.newKeySet();
+    private final Set<UUID> ghostSynced = ConcurrentHashMap.newKeySet();
     private volatile Runnable speedSync;
 
     public NetherEffects(KaleidoscopeNetherPlugin plugin, NetherPlatform platform) {
@@ -124,6 +128,7 @@ public final class NetherEffects extends LivingEffects implements AutoCloseable 
     @Override
     public void start() {
         this.tropicalProjection.start();
+        ClientEnhancedHandshake.instance().onEnhanced(this.plugin, this::syncGhost);
         super.start();
         EffectService.instance().registerInterceptor(this.plugin, (entity, effectId, ticks, amplifier) -> {
             EffectDefinition definition = EffectService.instance().definition(effectId.asString());
@@ -147,6 +152,17 @@ public final class NetherEffects extends LivingEffects implements AutoCloseable 
 
     @Override
     public void close() {
+        ClientEnhancedHandshake.instance().unregisterCallbacks(this.plugin);
+        if (!this.ghostSynced.isEmpty()) {
+            byte[] reset = new byte[0];
+            for (UUID id : this.ghostSynced) {
+                Player player = Bukkit.getPlayer(id);
+                if (player != null) {
+                    ClientEnhancedHandshake.instance().sendIfEnhanced(player, GHOST_CHANNEL, reset);
+                }
+            }
+            this.ghostSynced.clear();
+        }
         this.crimsonUsers.clear();
         DamageArmorHooks.instance().setActive(this.plugin, DamageArmorHooks.Stage.ARMOR, false);
         this.striderUsers.clear();
@@ -175,14 +191,38 @@ public final class NetherEffects extends LivingEffects implements AutoCloseable 
         }
         syncSpeedHook();
         this.tropicalProjection.update(actor, tropical);
-        if (actor instanceof Player player && Bukkit.isOwnedByCurrentRegion(player) && has(actor, STAR_BLESSING)) {
-            Advancement advancement = Bukkit.getAdvancement(NamespacedKey.minecraft("kaleidoscope_nether/star_blessing_buff"));
-            if (advancement != null) {
-                AdvancementProgress progress = player.getAdvancementProgress(advancement);
-                if (!progress.isDone()) {
-                    progress.awardCriteria("star_blessing_buff");
+        if (actor instanceof Player player && Bukkit.isOwnedByCurrentRegion(player)) {
+            syncGhost(player);
+            if (has(actor, STAR_BLESSING)) {
+                Advancement advancement = Bukkit.getAdvancement(NamespacedKey.minecraft("kaleidoscope_nether/star_blessing_buff"));
+                if (advancement != null) {
+                    AdvancementProgress progress = player.getAdvancementProgress(advancement);
+                    if (!progress.isDone()) {
+                        progress.awardCriteria("star_blessing_buff");
+                    }
                 }
             }
+        }
+    }
+
+    private void syncGhost(Player player) {
+        if (!Bukkit.isOwnedByCurrentRegion(player)) {
+            return;
+        }
+        UUID id = player.getUniqueId();
+        if (!ClientEnhancedHandshake.instance().isEnhanced(player)) {
+            this.ghostSynced.remove(id);
+            return;
+        }
+        boolean active = has(player, GHOST);
+        if (active) {
+            if (this.ghostSynced.add(id)) {
+                ClientEnhancedHandshake.instance().sendPayload(
+                        player, GHOST_CHANNEL, TrackedLivingEffect.encode(player.getEntityId(), id, true));
+            }
+        } else if (this.ghostSynced.remove(id)) {
+            ClientEnhancedHandshake.instance().sendPayload(
+                    player, GHOST_CHANNEL, TrackedLivingEffect.encode(player.getEntityId(), id, false));
         }
     }
 
@@ -191,6 +231,7 @@ public final class NetherEffects extends LivingEffects implements AutoCloseable 
         this.crimsonUsers.remove(actor.getUniqueId());
         DamageArmorHooks.instance().setActive(this.plugin, DamageArmorHooks.Stage.ARMOR, !this.crimsonUsers.isEmpty());
         this.striderUsers.remove(actor.getUniqueId());
+        this.ghostSynced.remove(actor.getUniqueId());
         syncSpeedHook();
         this.tropicalProjection.departed(actor);
     }
