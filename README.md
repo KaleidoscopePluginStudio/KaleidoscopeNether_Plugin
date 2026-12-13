@@ -13,7 +13,7 @@
 ![CraftEngine](https://img.shields.io/badge/CraftEngine-26.11-4C8BF5?style=flat-square)
 ![License](https://img.shields.io/badge/License-MIT-blue?style=flat-square)
 
-[📦 下载发布版](https://github.com/KaleidoscopePluginStudio/KaleidoscopeNether_Plugin/releases) · [🎨 外置资源包 (`external-pack`)](https://github.com/KaleidoscopePluginStudio/KaleidoscopeNether_Plugin/tree/external-pack) · [📖 MC百科](https://www.mcmod.cn/class/23825.html) · [🌐 Modrinth](https://modrinth.com/mod/kaleidoscope-nether)
+[📦 下载发布版](https://github.com/KaleidoscopePluginStudio/KaleidoscopeNether_Plugin/releases) · [🎨 外置资源包 (`external-pack`)](https://github.com/KaleidoscopePluginStudio/KaleidoscopeNether_Plugin/tree/external-pack) · [📘 配置与开发手册](docs/CONFIGURATION_GUIDE.md) · [📖 MC百科](https://www.mcmod.cn/class/23825.html) · [🌐 Modrinth](https://modrinth.com/mod/kaleidoscope-nether)
 
 </div>
 
@@ -21,14 +21,14 @@
 
 ## 简介
 
-本项目将《森罗物语：下界（Kaleidoscope Nether）》的下界特色食材、异界料理、主题厨具与趣味机制完整迁移至 **Paper / Folia + CraftEngine** 服务端。原版客户端通过服务端资源包即可直接游玩，无需强制安装客户端 Mod；如需原版风格状态效果 HUD、方块注视卡片与熔岩畅游/热带疾行等客户端预测表现，可选安装统一客户端增强模组。
+本项目将《森罗物语：下界（Kaleidoscope Nether）》的下界特色食材、异界料理、主题厨具与趣味机制完整迁移至 **Paper / Folia + CraftEngine** 服务端。原版客户端通过服务端资源包即可直接游玩，无需强制安装客户端 Mod；如需原版风格状态效果 HUD、方块注视卡片与热带疾行/幽灵等客户端预测表现，可选安装统一客户端增强模组。
 
 ## 核心特性
 
-- **下界特色食材与作物**：引入绯红/诡异藤蔓果、毒果、灵魂椒与下界生物生肉等食材，拓展下界探索与采集体验。
-- **下界主题厨具与摆盘**：内置下界风味炉灶、专用砧板与摆盘料理方块，无缝接入森罗厨房的切配、炒制与炖煮体系。
-- **炽烈料理与风味效果**：完整还原多道下界菜肴与星尘合成配方，附带热带动效、熔岩互动等专属美食状态效果。
-- **靴子强化与趣味收藏**：支持特色靴子升级联动，并保留原作主题下界玩偶与装饰方块，丰富下界生存玩法。
+- **下界特色食材与作物**：引入绯红/诡异洞穴果藤、毒果、灵魂椒与下界生物生肉等食材，拓展下界探索与采集体验。
+- **下界主题厨具与摆盘**：内置下界风味炉灶、原始砍刀与 5 道 NBT 品质摆盘料理，无缝接入森罗厨房切配、炒制与炖煮体系。
+- **炽烈料理与 6 种专属效果**：完整还原星尘转换、神秘毒药酿造/吹箭筒、烈焰之心抛射爆炸与猩红/诡异/星辰祝福/幽灵/热带疾行/神秘毒素效果。
+- **熔岩行者升级与主题玩偶**：支持炽足岩壳铁砧靴子升级，并提供可开关的 13 款下界含水玩偶与实体玩偶。
 - **纯服务端开箱即玩**：模型、贴图与交互机制均由服务端资源包统一分发，原版客户端零门槛直连即可畅玩。
 
 ## 依赖与安装
@@ -42,7 +42,7 @@
 **安装方式（二选一）**：
 
 1. **完整版（推荐，开箱即用）**：从 [Releases](https://github.com/KaleidoscopePluginStudio/KaleidoscopeNether_Plugin/releases) 下载 `KaleidoscopeNetherPlugin-<版本>.jar`（内置 CraftEngine 资源包），放入 `plugins/` 重启即可。
-2. **精简版 + 外置资源包**：下载 `KaleidoscopeNetherPlugin-<版本>-slim.jar`，并从 [`external-pack`](https://github.com/KaleidoscopePluginStudio/KaleidoscopeNether_Plugin/tree/external-pack) 分支获取对应版本资源包合入 CraftEngine 资源目录。
+2. **精简版 + 外置资源包**：从 [Releases](https://github.com/KaleidoscopePluginStudio/KaleidoscopeNether_Plugin/releases) 下载 `KaleidoscopeNetherPlugin-<版本>-slim.jar` 与 `KaleidoscopeNetherPlugin-<版本>-resourcepack.zip`，将精简版放入 `plugins/` 并把资源包解压合入 CraftEngine 资源目录。
 
 > 多款森罗插件联装时，建议在 `plugins/CraftEngine/config.yml` 中将 `block.serverside-blocks` 调至 `16000` 及以上并冷启动（已有更高值请勿下调）。
 
@@ -56,6 +56,10 @@
   ```
   - Windows 请使用 `gradlew.bat`，构建产物位于 `build/libs/`；传入 `-PincludeResourcePack=false` 可构建不含资源包的精简版 JAR。
   - 独立构建前需在本地 Maven 仓库安装同版本 `net.kaleidoscope:kaleidoscope-lib` 与 `net.kaleidoscope:kaleidoscope-cookery`。
+
+## 进阶文档
+
+- [配置与开发手册（`docs/CONFIGURATION_GUIDE.md`）](docs/CONFIGURATION_GUIDE.md) —— `config.yml`、`/kn` 与 `/knrecipe` 指令权限、目录结构与联装替换、作物/玩偶/摆盘菜行为、武器机制、6 种下界效果、星尘/靴子升级与常见改动指南
 
 ## 版权、许可与致谢
 
