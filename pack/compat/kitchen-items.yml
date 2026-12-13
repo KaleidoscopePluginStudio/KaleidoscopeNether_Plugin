@@ -2012,6 +2012,7 @@ items:
             consume_seconds: 3600
             animation: bow
             has_consume_particles: false
+            sound: minecraft:intentionally_empty
         $$<1.21.2:
           minecraft:food:
             nutrition: 0
@@ -2058,6 +2059,7 @@ items:
             consume_seconds: 3600
             animation: bow
             has_consume_particles: false
+            sound: minecraft:intentionally_empty
         $$<1.21.2:
           minecraft:food:
             nutrition: 0
@@ -2104,6 +2106,7 @@ items:
             consume_seconds: 3600
             animation: bow
             has_consume_particles: false
+            sound: minecraft:intentionally_empty
         $$<1.21.2:
           minecraft:food:
             nutrition: 0
@@ -2150,6 +2153,7 @@ items:
             consume_seconds: 3600
             animation: bow
             has_consume_particles: false
+            sound: minecraft:intentionally_empty
         $$<1.21.2:
           minecraft:food:
             nutrition: 0
@@ -2196,6 +2200,7 @@ items:
             consume_seconds: 3600
             animation: bow
             has_consume_particles: false
+            sound: minecraft:intentionally_empty
         $$<1.21.2:
           minecraft:food:
             nutrition: 0
@@ -2242,6 +2247,7 @@ items:
             consume_seconds: 3600
             animation: bow
             has_consume_particles: false
+            sound: minecraft:intentionally_empty
         $$<1.21.2:
           minecraft:food:
             nutrition: 0
@@ -2288,6 +2294,7 @@ items:
             consume_seconds: 3600
             animation: bow
             has_consume_particles: false
+            sound: minecraft:intentionally_empty
         $$<1.21.2:
           minecraft:food:
             nutrition: 0
@@ -2334,6 +2341,7 @@ items:
             consume_seconds: 3600
             animation: bow
             has_consume_particles: false
+            sound: minecraft:intentionally_empty
         $$<1.21.2:
           minecraft:food:
             nutrition: 0
@@ -2380,6 +2388,7 @@ items:
             consume_seconds: 3600
             animation: bow
             has_consume_particles: false
+            sound: minecraft:intentionally_empty
         $$<1.21.2:
           minecraft:food:
             nutrition: 0
@@ -2426,6 +2435,7 @@ items:
             consume_seconds: 3600
             animation: bow
             has_consume_particles: false
+            sound: minecraft:intentionally_empty
         $$<1.21.2:
           minecraft:food:
             nutrition: 0
@@ -2472,6 +2482,7 @@ items:
             consume_seconds: 3600
             animation: bow
             has_consume_particles: false
+            sound: minecraft:intentionally_empty
         $$<1.21.2:
           minecraft:food:
             nutrition: 0
@@ -2518,6 +2529,7 @@ items:
             consume_seconds: 3600
             animation: bow
             has_consume_particles: false
+            sound: minecraft:intentionally_empty
         $$<1.21.2:
           minecraft:food:
             nutrition: 0
@@ -2564,6 +2576,7 @@ items:
             consume_seconds: 3600
             animation: bow
             has_consume_particles: false
+            sound: minecraft:intentionally_empty
         $$<1.21.2:
           minecraft:food:
             nutrition: 0
