@@ -15,9 +15,6 @@ import ict.minesunshineone.nether.item.StarDustListener;
 import ict.minesunshineone.nether.recipe.BootUpgradeRecipes;
 import ict.minesunshineone.nether.recipe.StarDustRecipes;
 import ict.minesunshineone.nether.ui.NetherRecipeGuide;
-import io.papermc.paper.command.brigadier.BasicCommand;
-import io.papermc.paper.command.brigadier.CommandSourceStack;
-import io.papermc.paper.plugin.lifecycle.event.types.LifecycleEvents;
 import net.kaleidoscope.lib.block.GuardedBlockItemBehavior;
 import net.kaleidoscope.lib.combat.DamageArmorHooks;
 import net.kaleidoscope.lib.compat.DataComponentCompat;
@@ -27,7 +24,6 @@ import net.kaleidoscope.lib.item.Items;
 import net.kaleidoscope.lib.item.WalkerEnchantments;
 import net.kaleidoscope.lib.plugin.AddonPlugin;
 import net.kaleidoscope.lib.recipe.ConditionalCraftingRecipes;
-import net.kaleidoscope.lib.recipe.RecipeHub;
 import net.kaleidoscope.lib.world.SourceFeatureDecoration;
 import net.kaleidoscope.lib.world.SourceFeatureDecoration.Profile;
 import net.momirealms.craftengine.core.block.behavior.BlockBehaviors;
@@ -41,21 +37,17 @@ import net.momirealms.craftengine.core.util.Key;
 import net.momirealms.craftengine.core.util.VersionHelper;
 import org.bukkit.Bukkit;
 import org.bukkit.NamespacedKey;
-import org.bukkit.command.CommandSender;
 import org.bukkit.damage.DamageSource;
 import org.bukkit.damage.DamageType;
-import org.bukkit.entity.LivingEntity;
 import org.bukkit.inventory.ItemStack;
 
 import java.util.ArrayDeque;
-import java.util.Collection;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
 public final class KaleidoscopeNetherPlugin extends AddonPlugin {
     private NetherPlatform platform;
-    private SourceFoodEffectProfiles foodProfiles;
     private StarDustRecipes stars;
     private BootUpgradeRecipes bootUpgrades;
     private NetherFoodListener foods;
@@ -109,7 +101,7 @@ public final class KaleidoscopeNetherPlugin extends AddonPlugin {
 
     @Override
     protected int requiredLibApiLevel() {
-        return 3;
+        return 5;
     }
 
     @Override
@@ -123,38 +115,10 @@ public final class KaleidoscopeNetherPlugin extends AddonPlugin {
     }
 
     @Override
-    protected void additionalStatus(CommandSender sender) {
-        if (this.foodProfiles != null) {
-            Set<String> unresolved = this.foodProfiles.unresolved();
-            if (!unresolved.isEmpty()) {
-                sender.sendMessage("尚无效果提供者：" + String.join(", ", unresolved));
-            }
-        }
-    }
-
-    @Override
     public void reloadConfig() {
         super.reloadConfig();
         if (this.foods != null) {
             this.foods.reload();
-        }
-    }
-
-    private void consumed(LivingEntity actor, ItemStack food) {
-        if (this.foodProfiles != null) {
-            this.foodProfiles.apply(actor, food);
-        }
-        if (this.potions != null) {
-            this.potions.consumed(actor, food);
-        }
-    }
-
-    private void afterConsumed(LivingEntity actor, ItemStack food) {
-        if (this.foodProfiles != null) {
-            this.foodProfiles.finish(actor, food);
-        }
-        if (this.foods != null) {
-            this.foods.committed(actor, food);
         }
     }
 
@@ -287,9 +251,6 @@ public final class KaleidoscopeNetherPlugin extends AddonPlugin {
     }
 
     private void registerRecipesAndFoods() {
-        this.foodProfiles = new SourceFoodEffectProfiles(this);
-        registerManagedParser(this.foodProfiles);
-
         // Soul pepper burn merged into unified ConsumptionService (eliminates SoulPepperHook ByteBuddy transformer).
         ConsumptionService.instance().registerBefore(this, (actor, food) -> {
             if (Items.id(food).equals(SoulCropBehavior.PEPPER)
@@ -299,13 +260,13 @@ public final class KaleidoscopeNetherPlugin extends AddonPlugin {
                 actor.damage(4.0, DamageSource.builder(DamageType.MAGIC).build());
             }
         });
-        registerConsumption(this::consumed, (actor, food) -> {
-            consumed(actor, food);
-            afterConsumed(actor, food);
+        registerSourceFoods(new SourceFoodEffectProfiles(this), (actor, food) -> {
+            if (this.potions != null) this.potions.consumed(actor, food);
+        }, (actor, food) -> {
+            if (this.foods != null) this.foods.committed(actor, food);
         });
-        ConsumptionService.instance().registerAfter(this, this::afterConsumed);
 
-        this.stars = new StarDustRecipes();
+        this.stars = new StarDustRecipes(this);
         registerManagedParser(this.stars);
         ConditionalCraftingRecipes conditionalCrafting = manage(
                 new ConditionalCraftingRecipes(Key.of("kaleidoscope_nether:conditional_crafting"), "nether conditional crafting"));
@@ -323,52 +284,10 @@ public final class KaleidoscopeNetherPlugin extends AddonPlugin {
                 List.of("下界星尘转换、铁砧靴子升级、神秘毒药酿造、条件合成与熔炼"),
                 NetherRecipeGuide.stations(this.stars, this.bootUpgrades)
         );
-        registerRecipeHubCommand();
+        registerRecipeBrowser();
 
         this.foods = new NetherFoodListener(this, this.platform);
         getServer().getPluginManager().registerEvents(this.foods, this);
         ItemBehaviors.register(Key.of("kaleidoscope_nether:everlasting_food"), (pack, path, item, section) -> this.foods);
-    }
-
-    private void registerRecipeHubCommand() {
-        String cmdName = commandName() + "recipe";
-        String perm = namespace() + ".recipe.browse";
-        getLifecycleManager().registerEventHandler(LifecycleEvents.COMMANDS, event ->
-                event.registrar().register(cmdName, new BasicCommand() {
-                    @Override
-                    public void execute(CommandSourceStack source, String[] args) {
-                        CommandSender sender = source.getSender();
-                        if (!sender.hasPermission(perm)) {
-                            sender.sendMessage("没有配方浏览权限");
-                            return;
-                        }
-                        if (!(sender instanceof org.bukkit.entity.Player player)) {
-                            sender.sendMessage("该命令仅限玩家使用");
-                            return;
-                        }
-                        if (args.length > 0 && RecipeHub.hasStation(namespace(), args[0])) {
-                            RecipeHub.openStation(player, namespace(), args[0]);
-                        } else {
-                            RecipeHub.openAddon(player, namespace());
-                        }
-                    }
-
-                    @Override
-                    public Collection<String> suggest(CommandSourceStack source, String[] args) {
-                        if (args.length <= 1) {
-                            String prefix = args.length == 0 ? "" : args[0];
-                            return NetherRecipeGuide.stationIds().stream()
-                                    .filter(id -> id.startsWith(prefix))
-                                    .sorted()
-                                    .toList();
-                        }
-                        return List.of();
-                    }
-
-                    @Override
-                    public String permission() {
-                        return perm;
-                    }
-                }));
     }
 }

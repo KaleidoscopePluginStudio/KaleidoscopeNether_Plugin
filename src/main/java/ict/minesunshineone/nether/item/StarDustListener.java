@@ -23,12 +23,13 @@ public final class StarDustListener implements Listener {
                 || (event.getSlotType() != InventoryType.SlotType.CONTAINER && event.getSlotType() != InventoryType.SlotType.QUICKBAR)
                 || event.getSlot() < 0 || event.getSlot() >= 36) return;
         ItemStack cursor = event.getCursor(), slot = event.getCurrentItem();
-        boolean cursorDust = Items.id(cursor).equals("kaleidoscope_nether:star_dust");
-        boolean slotDust = Items.id(slot).equals("kaleidoscope_nether:star_dust");
-        if (cursorDust == slotDust || cursor == null || cursor.isEmpty() || slot == null || slot.isEmpty()) return;
+        if (cursor == null || cursor.isEmpty() || slot == null || slot.isEmpty()) return;
+        String cursorId = Items.id(cursor), slotId = Items.id(slot);
+        boolean cursorDust = cursorId.equals("kaleidoscope_nether:star_dust");
+        if (cursorDust == slotId.equals("kaleidoscope_nether:star_dust")) return;
         ItemStack dust = (cursorDust ? cursor : slot).clone(), target = (cursorDust ? slot : cursor).clone();
         ItemStack replacement = null, extra = null;
-        var upgrade = plugin.stars().find(Items.id(target));
+        var upgrade = plugin.stars().find(cursorDust ? slotId : cursorId);
         if (upgrade != null) {
             ItemStack result = Items.create(upgrade.result(), upgrade.count());
             if (result == null || result.getAmount() > result.getMaxStackSize()) { event.setCancelled(true); return; }

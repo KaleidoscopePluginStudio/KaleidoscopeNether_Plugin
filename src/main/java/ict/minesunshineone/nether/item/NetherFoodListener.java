@@ -1,8 +1,8 @@
 package ict.minesunshineone.nether.item;
 
+import net.kaleidoscope.lib.scheduler.SafeScheduler;
 import ict.minesunshineone.nether.NetherPlatform;
 import ict.minesunshineone.nether.plugin.KaleidoscopeNetherPlugin;
-import io.papermc.paper.threadedregions.scheduler.EntityScheduler;
 import net.kaleidoscope.lib.compat.RespawnCompat;
 import net.kaleidoscope.lib.item.Items;
 import net.momirealms.craftengine.core.entity.player.InteractionHand;
@@ -97,13 +97,12 @@ public final class NetherFoodListener extends ItemBehavior implements Listener {
     }
 
     private void teleportToFoodTarget(Player player, String id) {
-        // Resolution can finish in another region. Capture the scheduler and consumption-time view here.
-        EntityScheduler scheduler = player.getScheduler();
+        // Resolution can finish in another region. Capture the consumption-time view and dispatch back to the player.
         float yaw = player.getYaw();
         float pitch = player.getPitch();
         Consumer<Location> onFound = target -> {
             if (target != null && this.plugin.isEnabled()) {
-                scheduler.execute(this.plugin, () -> teleport(player, target, yaw, pitch), null, 1L);
+                SafeScheduler.runEntity(this.plugin, player, () -> teleport(player, target, yaw, pitch));
             }
         };
         if ("kaleidoscope_nether:soul_return_rice".equals(id)) {
@@ -133,14 +132,13 @@ public final class NetherFoodListener extends ItemBehavior implements Listener {
             this.plugin.getLogger().warning("Source food teleport destination is non-finite; native food settlement retained");
             return;
         }
-        EntityScheduler scheduler = player.getScheduler();
         player.teleportAsync(approved, PlayerTeleportEvent.TeleportCause.PLUGIN).thenAccept(success -> {
             if (Boolean.TRUE.equals(success) && this.plugin.isEnabled()) {
-                scheduler.execute(this.plugin, () -> {
+                SafeScheduler.runEntity(this.plugin, player, () -> {
                     if (player.isValid() && !player.isDead()) {
                         player.getWorld().playSound(player.getLocation(), Sound.ENTITY_ENDERMAN_TELEPORT, SoundCategory.PLAYERS, 1, 1);
                     }
-                }, null, 1L);
+                });
             }
         }).exceptionally(error -> {
             this.plugin.getLogger().log(Level.WARNING, "Source food teleport failed; native food settlement retained", error);

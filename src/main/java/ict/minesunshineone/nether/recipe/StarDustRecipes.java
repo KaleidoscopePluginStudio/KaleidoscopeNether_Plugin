@@ -1,59 +1,63 @@
 package ict.minesunshineone.nether.recipe;
 
-import net.momirealms.craftengine.core.pack.Pack;
-import net.momirealms.craftengine.core.plugin.CraftEngine;
-import net.momirealms.craftengine.core.plugin.config.*;
-import net.momirealms.craftengine.core.plugin.config.lifecycle.*;
-import net.momirealms.craftengine.core.util.Key;
-import org.bukkit.Bukkit;
-import org.bukkit.Material;
-import org.bukkit.NamespacedKey;
-import org.bukkit.Tag;
-import java.nio.file.Path;
 import java.util.*;
-import java.util.function.Consumer;
+import net.kaleidoscope.lib.plugin.AddonPlugin;
+import net.kaleidoscope.lib.recipe.IngredientSelectors;
+import net.kaleidoscope.lib.recipe.ItemRecipeCatalog;
+import net.momirealms.craftengine.core.plugin.config.ConfigSection;
+import net.momirealms.craftengine.core.util.Key;
 
-public final class StarDustRecipes extends IdSectionConfigParser {
+public final class StarDustRecipes extends ItemRecipeCatalog<StarDustRecipes.Source, StarDustRecipes.Index> {
     public record Upgrade(Set<String> inputs, String result, int count) { }
-    private final LoadingStage stage = new LoadingStage("nether star dust recipes");
-    private final Map<Key, Upgrade> pending = new LinkedHashMap<>();
-    private volatile Map<Key,Upgrade> recipes = Map.of();
-    private boolean failed;
-    @Override public Key type() { return Key.of("kaleidoscope_nether:star_dust"); }
-    @Override public String[] sectionId() { return new String[]{type().asString()}; }
-    @Override public LoadingStage loadingStage() { return stage; }
-    @Override public List<LoadingStage> dependencies() { return List.of(LoadingStages.ITEM); }
-    @Override public int count() { return pending.size(); }
-    @Override public void preProcess() { pending.clear(); clearIdToPath(); failed = false; }
-    @Override public void setErrorHandler(Consumer<ResourceException> handler) { super.setErrorHandler(error -> { failed = true; handler.accept(error); }); }
-    @Override protected void parseSection(Pack pack, Path path, Key id, ConfigSection section) {
+    record Source(List<String> selectors, List<String> fallback, String result, int count) { }
+    record Index(Map<Key, Upgrade> recipes, Map<String, Upgrade> byInput) { }
+
+    public StarDustRecipes(AddonPlugin plugin) {
+        super(plugin, "kaleidoscope_nether:star_dust", "nether star dust recipes", new Index(Map.of(), Map.of()));
+    }
+
+    @Override
+    protected Source read(Key id, ConfigSection section) {
         var selectors = section.getStringList("ingredients");
         if (selectors.isEmpty()) throw new IllegalArgumentException("Star-dust upgrade has no ingredients");
         var fallback = section.getStringList("missing-tag-fallback");
-        if (!fallback.isEmpty() && (selectors.size() != 1 || !selectors.getFirst().startsWith("#")))
+        if (!fallback.isEmpty() && (selectors.size() != 1 || !selectors.getFirst().startsWith("#"))) {
             throw new IllegalArgumentException("Star-dust fallback requires exactly one tag selector");
-        Set<String> inputs = new LinkedHashSet<>();
-        var manager = CraftEngine.instance().itemManager();
-        for (String selector : selectors) {
-            if (!selector.startsWith("#")) {
-                inputs.add(Key.of(selector).asString());
-                continue;
-            }
-            var tag = Key.of(selector.substring(1));
-            // Resolve native datapacks independently of CraftEngine's cached vanilla membership.
-            var nativeTag = Bukkit.getTag(Tag.REGISTRY_ITEMS, NamespacedKey.fromString(tag.asString()), Material.class);
-            if (nativeTag != null) nativeTag.getValues().forEach(material -> inputs.add(material.getKey().toString()));
-            var custom = manager.customItemIdsByTag(tag);
-            custom.forEach(item -> inputs.add(item.key().asString()));
-            if (nativeTag == null && custom.isEmpty())
-                fallback.forEach(item -> inputs.add(Key.of(item).asString()));
         }
         int count = section.getInt("count", 1);
-        if (count < 1 || count > 64 || pending.values().stream().anyMatch(recipe -> recipe.inputs.stream().anyMatch(inputs::contains)))
-            throw new IllegalArgumentException("Invalid or overlapping star-dust upgrade");
-        pending.put(id, new Upgrade(Set.copyOf(inputs), section.getNonNullIdentifier("result").asString(), count));
+        if (count < 1 || count > 64) throw new IllegalArgumentException("Invalid star-dust output count");
+        return new Source(List.copyOf(selectors), List.copyOf(fallback), section.getNonNullIdentifier("result").asString(), count);
     }
-    @Override public void postProcess() { if (!failed) recipes = Map.copyOf(pending); }
-    public Upgrade find(String input) { return recipes.values().stream().filter(recipe -> recipe.inputs.contains(input)).findFirst().orElse(null); }
-    public Map<Key,Upgrade> recipes(){return recipes;}
+
+    @Override
+    protected Index compile(Map<Key, Source> source, IngredientSelectors selectors) {
+        Map<Key, Upgrade> recipes = new LinkedHashMap<>();
+        Map<String, Upgrade> byInput = new HashMap<>();
+        for (var entry : source.entrySet()) {
+            Source recipe = entry.getValue();
+            Set<String> inputs = new LinkedHashSet<>();
+            for (String selector : recipe.selectors()) {
+                if (!selector.startsWith("#")) {
+                    inputs.add(Key.of(selector).asString());
+                } else if (recipe.fallback().isEmpty()) {
+                    inputs.addAll(selectors.tag(selector.substring(1)));
+                } else {
+                    var tag = IngredientSelectors.members(Key.of(selector.substring(1)));
+                    for (Key item : tag.ids()) inputs.add(item.asString());
+                    if (!tag.present()) for (String item : recipe.fallback()) inputs.add(Key.of(item).asString());
+                }
+            }
+            Upgrade upgrade = new Upgrade(Set.copyOf(inputs), recipe.result(), recipe.count());
+            for (String item : inputs) {
+                if (byInput.putIfAbsent(item, upgrade) != null) {
+                    throw new IllegalArgumentException("Overlapping star-dust input " + item + " in " + entry.getKey());
+                }
+            }
+            recipes.put(entry.getKey(), upgrade);
+        }
+        return new Index(Collections.unmodifiableMap(recipes), Map.copyOf(byInput));
+    }
+
+    public Upgrade find(String input) { return input == null ? null : index().byInput().get(input); }
+    public Map<Key, Upgrade> recipes() { return index().recipes(); }
 }
