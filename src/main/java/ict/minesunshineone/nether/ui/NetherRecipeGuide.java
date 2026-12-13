@@ -177,7 +177,9 @@ public final class NetherRecipeGuide {
                     null,
                     List.of("放在铁砧右槽", "每次消耗 " + upgrade.materials() + " 个")
             );
-            list.add(RecipeEntry.builder(NAMESPACE + ":boot_anvil/" + stripNamespace(ingredientId), "minecraft:netherite_boots", 1)
+            list.add(RecipeEntry.builder(NAMESPACE + ":boot_anvil/" + stripNamespace(ingredientId), VANILLA_BOOTS.get(0), 1)
+                    .resultChoices(VANILLA_BOOTS)
+                    .resultGlint(true)
                     .resultName("附魔靴子（" + enchantLabel + "）")
                     .resultLore("保留原靴子材质、现有不冲突附魔与重命名", "附魔效果：" + enchantLabel)
                     .input(bootsSlot)
