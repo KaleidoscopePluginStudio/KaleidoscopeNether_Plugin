@@ -7,6 +7,7 @@ import ict.minesunshineone.nether.effect.NetherEffectRules;
 import ict.minesunshineone.nether.plugin.KaleidoscopeNetherPlugin;
 import net.kaleidoscope.lib.combat.RangedActors;
 import net.kaleidoscope.lib.compat.DataComponentCompat;
+import net.kaleidoscope.lib.effect.EffectEntities;
 import net.kaleidoscope.lib.item.Items;
 import net.momirealms.craftengine.core.item.component.DataComponentKeys;
 import net.momirealms.craftengine.proxy.minecraft.world.entity.EntityProxy;
@@ -130,7 +131,7 @@ public final class PoisonPotions implements Listener, AutoCloseable {
     }
 
     private boolean eligible(LivingEntity target) {
-        if (!Bukkit.isOwnedByCurrentRegion(target) || target.isDead()
+        if (!Bukkit.isOwnedByCurrentRegion(target) || !target.isValid() || target.isDead()
                 || (target instanceof Player player && player.getGameMode() == GameMode.SPECTATOR)) {
             return false;
         }
@@ -164,29 +165,30 @@ public final class PoisonPotions implements Listener, AutoCloseable {
         }
     }
 
-    private static boolean markedSplash(PotionSplashEvent event) {
+    private ThrownPotion markedSplash(PotionSplashEvent event) {
         // 26.3 emits WaterBottleSplashEvent subclass before making a lingering cloud; check by class name for 1.21.1 compat.
-        if (event.getClass().getName().endsWith(".WaterBottleSplashEvent")) {
-            return false;
+        if (this.closed || event.getClass().getName().endsWith(".WaterBottleSplashEvent")) {
+            return null;
         }
-        ItemStack item = event.getPotion().getItem();
-        return item.getType() == Material.SPLASH_POTION && isPoison(item);
+        ThrownPotion potion = event.getPotion();
+        if (!Bukkit.isOwnedByCurrentRegion(potion)) {
+            return null;
+        }
+        ItemStack item = potion.getItem();
+        return item.getType() == Material.SPLASH_POTION && isPoison(item) ? potion : null;
     }
 
     @EventHandler(priority = EventPriority.LOWEST, ignoreCancelled = true)
     public void prepareSplash(PotionSplashEvent event) {
-        if (!markedSplash(event)) {
-            return;
-        }
-        ThrownPotion potion = event.getPotion();
-        if (!Bukkit.isOwnedByCurrentRegion(potion)) {
+        ThrownPotion potion = markedSplash(event);
+        if (potion == null) {
             return;
         }
         Location origin = potion.getLocation();
         Map<LivingEntity, Double> wanted = new HashMap<>();
         BoundingBox bounds = potion.getBoundingBox().expand(4, 2, 4);
-        for (Entity entity : origin.getWorld().getNearbyEntities(bounds, e -> e instanceof LivingEntity)) {
-            if (!(entity instanceof LivingEntity target) || !eligible(target)) {
+        for (LivingEntity target : EffectEntities.nearbyOwned(potion, bounds, LivingEntity.class)) {
+            if (!eligible(target)) {
                 continue;
             }
             double intensity = NetherEffectRules.poisonSplashIntensity(
@@ -206,17 +208,14 @@ public final class PoisonPotions implements Listener, AutoCloseable {
     private static boolean pvp(LivingEntity target, Object source) {
         return !(target instanceof Player)
                 || !(source instanceof Player player)
-                || player.getUniqueId().equals(target.getUniqueId())
-                || target.getWorld().getPVP();
+                || target.getWorld().getPVP()
+                || (Bukkit.isOwnedByCurrentRegion(player) && player.getUniqueId().equals(target.getUniqueId()));
     }
 
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
     public void splash(PotionSplashEvent event) {
-        if (!markedSplash(event)) {
-            return;
-        }
-        ThrownPotion potion = event.getPotion();
-        if (!Bukkit.isOwnedByCurrentRegion(potion)) {
+        ThrownPotion potion = markedSplash(event);
+        if (potion == null) {
             return;
         }
         LivingEntity source = RangedActors.owner(potion);
@@ -276,7 +275,7 @@ public final class PoisonPotions implements Listener, AutoCloseable {
         }
         ProjectileSource source = cloud.getSource();
         if (source instanceof Player owner) {
-            return owner.getUniqueId().equals(player.getUniqueId());
+            return Bukkit.isOwnedByCurrentRegion(owner) && owner.getUniqueId().equals(player.getUniqueId());
         }
         if (source != null) {
             return true;
@@ -289,6 +288,7 @@ public final class PoisonPotions implements Listener, AutoCloseable {
         return !this.closed
                 && this.activeClouds.contains(EntityProxy.INSTANCE.getUUID(raw))
                 && EntityProxy.INSTANCE.getBukkitEntity(raw) instanceof AreaEffectCloud cloud
+                && Bukkit.isOwnedByCurrentRegion(cloud)
                 && cloud.getPersistentDataContainer().has(CLOUD, PersistentDataType.BYTE);
     }
 
@@ -297,8 +297,8 @@ public final class PoisonPotions implements Listener, AutoCloseable {
                 || !(EntityProxy.INSTANCE.getBukkitEntity(rawTarget) instanceof LivingEntity target)) {
             return false;
         }
-        return cloud.isValid()
-                && Bukkit.isOwnedByCurrentRegion(cloud)
+        return Bukkit.isOwnedByCurrentRegion(cloud)
+                && cloud.isValid()
                 && eligible(target)
                 && target.getWorld() == cloud.getWorld()
                 && cloudPvp(target, cloud);
@@ -309,8 +309,8 @@ public final class PoisonPotions implements Listener, AutoCloseable {
         Object rawTarget = args[1];
         if (!(EntityProxy.INSTANCE.getBukkitEntity(rawCloud) instanceof AreaEffectCloud cloud)
                 || !(EntityProxy.INSTANCE.getBukkitEntity(rawTarget) instanceof LivingEntity target)
-                || !cloud.isValid()
                 || !Bukkit.isOwnedByCurrentRegion(cloud)
+                || !cloud.isValid()
                 || !eligible(target)
                 || target.getWorld() != cloud.getWorld()) {
             return false;

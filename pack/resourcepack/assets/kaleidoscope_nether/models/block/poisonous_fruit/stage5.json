@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:block/cross",
   "textures": {
-    "cross": "kaleidoscope_nether:block/poisonous_fruit/stage5"
+    "cross": "kaleidoscope_nether:block/poisonous_fruit/stage3"
   }
 }

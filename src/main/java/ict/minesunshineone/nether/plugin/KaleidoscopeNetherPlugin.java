@@ -6,7 +6,6 @@ import ict.minesunshineone.nether.block.SoulCropSickleListener;
 import ict.minesunshineone.nether.block.behavior.NetherVineBehavior;
 import ict.minesunshineone.nether.block.behavior.SoulCropBehavior;
 import ict.minesunshineone.nether.effect.NetherEffects;
-import ict.minesunshineone.nether.effect.NetherFoodProfiles;
 import ict.minesunshineone.nether.item.BlazeHeartBehavior;
 import ict.minesunshineone.nether.item.BootAnvilListener;
 import ict.minesunshineone.nether.item.GhastPendantListener;
@@ -23,6 +22,7 @@ import net.kaleidoscope.lib.block.GuardedBlockItemBehavior;
 import net.kaleidoscope.lib.combat.DamageArmorHooks;
 import net.kaleidoscope.lib.compat.DataComponentCompat;
 import net.kaleidoscope.lib.consumption.ConsumptionService;
+import net.kaleidoscope.lib.effect.SourceFoodEffectProfiles;
 import net.kaleidoscope.lib.item.Items;
 import net.kaleidoscope.lib.item.WalkerEnchantments;
 import net.kaleidoscope.lib.plugin.AddonPlugin;
@@ -55,7 +55,7 @@ import java.util.Set;
 
 public final class KaleidoscopeNetherPlugin extends AddonPlugin {
     private NetherPlatform platform;
-    private NetherFoodProfiles foodProfiles;
+    private SourceFoodEffectProfiles foodProfiles;
     private StarDustRecipes stars;
     private BootUpgradeRecipes bootUpgrades;
     private NetherFoodListener foods;
@@ -100,6 +100,16 @@ public final class KaleidoscopeNetherPlugin extends AddonPlugin {
     @Override
     protected boolean registerNativeItemUses() {
         return true;
+    }
+
+    @Override
+    protected java.util.List<String> requiredBlockPaths() {
+        return java.util.List.of("nether_stove", "soul_lamb_chop", "poisonous_fruit", "twisting_cave_vines");
+    }
+
+    @Override
+    protected int requiredLibApiLevel() {
+        return 3;
     }
 
     @Override
@@ -206,10 +216,14 @@ public final class KaleidoscopeNetherPlugin extends AddonPlugin {
     @Override
     public void onEnable() {
         super.onEnable();
+        if (!isEnabled()) return;
         this.platform = NetherPlatform.load();
-        this.foodProfiles = new NetherFoodProfiles(this);
-        registerManagedParser(this.foodProfiles);
+        registerWorldContent();
+        registerCombatAndEffects();
+        registerRecipesAndFoods();
+    }
 
+    private void registerWorldContent() {
         SourceFeatureDecoration plantDecoration = manage(new SourceFeatureDecoration(getClassLoader(), List.of(
                 new Profile("kaleidoscope_nether:poisonous_fruit", "UNDERGROUND_DECORATION", 0),
                 new Profile("kaleidoscope_nether:twisting_cave_vines", "VEGETAL_DECORATION", 0),
@@ -217,6 +231,27 @@ public final class KaleidoscopeNetherPlugin extends AddonPlugin {
         )));
         getServer().getPluginManager().registerEvents(plantDecoration, this);
 
+        for (NetherVineBehavior.Profile profile : List.of(NetherVineBehavior.TWISTING, NetherVineBehavior.WEEPING)) {
+            for (String id : List.of(profile.head(), profile.body())) {
+                BlockBehaviors.register(Key.of(id), (block, section) -> new NetherVineBehavior(block, id.equals(profile.head()), profile));
+                registerBlockShape(id,
+                        state -> profile == NetherVineBehavior.TWISTING ? new double[][]{{4, 0, 4, 12, 16, 12}} : new double[][]{{0, 0, 0, 16, 16, 16}},
+                        false);
+            }
+            ItemBehaviors.register(Key.of(profile.head()), (pack, path, id, section) ->
+                    new GuardedBlockItemBehavior(Key.of(profile.fruit()), Key.of(profile.head())));
+        }
+
+        for (String id : List.of(SoulCropBehavior.POISON, SoulCropBehavior.PEPPER)) {
+            BlockBehaviors.register(Key.of(id), (block, config) -> new SoulCropBehavior(block, config, this));
+            registerBlockShape(id,
+                    state -> new double[][]{{0, 0, 0, 16, (state.get(state.<Integer>getProperty("age")) + 1) * 2, 16}},
+                    false);
+        }
+        getServer().getPluginManager().registerEvents(new SoulCropSickleListener(), this);
+    }
+
+    private void registerCombatAndEffects() {
         this.effects = manage(new NetherEffects(this, this.platform));
         DataComponentPredicates.register(Key.of("kaleidoscope_nether:base_potion"),
                 section -> createBasePotionPredicate(section.getNonNullIdentifier("potion")));
@@ -239,29 +274,21 @@ public final class KaleidoscopeNetherPlugin extends AddonPlugin {
                 heart::tick, heart::hit, heart::skipEntityHit, heart::hasActiveProjectiles));
         heart.onActiveChanged(heartHooks::syncActive);
 
-        for (NetherVineBehavior.Profile profile : List.of(NetherVineBehavior.TWISTING, NetherVineBehavior.WEEPING)) {
-            for (String id : List.of(profile.head(), profile.body())) {
-                BlockBehaviors.register(Key.of(id), (block, section) -> new NetherVineBehavior(block, id.equals(profile.head()), profile));
-                registerBlockShape(id,
-                        state -> profile == NetherVineBehavior.TWISTING ? new double[][]{{4, 0, 4, 12, 16, 12}} : new double[][]{{0, 0, 0, 16, 16, 16}},
-                        false);
-            }
-            ItemBehaviors.register(Key.of(profile.head()), (pack, path, id, section) ->
-                    new GuardedBlockItemBehavior(Key.of(profile.fruit()), Key.of(profile.head())));
-        }
-
         GhastPendantListener pendant = manage(new GhastPendantListener(this));
         getServer().getPluginManager().registerEvents(pendant, this);
         pendant.start();
 
-        for (String id : List.of(SoulCropBehavior.POISON, SoulCropBehavior.PEPPER)) {
-            BlockBehaviors.register(Key.of(id), (block, config) -> new SoulCropBehavior(block, config, this));
-            registerBlockShape(id,
-                    state -> new double[][]{{0, 0, 0, 16, (state.get(state.<Integer>getProperty("age")) + 1) * 2, 16}},
-                    false);
-        }
+        // Crimson armor reduction registered at priority 10 (ahead of End Void armor bypass at priority 20).
+        DamageArmorHooks.instance().register(this, DamageArmorHooks.Stage.ARMOR, 10, this.effects::armor);
+        DamageArmorHooks.instance().setActive(this, DamageArmorHooks.Stage.ARMOR, false);
+        NetherPlatform.ActiveHook speedHook = manage(this.platform.installSpeedHook(this.effects::nativeSpeed, this.effects::speedNeeded));
+        this.effects.onSpeedUsersChanged(speedHook::syncActive);
+        this.effects.start();
+    }
 
-        getServer().getPluginManager().registerEvents(new SoulCropSickleListener(), this);
+    private void registerRecipesAndFoods() {
+        this.foodProfiles = new SourceFoodEffectProfiles(this);
+        registerManagedParser(this.foodProfiles);
 
         // Soul pepper burn merged into unified ConsumptionService (eliminates SoulPepperHook ByteBuddy transformer).
         ConsumptionService.instance().registerBefore(this, (actor, food) -> {
@@ -277,13 +304,6 @@ public final class KaleidoscopeNetherPlugin extends AddonPlugin {
             afterConsumed(actor, food);
         });
         ConsumptionService.instance().registerAfter(this, this::afterConsumed);
-
-        // Crimson armor reduction registered at priority 10 (ahead of End Void armor bypass at priority 20).
-        DamageArmorHooks.instance().register(this, DamageArmorHooks.Stage.ARMOR, 10, this.effects::armor);
-        DamageArmorHooks.instance().setActive(this, DamageArmorHooks.Stage.ARMOR, false);
-        NetherPlatform.ActiveHook speedHook = manage(this.platform.installSpeedHook(this.effects::nativeSpeed, this.effects::speedNeeded));
-        this.effects.onSpeedUsersChanged(speedHook::syncActive);
-        this.effects.start();
 
         this.stars = new StarDustRecipes();
         registerManagedParser(this.stars);

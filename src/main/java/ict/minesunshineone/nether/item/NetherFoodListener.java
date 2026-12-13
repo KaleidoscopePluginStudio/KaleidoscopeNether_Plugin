@@ -3,6 +3,7 @@ package ict.minesunshineone.nether.item;
 import ict.minesunshineone.nether.NetherPlatform;
 import ict.minesunshineone.nether.plugin.KaleidoscopeNetherPlugin;
 import io.papermc.paper.threadedregions.scheduler.EntityScheduler;
+import net.kaleidoscope.lib.compat.RespawnCompat;
 import net.kaleidoscope.lib.item.Items;
 import net.momirealms.craftengine.core.entity.player.InteractionHand;
 import net.momirealms.craftengine.core.entity.player.InteractionResult;
@@ -109,7 +110,7 @@ public final class NetherFoodListener extends ItemBehavior implements Listener {
             onFound.accept(player.getLastDeathLocation());
             return;
         }
-        NetherPlatform.RespawnSnapshot respawn = this.platform.snapshotRespawn(player);
+        RespawnCompat.RespawnSnapshot respawn = RespawnCompat.snapshot(player);
         if (respawn != null) {
             respawn.resolve(this.plugin, onFound);
             return;

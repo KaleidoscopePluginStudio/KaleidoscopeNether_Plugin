@@ -3,26 +3,22 @@ package ict.minesunshineone.nether.ui;
 import ict.minesunshineone.nether.recipe.BootUpgradeRecipes;
 import ict.minesunshineone.nether.recipe.StarDustRecipes;
 import net.kaleidoscope.lib.item.Items;
+import net.kaleidoscope.lib.recipe.CraftEngineRecipeEntries;
 import net.kaleidoscope.lib.recipe.RecipeEntry;
 import net.kaleidoscope.lib.recipe.RecipeGuide;
 import net.kaleidoscope.lib.recipe.RecipeHub;
 import net.momirealms.craftengine.core.item.recipe.CustomBrewingRecipe;
-import net.momirealms.craftengine.core.item.recipe.CustomCookingRecipe;
 import net.momirealms.craftengine.core.item.recipe.CustomShapedRecipe;
 import net.momirealms.craftengine.core.item.recipe.CustomShapelessRecipe;
-import net.momirealms.craftengine.core.item.recipe.Ingredient;
 import net.momirealms.craftengine.core.item.recipe.Recipe;
 import net.momirealms.craftengine.core.item.recipe.RecipeManager;
 import net.momirealms.craftengine.core.item.recipe.RecipeType;
 import net.momirealms.craftengine.core.plugin.CraftEngine;
 import net.momirealms.craftengine.core.util.Key;
-import net.momirealms.craftengine.core.util.UniqueKey;
 
 import java.util.ArrayList;
 import java.util.Comparator;
-import java.util.LinkedHashMap;
 import java.util.List;
-import java.util.Map;
 import java.util.Set;
 import java.util.stream.Collectors;
 
@@ -46,35 +42,37 @@ public final class NetherRecipeGuide {
                         "星尘转换",
                         "kaleidoscope_nether:star_dust",
                         List.of("背包中用星尘右键转换或修复装备", "星尘置于光标或物品槽均可触发"),
-                        () -> starDustEntries(stars)
+                        RecipeHub.indexed(() -> stars == null ? null : stars.recipes(),
+                                () -> starDustEntries(stars))
                 ),
                 RecipeHub.Station.of(
                         "boot_anvil",
                         "铁砧靴子升级",
                         "minecraft:anvil",
                         List.of("在铁砧中为靴子附魔熔岩行者", "需消耗对应材料与经验等级"),
-                        () -> bootUpgradeEntries(bootUpgrades)
+                        RecipeHub.indexed(() -> bootUpgrades == null ? null : bootUpgrades.recipes(),
+                                () -> bootUpgradeEntries(bootUpgrades))
                 ),
                 RecipeHub.Station.of(
                         "brewing",
                         "下界酿造",
                         "minecraft:brewing_stand",
                         List.of("在酿造台酿造神秘毒药系列药水", "包含基础酿造及喷溅/滞留强化"),
-                        NetherRecipeGuide::brewingEntries
+                        RecipeHub.indexed(NetherRecipeGuide::brewingEntries)
                 ),
                 RecipeHub.Station.of(
                         "conditional_crafting",
                         "联动条件合成",
                         "minecraft:knowledge_book",
                         List.of("跨包联动条件合成配方", "需安装对应联动包后自动激活"),
-                        NetherRecipeGuide::conditionalCraftingEntries
+                        RecipeHub.indexed(NetherRecipeGuide::conditionalCraftingEntries)
                 ),
                 RecipeHub.Station.of(
                         "cooking",
                         "下界熔炼与炙烤",
                         "minecraft:smoker",
                         List.of("熔炉、烟熏炉与营火加工下界食材"),
-                        NetherRecipeGuide::cookingEntries
+                        RecipeHub.indexed(NetherRecipeGuide::cookingEntries)
                 )
         );
     }
@@ -84,19 +82,7 @@ public final class NetherRecipeGuide {
     }
 
     public static List<String> describe(String station, StarDustRecipes stars, BootUpgradeRecipes bootUpgrades) {
-        List<String> lines = new ArrayList<>();
-        for (RecipeHub.Station entry : stations(stars, bootUpgrades)) {
-            if (!"all".equalsIgnoreCase(station) && !entry.id().equalsIgnoreCase(station)) {
-                continue;
-            }
-            for (RecipeEntry recipe : entry.snapshot()) {
-                String inputs = recipe.inputs().stream()
-                        .map(slot -> String.join("/", slot.choices()) + (slot.count() > 1 ? " ×" + slot.count() : ""))
-                        .collect(Collectors.joining(" + "));
-                lines.add(entry.title() + ": " + inputs + " → " + recipe.result().itemId() + " ×" + recipe.result().count());
-            }
-        }
-        return lines;
+        return CraftEngineRecipeEntries.describeStations(stations(stars, bootUpgrades), station);
     }
 
     public static List<RecipeGuide.Entry> entries(StarDustRecipes recipes) {
@@ -161,8 +147,8 @@ public final class NetherRecipeGuide {
         bootUpgrades.recipes().forEach((ingredientId, upgrade) -> {
             String enchantKey = upgrade.enchantment().getKey().toString();
             String enchantLabel = "kaleidoscope_nether:lava_walker".equals(enchantKey)
-                    ? "熔岩行者 " + roman(upgrade.level())
-                    : enchantKey + " " + roman(upgrade.level());
+                    ? "熔岩行者 " + CraftEngineRecipeEntries.roman(upgrade.level())
+                    : enchantKey + " " + CraftEngineRecipeEntries.roman(upgrade.level());
             RecipeEntry.InputSlot bootsSlot = new RecipeEntry.InputSlot(
                     VANILLA_BOOTS,
                     1,
@@ -177,7 +163,7 @@ public final class NetherRecipeGuide {
                     null,
                     List.of("放在铁砧右槽", "每次消耗 " + upgrade.materials() + " 个")
             );
-            list.add(RecipeEntry.builder(NAMESPACE + ":boot_anvil/" + stripNamespace(ingredientId), VANILLA_BOOTS.get(0), 1)
+            list.add(RecipeEntry.builder(NAMESPACE + ":boot_anvil/" + CraftEngineRecipeEntries.stripNamespace(ingredientId), VANILLA_BOOTS.get(0), 1)
                     .resultChoices(VANILLA_BOOTS)
                     .resultGlint(true)
                     .resultName("附魔靴子（" + enchantLabel + "）")
@@ -205,8 +191,8 @@ public final class NetherRecipeGuide {
             if (!NAMESPACE.equals(recipe.id().namespace()) || !(recipe instanceof CustomBrewingRecipe brewing)) {
                 continue;
             }
-            List<String> containerIds = ingredientIds(brewing.container());
-            List<String> reagentIds = ingredientIds(brewing.ingredient());
+            List<String> containerIds = CraftEngineRecipeEntries.ingredientIds(brewing.container());
+            List<String> reagentIds = CraftEngineRecipeEntries.ingredientIds(brewing.ingredient());
             if (containerIds.isEmpty() || reagentIds.isEmpty()) {
                 continue;
             }
@@ -233,7 +219,7 @@ public final class NetherRecipeGuide {
             RecipeEntry.Builder builder = RecipeEntry.builder(
                             brewing.id().asString(),
                             brewing.result().item().id().asString(),
-                            clampCount(brewing.result().count())
+                            CraftEngineRecipeEntries.clampCount(brewing.result().count())
                     )
                     .input(containerSlot)
                     .input(reagentSlot)
@@ -261,12 +247,12 @@ public final class NetherRecipeGuide {
                 continue;
             }
             if (recipe instanceof CustomShapedRecipe shaped) {
-                RecipeEntry entry = buildShapedEntry(shaped);
+                RecipeEntry entry = CraftEngineRecipeEntries.buildShapedEntry(shaped);
                 if (entry != null) {
                     list.add(entry);
                 }
             } else if (recipe instanceof CustomShapelessRecipe shapeless) {
-                RecipeEntry entry = buildShapelessEntry(shapeless);
+                RecipeEntry entry = CraftEngineRecipeEntries.buildShapelessEntry(shapeless);
                 if (entry != null) {
                     list.add(entry);
                 }
@@ -277,154 +263,6 @@ public final class NetherRecipeGuide {
     }
 
     private static List<RecipeEntry> cookingEntries() {
-        RecipeManager manager = CraftEngine.instance().recipeManager();
-        List<RecipeEntry> list = new ArrayList<>();
-        collectCooking(manager, RecipeType.SMELTING, "熔炉烧炼", list);
-        collectCooking(manager, RecipeType.SMOKING, "烟熏炉熏制", list);
-        collectCooking(manager, RecipeType.CAMPFIRE_COOKING, "营火炙烤", list);
-        collectCooking(manager, RecipeType.BLASTING, "高炉熔炼", list);
-        list.sort(Comparator.comparing(RecipeEntry::id));
-        return list;
-    }
-
-    private static void collectCooking(RecipeManager manager, RecipeType type, String label, List<RecipeEntry> out) {
-        for (Recipe recipe : manager.recipesByType(type)) {
-            if (!NAMESPACE.equals(recipe.id().namespace()) || !(recipe instanceof CustomCookingRecipe cooking)) {
-                continue;
-            }
-            List<String> choices = ingredientIds(cooking.ingredient());
-            if (choices.isEmpty()) {
-                continue;
-            }
-            RecipeEntry.Builder builder = RecipeEntry.builder(
-                            cooking.id().asString(),
-                            cooking.result().item().id().asString(),
-                            clampCount(cooking.result().count())
-                    )
-                    .input(choices, clampCount(cooking.ingredient().count()))
-                    .note("加工设备：" + label)
-                    .note("耗时：" + formatSeconds(cooking.cookingTime()) + "（" + cooking.cookingTime() + " tick）")
-                    .searchTerm(label)
-                    .searchTerm(type.id());
-            if (cooking.experience() > 0f) {
-                builder.note("经验产出：" + cooking.experience());
-            }
-            out.add(builder.build());
-        }
-    }
-
-    private static RecipeEntry buildShapedEntry(CustomShapedRecipe shaped) {
-        String[] rows = shaped.pattern().pattern();
-        Map<Character, Ingredient> map = shaped.pattern().ingredients();
-        Map<List<String>, Integer> aggregated = new LinkedHashMap<>();
-        for (String row : rows) {
-            for (int i = 0; i < row.length(); i++) {
-                char symbol = row.charAt(i);
-                if (symbol == ' ') {
-                    continue;
-                }
-                Ingredient ingredient = map.get(symbol);
-                if (ingredient == null) {
-                    continue;
-                }
-                List<String> choices = ingredientIds(ingredient);
-                if (choices.isEmpty()) {
-                    return null;
-                }
-                aggregated.merge(choices, Math.max(1, ingredient.count()), Integer::sum);
-            }
-        }
-        if (aggregated.isEmpty()) {
-            return null;
-        }
-        RecipeEntry.Builder builder = RecipeEntry.builder(
-                shaped.id().asString(),
-                shaped.result().item().id().asString(),
-                clampCount(shaped.result().count())
-        );
-        int slots = 0;
-        for (Map.Entry<List<String>, Integer> entry : aggregated.entrySet()) {
-            if (slots >= RecipeEntry.MAX_INPUTS) {
-                break;
-            }
-            builder.input(entry.getKey(), clampCount(entry.getValue()));
-            slots++;
-        }
-        builder.note("条件有序合成（工作台）");
-        builder.note("排布格式：" + String.join(" / ", rows));
-        builder.searchTerm("条件合成");
-        return builder.build();
-    }
-
-    private static RecipeEntry buildShapelessEntry(CustomShapelessRecipe shapeless) {
-        Map<List<String>, Integer> aggregated = new LinkedHashMap<>();
-        for (Ingredient ingredient : shapeless.ingredientsInUse()) {
-            List<String> choices = ingredientIds(ingredient);
-            if (choices.isEmpty()) {
-                return null;
-            }
-            aggregated.merge(choices, Math.max(1, ingredient.count()), Integer::sum);
-        }
-        if (aggregated.isEmpty()) {
-            return null;
-        }
-        RecipeEntry.Builder builder = RecipeEntry.builder(
-                shapeless.id().asString(),
-                shapeless.result().item().id().asString(),
-                clampCount(shapeless.result().count())
-        );
-        int slots = 0;
-        for (Map.Entry<List<String>, Integer> entry : aggregated.entrySet()) {
-            if (slots >= RecipeEntry.MAX_INPUTS) {
-                break;
-            }
-            builder.input(entry.getKey(), clampCount(entry.getValue()));
-            slots++;
-        }
-        builder.note("条件无序合成（工作台）");
-        builder.searchTerm("条件合成");
-        return builder.build();
-    }
-
-    private static List<String> ingredientIds(Ingredient ingredient) {
-        if (ingredient == null) {
-            return List.of();
-        }
-        List<String> ids = new ArrayList<>();
-        for (UniqueKey uniqueKey : ingredient.items()) {
-            String key = uniqueKey.key().asString();
-            if (!ids.contains(key)) {
-                ids.add(key);
-            }
-        }
-        ids.sort(String::compareTo);
-        return ids;
-    }
-
-    private static int clampCount(int count) {
-        return Math.max(1, Math.min(64, count));
-    }
-
-    private static String stripNamespace(String id) {
-        int colon = id.indexOf(':');
-        return colon >= 0 ? id.substring(colon + 1) : id;
-    }
-
-    private static String formatSeconds(int ticks) {
-        if (ticks % 20 == 0) {
-            return (ticks / 20) + " 秒";
-        }
-        return (ticks / 20.0) + " 秒";
-    }
-
-    private static String roman(int level) {
-        return switch (level) {
-            case 1 -> "I";
-            case 2 -> "II";
-            case 3 -> "III";
-            case 4 -> "IV";
-            case 5 -> "V";
-            default -> Integer.toString(level);
-        };
+        return CraftEngineRecipeEntries.collectAllCooking(NAMESPACE);
     }
 }

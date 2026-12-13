@@ -29,56 +29,48 @@ blocks:
       appearances:
         '0':
           state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/doll/doll_0
             display_transform: none
             yaw: 180
         '1':
           state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/doll/doll_0
             display_transform: none
             yaw: 270
         '2':
           state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/doll/doll_0
             display_transform: none
             yaw: 0
         '3':
           state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/doll/doll_0
             display_transform: none
             yaw: 90
         '0w':
           state: minecraft:barrier[waterlogged=true]
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/doll/doll_0
             display_transform: none
             yaw: 180
         '1w':
           state: minecraft:barrier[waterlogged=true]
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/doll/doll_0
             display_transform: none
             yaw: 270
         '2w':
           state: minecraft:barrier[waterlogged=true]
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/doll/doll_0
             display_transform: none
             yaw: 0
         '3w':
           state: minecraft:barrier[waterlogged=true]
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/doll/doll_0
             display_transform: none
@@ -153,56 +145,48 @@ blocks:
       appearances:
         '0':
           state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/doll/doll_1
             display_transform: none
             yaw: 180
         '1':
           state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/doll/doll_1
             display_transform: none
             yaw: 270
         '2':
           state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/doll/doll_1
             display_transform: none
             yaw: 0
         '3':
           state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/doll/doll_1
             display_transform: none
             yaw: 90
         '0w':
           state: minecraft:barrier[waterlogged=true]
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/doll/doll_1
             display_transform: none
             yaw: 180
         '1w':
           state: minecraft:barrier[waterlogged=true]
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/doll/doll_1
             display_transform: none
             yaw: 270
         '2w':
           state: minecraft:barrier[waterlogged=true]
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/doll/doll_1
             display_transform: none
             yaw: 0
         '3w':
           state: minecraft:barrier[waterlogged=true]
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/doll/doll_1
             display_transform: none
@@ -277,56 +261,48 @@ blocks:
       appearances:
         '0':
           state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/doll/doll_2
             display_transform: none
             yaw: 180
         '1':
           state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/doll/doll_2
             display_transform: none
             yaw: 270
         '2':
           state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/doll/doll_2
             display_transform: none
             yaw: 0
         '3':
           state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/doll/doll_2
             display_transform: none
             yaw: 90
         '0w':
           state: minecraft:barrier[waterlogged=true]
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/doll/doll_2
             display_transform: none
             yaw: 180
         '1w':
           state: minecraft:barrier[waterlogged=true]
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/doll/doll_2
             display_transform: none
             yaw: 270
         '2w':
           state: minecraft:barrier[waterlogged=true]
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/doll/doll_2
             display_transform: none
             yaw: 0
         '3w':
           state: minecraft:barrier[waterlogged=true]
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/doll/doll_2
             display_transform: none
@@ -401,56 +377,48 @@ blocks:
       appearances:
         '0':
           state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/doll/doll_3
             display_transform: none
             yaw: 180
         '1':
           state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/doll/doll_3
             display_transform: none
             yaw: 270
         '2':
           state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/doll/doll_3
             display_transform: none
             yaw: 0
         '3':
           state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/doll/doll_3
             display_transform: none
             yaw: 90
         '0w':
           state: minecraft:barrier[waterlogged=true]
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/doll/doll_3
             display_transform: none
             yaw: 180
         '1w':
           state: minecraft:barrier[waterlogged=true]
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/doll/doll_3
             display_transform: none
             yaw: 270
         '2w':
           state: minecraft:barrier[waterlogged=true]
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/doll/doll_3
             display_transform: none
             yaw: 0
         '3w':
           state: minecraft:barrier[waterlogged=true]
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/doll/doll_3
             display_transform: none
@@ -525,56 +493,48 @@ blocks:
       appearances:
         '0':
           state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/doll/doll_4
             display_transform: none
             yaw: 180
         '1':
           state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/doll/doll_4
             display_transform: none
             yaw: 270
         '2':
           state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/doll/doll_4
             display_transform: none
             yaw: 0
         '3':
           state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/doll/doll_4
             display_transform: none
             yaw: 90
         '0w':
           state: minecraft:barrier[waterlogged=true]
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/doll/doll_4
             display_transform: none
             yaw: 180
         '1w':
           state: minecraft:barrier[waterlogged=true]
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/doll/doll_4
             display_transform: none
             yaw: 270
         '2w':
           state: minecraft:barrier[waterlogged=true]
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/doll/doll_4
             display_transform: none
             yaw: 0
         '3w':
           state: minecraft:barrier[waterlogged=true]
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/doll/doll_4
             display_transform: none
@@ -649,56 +609,48 @@ blocks:
       appearances:
         '0':
           state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/doll/doll_5
             display_transform: none
             yaw: 180
         '1':
           state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/doll/doll_5
             display_transform: none
             yaw: 270
         '2':
           state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/doll/doll_5
             display_transform: none
             yaw: 0
         '3':
           state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/doll/doll_5
             display_transform: none
             yaw: 90
         '0w':
           state: minecraft:barrier[waterlogged=true]
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/doll/doll_5
             display_transform: none
             yaw: 180
         '1w':
           state: minecraft:barrier[waterlogged=true]
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/doll/doll_5
             display_transform: none
             yaw: 270
         '2w':
           state: minecraft:barrier[waterlogged=true]
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/doll/doll_5
             display_transform: none
             yaw: 0
         '3w':
           state: minecraft:barrier[waterlogged=true]
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/doll/doll_5
             display_transform: none
@@ -773,56 +725,48 @@ blocks:
       appearances:
         '0':
           state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/doll/doll_6
             display_transform: none
             yaw: 180
         '1':
           state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/doll/doll_6
             display_transform: none
             yaw: 270
         '2':
           state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/doll/doll_6
             display_transform: none
             yaw: 0
         '3':
           state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/doll/doll_6
             display_transform: none
             yaw: 90
         '0w':
           state: minecraft:barrier[waterlogged=true]
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/doll/doll_6
             display_transform: none
             yaw: 180
         '1w':
           state: minecraft:barrier[waterlogged=true]
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/doll/doll_6
             display_transform: none
             yaw: 270
         '2w':
           state: minecraft:barrier[waterlogged=true]
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/doll/doll_6
             display_transform: none
             yaw: 0
         '3w':
           state: minecraft:barrier[waterlogged=true]
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/doll/doll_6
             display_transform: none
@@ -897,56 +841,48 @@ blocks:
       appearances:
         '0':
           state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/doll/doll_7
             display_transform: none
             yaw: 180
         '1':
           state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/doll/doll_7
             display_transform: none
             yaw: 270
         '2':
           state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/doll/doll_7
             display_transform: none
             yaw: 0
         '3':
           state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/doll/doll_7
             display_transform: none
             yaw: 90
         '0w':
           state: minecraft:barrier[waterlogged=true]
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/doll/doll_7
             display_transform: none
             yaw: 180
         '1w':
           state: minecraft:barrier[waterlogged=true]
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/doll/doll_7
             display_transform: none
             yaw: 270
         '2w':
           state: minecraft:barrier[waterlogged=true]
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/doll/doll_7
             display_transform: none
             yaw: 0
         '3w':
           state: minecraft:barrier[waterlogged=true]
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/doll/doll_7
             display_transform: none
@@ -1021,56 +957,48 @@ blocks:
       appearances:
         '0':
           state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/doll/doll_8
             display_transform: none
             yaw: 180
         '1':
           state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/doll/doll_8
             display_transform: none
             yaw: 270
         '2':
           state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/doll/doll_8
             display_transform: none
             yaw: 0
         '3':
           state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/doll/doll_8
             display_transform: none
             yaw: 90
         '0w':
           state: minecraft:barrier[waterlogged=true]
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/doll/doll_8
             display_transform: none
             yaw: 180
         '1w':
           state: minecraft:barrier[waterlogged=true]
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/doll/doll_8
             display_transform: none
             yaw: 270
         '2w':
           state: minecraft:barrier[waterlogged=true]
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/doll/doll_8
             display_transform: none
             yaw: 0
         '3w':
           state: minecraft:barrier[waterlogged=true]
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/doll/doll_8
             display_transform: none
@@ -1145,56 +1073,48 @@ blocks:
       appearances:
         '0':
           state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/doll/doll_9
             display_transform: none
             yaw: 180
         '1':
           state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/doll/doll_9
             display_transform: none
             yaw: 270
         '2':
           state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/doll/doll_9
             display_transform: none
             yaw: 0
         '3':
           state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/doll/doll_9
             display_transform: none
             yaw: 90
         '0w':
           state: minecraft:barrier[waterlogged=true]
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/doll/doll_9
             display_transform: none
             yaw: 180
         '1w':
           state: minecraft:barrier[waterlogged=true]
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/doll/doll_9
             display_transform: none
             yaw: 270
         '2w':
           state: minecraft:barrier[waterlogged=true]
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/doll/doll_9
             display_transform: none
             yaw: 0
         '3w':
           state: minecraft:barrier[waterlogged=true]
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/doll/doll_9
             display_transform: none
@@ -1269,56 +1189,48 @@ blocks:
       appearances:
         '0':
           state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/doll/doll_10
             display_transform: none
             yaw: 180
         '1':
           state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/doll/doll_10
             display_transform: none
             yaw: 270
         '2':
           state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/doll/doll_10
             display_transform: none
             yaw: 0
         '3':
           state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/doll/doll_10
             display_transform: none
             yaw: 90
         '0w':
           state: minecraft:barrier[waterlogged=true]
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/doll/doll_10
             display_transform: none
             yaw: 180
         '1w':
           state: minecraft:barrier[waterlogged=true]
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/doll/doll_10
             display_transform: none
             yaw: 270
         '2w':
           state: minecraft:barrier[waterlogged=true]
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/doll/doll_10
             display_transform: none
             yaw: 0
         '3w':
           state: minecraft:barrier[waterlogged=true]
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/doll/doll_10
             display_transform: none
@@ -1393,56 +1305,48 @@ blocks:
       appearances:
         '0':
           state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/doll/doll_11
             display_transform: none
             yaw: 180
         '1':
           state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/doll/doll_11
             display_transform: none
             yaw: 270
         '2':
           state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/doll/doll_11
             display_transform: none
             yaw: 0
         '3':
           state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/doll/doll_11
             display_transform: none
             yaw: 90
         '0w':
           state: minecraft:barrier[waterlogged=true]
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/doll/doll_11
             display_transform: none
             yaw: 180
         '1w':
           state: minecraft:barrier[waterlogged=true]
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/doll/doll_11
             display_transform: none
             yaw: 270
         '2w':
           state: minecraft:barrier[waterlogged=true]
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/doll/doll_11
             display_transform: none
             yaw: 0
         '3w':
           state: minecraft:barrier[waterlogged=true]
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/doll/doll_11
             display_transform: none
@@ -1517,56 +1421,48 @@ blocks:
       appearances:
         '0':
           state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/doll/doll_12
             display_transform: none
             yaw: 180
         '1':
           state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/doll/doll_12
             display_transform: none
             yaw: 270
         '2':
           state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/doll/doll_12
             display_transform: none
             yaw: 0
         '3':
           state: minecraft:barrier
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/doll/doll_12
             display_transform: none
             yaw: 90
         '0w':
           state: minecraft:barrier[waterlogged=true]
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/doll/doll_12
             display_transform: none
             yaw: 180
         '1w':
           state: minecraft:barrier[waterlogged=true]
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/doll/doll_12
             display_transform: none
             yaw: 270
         '2w':
           state: minecraft:barrier[waterlogged=true]
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/doll/doll_12
             display_transform: none
             yaw: 0
         '3w':
           state: minecraft:barrier[waterlogged=true]
-          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/doll/doll_12
             display_transform: none

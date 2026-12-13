@@ -162,11 +162,6 @@ public final class NetherPlatformImpl implements NetherPlatform {
     }
 
     @Override
-    public RespawnSnapshot snapshotRespawn(Player player) {
-        return RespawnCompat.snapshot(player);
-    }
-
-    @Override
     public boolean hasItemCooldown(Player player, ItemStack stack) {
         return ItemCompat.hasCooldown(player, stack);
     }
