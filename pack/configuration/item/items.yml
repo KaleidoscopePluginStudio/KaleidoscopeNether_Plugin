@@ -1961,13 +1961,14 @@ items:
       lore:
         - <!i><dark_gray><lang:tooltip.kaleidoscope_nether.doll.contributor_0>
         - <dark_gray><i><lang:tooltip.kaleidoscope_nether.placeable>
-      components:
-        minecraft:equippable:
-          slot: head
-          equip_sound: minecraft:intentionally_empty
-          swappable: false
-          dispensable: false
-          damage_on_hurt: false
+      $$>=1.21.2:
+        components:
+          minecraft:equippable:
+            slot: head
+            equip_sound: minecraft:intentionally_empty
+            swappable: false
+            dispensable: false
+            damage_on_hurt: false
     model: kaleidoscope_nether:item/doll_0
     behavior:
       type: kaleidoscope_nether:doll
@@ -1981,10 +1982,17 @@ items:
         - <!i><gray><lang:tooltip.kaleidoscope_nether.entity_doll.throw>
         - <!i><gray><lang:tooltip.kaleidoscope_nether.entity_doll.place>
       components:
-        minecraft:consumable:
-          consume_seconds: 3600
-          animation: bow
-          has_consume_particles: false
+        $$>=1.21.2:
+          minecraft:consumable:
+            consume_seconds: 3600
+            animation: bow
+            has_consume_particles: false
+        $$<1.21.2:
+          minecraft:food:
+            nutrition: 0
+            saturation: 0
+            can_always_eat: true
+            eat_seconds: 3600
     model: kaleidoscope_nether:item/doll_0
     behavior:
       type: kaleidoscope_nether:entity_doll
@@ -1999,13 +2007,14 @@ items:
       lore:
         - <!i><dark_gray><lang:tooltip.kaleidoscope_nether.doll.contributor_1>
         - <dark_gray><i><lang:tooltip.kaleidoscope_nether.placeable>
-      components:
-        minecraft:equippable:
-          slot: head
-          equip_sound: minecraft:intentionally_empty
-          swappable: false
-          dispensable: false
-          damage_on_hurt: false
+      $$>=1.21.2:
+        components:
+          minecraft:equippable:
+            slot: head
+            equip_sound: minecraft:intentionally_empty
+            swappable: false
+            dispensable: false
+            damage_on_hurt: false
     model: kaleidoscope_nether:item/doll_1
     behavior:
       type: kaleidoscope_nether:doll
@@ -2019,10 +2028,17 @@ items:
         - <!i><gray><lang:tooltip.kaleidoscope_nether.entity_doll.throw>
         - <!i><gray><lang:tooltip.kaleidoscope_nether.entity_doll.place>
       components:
-        minecraft:consumable:
-          consume_seconds: 3600
-          animation: bow
-          has_consume_particles: false
+        $$>=1.21.2:
+          minecraft:consumable:
+            consume_seconds: 3600
+            animation: bow
+            has_consume_particles: false
+        $$<1.21.2:
+          minecraft:food:
+            nutrition: 0
+            saturation: 0
+            can_always_eat: true
+            eat_seconds: 3600
     model: kaleidoscope_nether:item/doll_1
     behavior:
       type: kaleidoscope_nether:entity_doll
@@ -2037,13 +2053,14 @@ items:
       lore:
         - <!i><dark_gray><lang:tooltip.kaleidoscope_nether.doll.contributor_2>
         - <dark_gray><i><lang:tooltip.kaleidoscope_nether.placeable>
-      components:
-        minecraft:equippable:
-          slot: head
-          equip_sound: minecraft:intentionally_empty
-          swappable: false
-          dispensable: false
-          damage_on_hurt: false
+      $$>=1.21.2:
+        components:
+          minecraft:equippable:
+            slot: head
+            equip_sound: minecraft:intentionally_empty
+            swappable: false
+            dispensable: false
+            damage_on_hurt: false
     model: kaleidoscope_nether:item/doll_2
     behavior:
       type: kaleidoscope_nether:doll
@@ -2057,10 +2074,17 @@ items:
         - <!i><gray><lang:tooltip.kaleidoscope_nether.entity_doll.throw>
         - <!i><gray><lang:tooltip.kaleidoscope_nether.entity_doll.place>
       components:
-        minecraft:consumable:
-          consume_seconds: 3600
-          animation: bow
-          has_consume_particles: false
+        $$>=1.21.2:
+          minecraft:consumable:
+            consume_seconds: 3600
+            animation: bow
+            has_consume_particles: false
+        $$<1.21.2:
+          minecraft:food:
+            nutrition: 0
+            saturation: 0
+            can_always_eat: true
+            eat_seconds: 3600
     model: kaleidoscope_nether:item/doll_2
     behavior:
       type: kaleidoscope_nether:entity_doll
@@ -2075,13 +2099,14 @@ items:
       lore:
         - <!i><dark_gray><lang:tooltip.kaleidoscope_nether.doll.contributor_3>
         - <dark_gray><i><lang:tooltip.kaleidoscope_nether.placeable>
-      components:
-        minecraft:equippable:
-          slot: head
-          equip_sound: minecraft:intentionally_empty
-          swappable: false
-          dispensable: false
-          damage_on_hurt: false
+      $$>=1.21.2:
+        components:
+          minecraft:equippable:
+            slot: head
+            equip_sound: minecraft:intentionally_empty
+            swappable: false
+            dispensable: false
+            damage_on_hurt: false
     model: kaleidoscope_nether:item/doll_3
     behavior:
       type: kaleidoscope_nether:doll
@@ -2095,10 +2120,17 @@ items:
         - <!i><gray><lang:tooltip.kaleidoscope_nether.entity_doll.throw>
         - <!i><gray><lang:tooltip.kaleidoscope_nether.entity_doll.place>
       components:
-        minecraft:consumable:
-          consume_seconds: 3600
-          animation: bow
-          has_consume_particles: false
+        $$>=1.21.2:
+          minecraft:consumable:
+            consume_seconds: 3600
+            animation: bow
+            has_consume_particles: false
+        $$<1.21.2:
+          minecraft:food:
+            nutrition: 0
+            saturation: 0
+            can_always_eat: true
+            eat_seconds: 3600
     model: kaleidoscope_nether:item/doll_3
     behavior:
       type: kaleidoscope_nether:entity_doll
@@ -2113,13 +2145,14 @@ items:
       lore:
         - <!i><dark_gray><lang:tooltip.kaleidoscope_nether.doll.contributor_4>
         - <dark_gray><i><lang:tooltip.kaleidoscope_nether.placeable>
-      components:
-        minecraft:equippable:
-          slot: head
-          equip_sound: minecraft:intentionally_empty
-          swappable: false
-          dispensable: false
-          damage_on_hurt: false
+      $$>=1.21.2:
+        components:
+          minecraft:equippable:
+            slot: head
+            equip_sound: minecraft:intentionally_empty
+            swappable: false
+            dispensable: false
+            damage_on_hurt: false
     model: kaleidoscope_nether:item/doll_4
     behavior:
       type: kaleidoscope_nether:doll
@@ -2133,10 +2166,17 @@ items:
         - <!i><gray><lang:tooltip.kaleidoscope_nether.entity_doll.throw>
         - <!i><gray><lang:tooltip.kaleidoscope_nether.entity_doll.place>
       components:
-        minecraft:consumable:
-          consume_seconds: 3600
-          animation: bow
-          has_consume_particles: false
+        $$>=1.21.2:
+          minecraft:consumable:
+            consume_seconds: 3600
+            animation: bow
+            has_consume_particles: false
+        $$<1.21.2:
+          minecraft:food:
+            nutrition: 0
+            saturation: 0
+            can_always_eat: true
+            eat_seconds: 3600
     model: kaleidoscope_nether:item/doll_4
     behavior:
       type: kaleidoscope_nether:entity_doll
@@ -2151,13 +2191,14 @@ items:
       lore:
         - <!i><dark_gray><lang:tooltip.kaleidoscope_nether.doll.contributor_5>
         - <dark_gray><i><lang:tooltip.kaleidoscope_nether.placeable>
-      components:
-        minecraft:equippable:
-          slot: head
-          equip_sound: minecraft:intentionally_empty
-          swappable: false
-          dispensable: false
-          damage_on_hurt: false
+      $$>=1.21.2:
+        components:
+          minecraft:equippable:
+            slot: head
+            equip_sound: minecraft:intentionally_empty
+            swappable: false
+            dispensable: false
+            damage_on_hurt: false
     model: kaleidoscope_nether:item/doll_5
     behavior:
       type: kaleidoscope_nether:doll
@@ -2171,10 +2212,17 @@ items:
         - <!i><gray><lang:tooltip.kaleidoscope_nether.entity_doll.throw>
         - <!i><gray><lang:tooltip.kaleidoscope_nether.entity_doll.place>
       components:
-        minecraft:consumable:
-          consume_seconds: 3600
-          animation: bow
-          has_consume_particles: false
+        $$>=1.21.2:
+          minecraft:consumable:
+            consume_seconds: 3600
+            animation: bow
+            has_consume_particles: false
+        $$<1.21.2:
+          minecraft:food:
+            nutrition: 0
+            saturation: 0
+            can_always_eat: true
+            eat_seconds: 3600
     model: kaleidoscope_nether:item/doll_5
     behavior:
       type: kaleidoscope_nether:entity_doll
@@ -2189,13 +2237,14 @@ items:
       lore:
         - <!i><dark_gray><lang:tooltip.kaleidoscope_nether.doll.contributor_6>
         - <dark_gray><i><lang:tooltip.kaleidoscope_nether.placeable>
-      components:
-        minecraft:equippable:
-          slot: head
-          equip_sound: minecraft:intentionally_empty
-          swappable: false
-          dispensable: false
-          damage_on_hurt: false
+      $$>=1.21.2:
+        components:
+          minecraft:equippable:
+            slot: head
+            equip_sound: minecraft:intentionally_empty
+            swappable: false
+            dispensable: false
+            damage_on_hurt: false
     model: kaleidoscope_nether:item/doll_6
     behavior:
       type: kaleidoscope_nether:doll
@@ -2209,10 +2258,17 @@ items:
         - <!i><gray><lang:tooltip.kaleidoscope_nether.entity_doll.throw>
         - <!i><gray><lang:tooltip.kaleidoscope_nether.entity_doll.place>
       components:
-        minecraft:consumable:
-          consume_seconds: 3600
-          animation: bow
-          has_consume_particles: false
+        $$>=1.21.2:
+          minecraft:consumable:
+            consume_seconds: 3600
+            animation: bow
+            has_consume_particles: false
+        $$<1.21.2:
+          minecraft:food:
+            nutrition: 0
+            saturation: 0
+            can_always_eat: true
+            eat_seconds: 3600
     model: kaleidoscope_nether:item/doll_6
     behavior:
       type: kaleidoscope_nether:entity_doll
@@ -2227,13 +2283,14 @@ items:
       lore:
         - <!i><dark_gray><lang:tooltip.kaleidoscope_nether.doll.contributor_7>
         - <dark_gray><i><lang:tooltip.kaleidoscope_nether.placeable>
-      components:
-        minecraft:equippable:
-          slot: head
-          equip_sound: minecraft:intentionally_empty
-          swappable: false
-          dispensable: false
-          damage_on_hurt: false
+      $$>=1.21.2:
+        components:
+          minecraft:equippable:
+            slot: head
+            equip_sound: minecraft:intentionally_empty
+            swappable: false
+            dispensable: false
+            damage_on_hurt: false
     model: kaleidoscope_nether:item/doll_7
     behavior:
       type: kaleidoscope_nether:doll
@@ -2247,10 +2304,17 @@ items:
         - <!i><gray><lang:tooltip.kaleidoscope_nether.entity_doll.throw>
         - <!i><gray><lang:tooltip.kaleidoscope_nether.entity_doll.place>
       components:
-        minecraft:consumable:
-          consume_seconds: 3600
-          animation: bow
-          has_consume_particles: false
+        $$>=1.21.2:
+          minecraft:consumable:
+            consume_seconds: 3600
+            animation: bow
+            has_consume_particles: false
+        $$<1.21.2:
+          minecraft:food:
+            nutrition: 0
+            saturation: 0
+            can_always_eat: true
+            eat_seconds: 3600
     model: kaleidoscope_nether:item/doll_7
     behavior:
       type: kaleidoscope_nether:entity_doll
@@ -2265,13 +2329,14 @@ items:
       lore:
         - <!i><dark_gray><lang:tooltip.kaleidoscope_nether.doll.contributor_8>
         - <dark_gray><i><lang:tooltip.kaleidoscope_nether.placeable>
-      components:
-        minecraft:equippable:
-          slot: head
-          equip_sound: minecraft:intentionally_empty
-          swappable: false
-          dispensable: false
-          damage_on_hurt: false
+      $$>=1.21.2:
+        components:
+          minecraft:equippable:
+            slot: head
+            equip_sound: minecraft:intentionally_empty
+            swappable: false
+            dispensable: false
+            damage_on_hurt: false
     model: kaleidoscope_nether:item/doll_8
     behavior:
       type: kaleidoscope_nether:doll
@@ -2285,10 +2350,17 @@ items:
         - <!i><gray><lang:tooltip.kaleidoscope_nether.entity_doll.throw>
         - <!i><gray><lang:tooltip.kaleidoscope_nether.entity_doll.place>
       components:
-        minecraft:consumable:
-          consume_seconds: 3600
-          animation: bow
-          has_consume_particles: false
+        $$>=1.21.2:
+          minecraft:consumable:
+            consume_seconds: 3600
+            animation: bow
+            has_consume_particles: false
+        $$<1.21.2:
+          minecraft:food:
+            nutrition: 0
+            saturation: 0
+            can_always_eat: true
+            eat_seconds: 3600
     model: kaleidoscope_nether:item/doll_8
     behavior:
       type: kaleidoscope_nether:entity_doll
@@ -2303,13 +2375,14 @@ items:
       lore:
         - <!i><dark_gray><lang:tooltip.kaleidoscope_nether.doll.contributor_9>
         - <dark_gray><i><lang:tooltip.kaleidoscope_nether.placeable>
-      components:
-        minecraft:equippable:
-          slot: head
-          equip_sound: minecraft:intentionally_empty
-          swappable: false
-          dispensable: false
-          damage_on_hurt: false
+      $$>=1.21.2:
+        components:
+          minecraft:equippable:
+            slot: head
+            equip_sound: minecraft:intentionally_empty
+            swappable: false
+            dispensable: false
+            damage_on_hurt: false
     model: kaleidoscope_nether:item/doll_9
     behavior:
       type: kaleidoscope_nether:doll
@@ -2323,10 +2396,17 @@ items:
         - <!i><gray><lang:tooltip.kaleidoscope_nether.entity_doll.throw>
         - <!i><gray><lang:tooltip.kaleidoscope_nether.entity_doll.place>
       components:
-        minecraft:consumable:
-          consume_seconds: 3600
-          animation: bow
-          has_consume_particles: false
+        $$>=1.21.2:
+          minecraft:consumable:
+            consume_seconds: 3600
+            animation: bow
+            has_consume_particles: false
+        $$<1.21.2:
+          minecraft:food:
+            nutrition: 0
+            saturation: 0
+            can_always_eat: true
+            eat_seconds: 3600
     model: kaleidoscope_nether:item/doll_9
     behavior:
       type: kaleidoscope_nether:entity_doll
@@ -2341,13 +2421,14 @@ items:
       lore:
         - <!i><dark_gray><lang:tooltip.kaleidoscope_nether.doll.contributor_10>
         - <dark_gray><i><lang:tooltip.kaleidoscope_nether.placeable>
-      components:
-        minecraft:equippable:
-          slot: head
-          equip_sound: minecraft:intentionally_empty
-          swappable: false
-          dispensable: false
-          damage_on_hurt: false
+      $$>=1.21.2:
+        components:
+          minecraft:equippable:
+            slot: head
+            equip_sound: minecraft:intentionally_empty
+            swappable: false
+            dispensable: false
+            damage_on_hurt: false
     model: kaleidoscope_nether:item/doll_10
     behavior:
       type: kaleidoscope_nether:doll
@@ -2361,10 +2442,17 @@ items:
         - <!i><gray><lang:tooltip.kaleidoscope_nether.entity_doll.throw>
         - <!i><gray><lang:tooltip.kaleidoscope_nether.entity_doll.place>
       components:
-        minecraft:consumable:
-          consume_seconds: 3600
-          animation: bow
-          has_consume_particles: false
+        $$>=1.21.2:
+          minecraft:consumable:
+            consume_seconds: 3600
+            animation: bow
+            has_consume_particles: false
+        $$<1.21.2:
+          minecraft:food:
+            nutrition: 0
+            saturation: 0
+            can_always_eat: true
+            eat_seconds: 3600
     model: kaleidoscope_nether:item/doll_10
     behavior:
       type: kaleidoscope_nether:entity_doll
@@ -2379,13 +2467,14 @@ items:
       lore:
         - <!i><dark_gray><lang:tooltip.kaleidoscope_nether.doll.contributor_11>
         - <dark_gray><i><lang:tooltip.kaleidoscope_nether.placeable>
-      components:
-        minecraft:equippable:
-          slot: head
-          equip_sound: minecraft:intentionally_empty
-          swappable: false
-          dispensable: false
-          damage_on_hurt: false
+      $$>=1.21.2:
+        components:
+          minecraft:equippable:
+            slot: head
+            equip_sound: minecraft:intentionally_empty
+            swappable: false
+            dispensable: false
+            damage_on_hurt: false
     model: kaleidoscope_nether:item/doll_11
     behavior:
       type: kaleidoscope_nether:doll
@@ -2399,10 +2488,17 @@ items:
         - <!i><gray><lang:tooltip.kaleidoscope_nether.entity_doll.throw>
         - <!i><gray><lang:tooltip.kaleidoscope_nether.entity_doll.place>
       components:
-        minecraft:consumable:
-          consume_seconds: 3600
-          animation: bow
-          has_consume_particles: false
+        $$>=1.21.2:
+          minecraft:consumable:
+            consume_seconds: 3600
+            animation: bow
+            has_consume_particles: false
+        $$<1.21.2:
+          minecraft:food:
+            nutrition: 0
+            saturation: 0
+            can_always_eat: true
+            eat_seconds: 3600
     model: kaleidoscope_nether:item/doll_11
     behavior:
       type: kaleidoscope_nether:entity_doll
@@ -2417,13 +2513,14 @@ items:
       lore:
         - <!i><dark_gray><lang:tooltip.kaleidoscope_nether.doll.contributor_12>
         - <dark_gray><i><lang:tooltip.kaleidoscope_nether.placeable>
-      components:
-        minecraft:equippable:
-          slot: head
-          equip_sound: minecraft:intentionally_empty
-          swappable: false
-          dispensable: false
-          damage_on_hurt: false
+      $$>=1.21.2:
+        components:
+          minecraft:equippable:
+            slot: head
+            equip_sound: minecraft:intentionally_empty
+            swappable: false
+            dispensable: false
+            damage_on_hurt: false
     model: kaleidoscope_nether:item/doll_12
     behavior:
       type: kaleidoscope_nether:doll
@@ -2437,10 +2534,17 @@ items:
         - <!i><gray><lang:tooltip.kaleidoscope_nether.entity_doll.throw>
         - <!i><gray><lang:tooltip.kaleidoscope_nether.entity_doll.place>
       components:
-        minecraft:consumable:
-          consume_seconds: 3600
-          animation: bow
-          has_consume_particles: false
+        $$>=1.21.2:
+          minecraft:consumable:
+            consume_seconds: 3600
+            animation: bow
+            has_consume_particles: false
+        $$<1.21.2:
+          minecraft:food:
+            nutrition: 0
+            saturation: 0
+            can_always_eat: true
+            eat_seconds: 3600
     model: kaleidoscope_nether:item/doll_12
     behavior:
       type: kaleidoscope_nether:entity_doll
