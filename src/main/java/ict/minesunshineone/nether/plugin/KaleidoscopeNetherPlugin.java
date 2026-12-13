@@ -103,8 +103,13 @@ public final class KaleidoscopeNetherPlugin extends AddonPlugin {
     }
 
     @Override
+    protected java.util.List<String> requiredBlockPaths() {
+        return java.util.List.of("nether_stove", "soul_lamb_chop", "poisonous_fruit", "twisting_cave_vines");
+    }
+
+    @Override
     protected int requiredLibApiLevel() {
-        return 2;
+        return 3;
     }
 
     @Override
@@ -211,6 +216,7 @@ public final class KaleidoscopeNetherPlugin extends AddonPlugin {
     @Override
     public void onEnable() {
         super.onEnable();
+        if (!isEnabled()) return;
         this.platform = NetherPlatform.load();
         registerWorldContent();
         registerCombatAndEffects();

@@ -42,35 +42,37 @@ public final class NetherRecipeGuide {
                         "星尘转换",
                         "kaleidoscope_nether:star_dust",
                         List.of("背包中用星尘右键转换或修复装备", "星尘置于光标或物品槽均可触发"),
-                        () -> starDustEntries(stars)
+                        RecipeHub.indexed(() -> stars == null ? null : stars.recipes(),
+                                () -> starDustEntries(stars))
                 ),
                 RecipeHub.Station.of(
                         "boot_anvil",
                         "铁砧靴子升级",
                         "minecraft:anvil",
                         List.of("在铁砧中为靴子附魔熔岩行者", "需消耗对应材料与经验等级"),
-                        () -> bootUpgradeEntries(bootUpgrades)
+                        RecipeHub.indexed(() -> bootUpgrades == null ? null : bootUpgrades.recipes(),
+                                () -> bootUpgradeEntries(bootUpgrades))
                 ),
                 RecipeHub.Station.of(
                         "brewing",
                         "下界酿造",
                         "minecraft:brewing_stand",
                         List.of("在酿造台酿造神秘毒药系列药水", "包含基础酿造及喷溅/滞留强化"),
-                        NetherRecipeGuide::brewingEntries
+                        RecipeHub.indexed(NetherRecipeGuide::brewingEntries)
                 ),
                 RecipeHub.Station.of(
                         "conditional_crafting",
                         "联动条件合成",
                         "minecraft:knowledge_book",
                         List.of("跨包联动条件合成配方", "需安装对应联动包后自动激活"),
-                        NetherRecipeGuide::conditionalCraftingEntries
+                        RecipeHub.indexed(NetherRecipeGuide::conditionalCraftingEntries)
                 ),
                 RecipeHub.Station.of(
                         "cooking",
                         "下界熔炼与炙烤",
                         "minecraft:smoker",
                         List.of("熔炉、烟熏炉与营火加工下界食材"),
-                        NetherRecipeGuide::cookingEntries
+                        RecipeHub.indexed(NetherRecipeGuide::cookingEntries)
                 )
         );
     }
