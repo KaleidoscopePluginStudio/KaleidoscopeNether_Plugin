@@ -1,0 +1,55 @@
+entries:
+  - file: compat/kitchen-blocks.yml
+    block: kaleidoscope_nether:soul_pepper
+    group: farmland
+    pool: tripwire
+    models:
+      '0': kaleidoscope_nether:block/soul_pepper/stage0
+      '1': kaleidoscope_nether:block/soul_pepper/stage0
+      '2': kaleidoscope_nether:block/soul_pepper/stage2
+      '3': kaleidoscope_nether:block/soul_pepper/stage3
+      '4': kaleidoscope_nether:block/soul_pepper/stage4
+      '5': kaleidoscope_nether:block/soul_pepper/stage5
+      '6': kaleidoscope_nether:block/soul_pepper/stage6
+      '7': kaleidoscope_nether:block/soul_pepper/stage7
+  - file: configuration/crop/poisonous_fruit.yml
+    block: kaleidoscope_nether:poisonous_fruit
+    group: farmland
+    pool: tripwire
+    models:
+      '0': kaleidoscope_nether:block/poisonous_fruit/stage0
+      '1': kaleidoscope_nether:block/poisonous_fruit/stage0
+      '2': kaleidoscope_nether:block/poisonous_fruit/stage0
+      '3': kaleidoscope_nether:block/poisonous_fruit/stage3
+      '4': kaleidoscope_nether:block/poisonous_fruit/stage3
+      '5': kaleidoscope_nether:block/poisonous_fruit/stage3
+      '6': kaleidoscope_nether:block/poisonous_fruit/stage3
+      '7': kaleidoscope_nether:block/poisonous_fruit/stage7
+  - file: configuration/crop/fruit_vines.yml
+    block: kaleidoscope_nether:twisting_cave_vines
+    group: fruit-vines
+    pool: twisting_vines
+    models:
+      'berries=false': kaleidoscope_nether:block/twisting_cave_vines
+      'berries=true': kaleidoscope_nether:block/twisting_cave_vines_berries
+  - file: configuration/crop/fruit_vines.yml
+    block: kaleidoscope_nether:twisting_cave_vines_plant
+    group: fruit-vines
+    pool: twisting_vines
+    models:
+      'berries=false': kaleidoscope_nether:block/twisting_cave_vines_plant
+      'berries=true': kaleidoscope_nether:block/twisting_cave_vines_plant_berries
+  - file: configuration/crop/fruit_vines.yml
+    block: kaleidoscope_nether:weeping_cave_vines
+    group: fruit-vines
+    pool: weeping_vines
+    models:
+      'berries=false': kaleidoscope_nether:block/weeping_cave_vines
+      'berries=true': kaleidoscope_nether:block/weeping_cave_vines_berries
+  - file: configuration/crop/fruit_vines.yml
+    block: kaleidoscope_nether:weeping_cave_vines_plant
+    group: fruit-vines
+    pool: weeping_vines
+    models:
+      'berries=false': kaleidoscope_nether:block/weeping_cave_vines_plant
+      'berries=true': kaleidoscope_nether:block/weeping_cave_vines_plant_berries
