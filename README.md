@@ -66,6 +66,14 @@
 
 - [配置与开发手册（`docs/CONFIGURATION_GUIDE.md`）](docs/CONFIGURATION_GUIDE.md) —— `config.yml`、`/kn` 与 `/knrecipe` 指令权限、目录结构与联装替换、作物/玩偶/摆盘菜行为、武器机制、6 种下界效果、星尘/靴子升级与常见改动指南
 
+## 统计数据
+
+<p align="center">
+  <a href="https://bstats.org/plugin/bukkit/KaleidoscopeNetherPlugin/36052">
+    <img src="https://bstats.org/signatures/bukkit/KaleidoscopeNetherPlugin.svg" alt="bStats 统计曲线" />
+  </a>
+</p>
+
 ## 版权、许可与致谢
 
 - **服务端移植维护**：[KaleidoscopePluginStudio](https://github.com/KaleidoscopePluginStudio)（`MineSunshineOne`）
