@@ -77,22 +77,6 @@ sourceSets.named('compat') {
     runtimeClasspath = output + compileClasspath
 }
 
-sourceSets.named('test') {
-    compileClasspath += sourceSets.main.compileClasspath
-    runtimeClasspath += sourceSets.main.compileClasspath
-}
-
-tasks.named('test') { failOnNoDiscoveredTests = false }
-
-def verifyNetherContracts = tasks.register('verifyNetherContracts', JavaExec) {
-    classpath = sourceSets.test.runtimeClasspath
-    mainClass.set('ict.minesunshineone.nether.NetherContractsTest')
-    args layout.projectDirectory.dir('pack').asFile.absolutePath
-    javaLauncher.set(javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(25) })
-}
-
-tasks.named('check') { dependsOn verifyNetherContracts }
-
 tasks.named('compileCompatJava') {
     doFirst {
         if (!serverDir.isPresent() || !new File(serverHome, 'plugins/CraftEngine/libs').isDirectory()
@@ -128,4 +112,9 @@ jar {
     preserveFileTimestamps = false
     reproducibleFileOrder = true
     manifest { attributes('paperweight-mappings-namespace': 'mojang') }
+}
+
+// Optional local checks are not part of a distribution checkout.
+if (file('local-tests.gradle').isFile()) {
+    apply from: 'local-tests.gradle'
 }
