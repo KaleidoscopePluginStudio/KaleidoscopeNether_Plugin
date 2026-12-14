@@ -15,6 +15,7 @@ import ict.minesunshineone.nether.item.StarDustListener;
 import ict.minesunshineone.nether.recipe.BootUpgradeRecipes;
 import ict.minesunshineone.nether.recipe.StarDustRecipes;
 import ict.minesunshineone.nether.ui.NetherRecipeGuide;
+import net.kaleidoscope.cookery.api.CookeryExtensionRegistry;
 import net.kaleidoscope.lib.block.GuardedBlockItemBehavior;
 import net.kaleidoscope.lib.combat.DamageArmorHooks;
 import net.kaleidoscope.lib.compat.DataComponentCompat;
@@ -36,6 +37,7 @@ import net.momirealms.craftengine.core.plugin.CraftEngine;
 import net.momirealms.craftengine.core.util.Key;
 import net.momirealms.craftengine.core.util.VersionHelper;
 import org.bukkit.Bukkit;
+import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
 import org.bukkit.damage.DamageSource;
 import org.bukkit.damage.DamageType;
@@ -101,7 +103,20 @@ public final class KaleidoscopeNetherPlugin extends AddonPlugin {
 
     @Override
     protected int requiredLibApiLevel() {
-        return 5;
+        return 7;
+    }
+
+    @Override
+    protected int bstatsPluginId() {
+        return 36052;
+    }
+
+    @Override
+    protected net.kaleidoscope.lib.plugin.KaleidoscopeUpdateChecker.ReleaseTarget updateCheckTarget() {
+        return new net.kaleidoscope.lib.plugin.KaleidoscopeUpdateChecker.ReleaseTarget(
+                "森罗物语 · 下界",
+                "KaleidoscopePluginStudio/KaleidoscopeNether_Plugin",
+                "https://www.minebbs.com/resources/kaleidoscope-nether.19365/");
     }
 
     @Override
@@ -181,6 +196,8 @@ public final class KaleidoscopeNetherPlugin extends AddonPlugin {
     public void onEnable() {
         super.onEnable();
         if (!isEnabled()) return;
+        manage(net.kaleidoscope.lib.block.ClientShapes.instance().register(this,
+                SoulCropBehavior.class, NetherVineBehavior.class));
         this.platform = NetherPlatform.load();
         registerWorldContent();
         registerCombatAndEffects();
@@ -206,6 +223,10 @@ public final class KaleidoscopeNetherPlugin extends AddonPlugin {
                     new GuardedBlockItemBehavior(Key.of(profile.fruit()), Key.of(profile.head())));
         }
 
+        var extensions = CookeryExtensionRegistry.instance();
+        extensions.registerSoilSeedOverride(this, Key.of(SoulCropBehavior.SEED),
+                Set.of(Material.SOUL_SOIL, Material.SOUL_SAND), Key.of(SoulCropBehavior.PEPPER));
+        manage(() -> extensions.unregisterAll(this));
         for (String id : List.of(SoulCropBehavior.POISON, SoulCropBehavior.PEPPER)) {
             BlockBehaviors.register(Key.of(id), (block, config) -> new SoulCropBehavior(block, config, this));
             registerBlockShape(id,
