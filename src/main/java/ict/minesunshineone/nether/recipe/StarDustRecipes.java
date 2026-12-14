@@ -47,6 +47,8 @@ public final class StarDustRecipes extends ItemRecipeCatalog<StarDustRecipes.Sou
                     if (!tag.present()) for (String item : recipe.fallback()) inputs.add(Key.of(item).asString());
                 }
             }
+            inputs.removeIf(item -> !selectors.available(item));
+            if (inputs.isEmpty() || !selectors.available(recipe.result())) continue;
             Upgrade upgrade = new Upgrade(Set.copyOf(inputs), recipe.result(), recipe.count());
             for (String item : inputs) {
                 if (byInput.putIfAbsent(item, upgrade) != null) {
