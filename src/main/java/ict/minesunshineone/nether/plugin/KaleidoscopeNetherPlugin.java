@@ -23,6 +23,7 @@ import net.kaleidoscope.lib.consumption.ConsumptionService;
 import net.kaleidoscope.lib.effect.SourceFoodEffectProfiles;
 import net.kaleidoscope.lib.item.Items;
 import net.kaleidoscope.lib.item.WalkerEnchantments;
+import net.kaleidoscope.lib.block.CropRegistry;
 import net.kaleidoscope.lib.plugin.AddonPlugin;
 import net.kaleidoscope.lib.recipe.ConditionalCraftingRecipes;
 import net.kaleidoscope.lib.world.SourceFeatureDecoration;
@@ -103,7 +104,7 @@ public final class KaleidoscopeNetherPlugin extends AddonPlugin {
 
     @Override
     protected int requiredLibApiLevel() {
-        return 7;
+        return 8;
     }
 
     @Override
@@ -228,6 +229,9 @@ public final class KaleidoscopeNetherPlugin extends AddonPlugin {
                 Set.of(Material.SOUL_SOIL, Material.SOUL_SAND), Key.of(SoulCropBehavior.PEPPER));
         manage(() -> extensions.unregisterAll(this));
         for (String id : List.of(SoulCropBehavior.POISON, SoulCropBehavior.PEPPER)) {
+            CropRegistry.registerAge(this, id, 7, true, true,
+                    net.kaleidoscope.lib.hud.BlockHudSnapshot.tr("item." + id.replace(':', '.'),
+                            id.equals(SoulCropBehavior.PEPPER) ? "灵魂辣椒" : "迷毒果"));
             BlockBehaviors.register(Key.of(id), (block, config) -> new SoulCropBehavior(block, config, this));
             registerBlockShape(id,
                     state -> new double[][]{{0, 0, 0, 16, (state.get(state.<Integer>getProperty("age")) + 1) * 2, 16}},
@@ -292,6 +296,7 @@ public final class KaleidoscopeNetherPlugin extends AddonPlugin {
         ConditionalCraftingRecipes conditionalCrafting = manage(
                 new ConditionalCraftingRecipes(Key.of("kaleidoscope_nether:conditional_crafting"), "nether conditional crafting"));
         registerManagedParser(conditionalCrafting);
+        net.kaleidoscope.lib.plugin.IntegrationStatus.register(this, "条件合成", () -> "已激活 " + conditionalCrafting.activeIds().size());
         getServer().getPluginManager().registerEvents(conditionalCrafting, this);
 
         this.bootUpgrades = new BootUpgradeRecipes();

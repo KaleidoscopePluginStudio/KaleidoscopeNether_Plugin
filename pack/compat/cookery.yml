@@ -5,6 +5,8 @@ item_tags:
   kaleidoscopecookery:kitchen_knife:
     - craftengine:kaleidoscope_nether:primitive_machete
   # Native 1.21.1 Nether item tags (Kitchen consumer namespace adapted).
+  c:raw_ham:
+    - craftengine:kaleidoscope_nether:ham
   c:raw_pork:
     - craftengine:kaleidoscope_nether:ham
     - craftengine:kaleidoscope_nether:ham_slice
@@ -365,9 +367,9 @@ pot_exact_foods:
       - kaleidoscopecookery:flour
       - kaleidoscopecookery:flour
       - kaleidoscopecookery:flour
-      - kaleidoscope_nether:ham|kaleidoscope_nether:ham_slice
-      - kaleidoscope_nether:ham|kaleidoscope_nether:ham_slice
-      - kaleidoscope_nether:ham|kaleidoscope_nether:ham_slice
+      - '#c:raw_ham|kaleidoscope_nether:ham_slice'
+      - '#c:raw_ham|kaleidoscope_nether:ham_slice'
+      - '#c:raw_ham|kaleidoscope_nether:ham_slice'
     carrier: minecraft:bowl
     cooking_time: 350
     stir_fry_count: 3
@@ -375,9 +377,9 @@ pot_exact_foods:
     result: kaleidoscope_nether:hoglin_tusk_braised_meat
     count: 1
     ingredients:
-      - kaleidoscope_nether:ham|kaleidoscope_nether:ham_slice
-      - kaleidoscope_nether:ham|kaleidoscope_nether:ham_slice
-      - kaleidoscope_nether:ham|kaleidoscope_nether:ham_slice
+      - '#c:raw_ham|kaleidoscope_nether:ham_slice'
+      - '#c:raw_ham|kaleidoscope_nether:ham_slice'
+      - '#c:raw_ham|kaleidoscope_nether:ham_slice'
       - kaleidoscopecookery:lettuce
       - kaleidoscopecookery:lettuce
     carrier: kaleidoscope_nether:hoglin_tusk
@@ -861,8 +863,8 @@ stock_exact_foods:
     result: kaleidoscope_nether:spicy_hoglin_ramen
     count: 3
     ingredients:
-      - kaleidoscope_nether:ham|kaleidoscope_nether:ham_slice
-      - kaleidoscope_nether:ham|kaleidoscope_nether:ham_slice
+      - '#c:raw_ham|kaleidoscope_nether:ham_slice'
+      - '#c:raw_ham|kaleidoscope_nether:ham_slice'
       - minecraft:blaze_powder|minecraft:magma_cream
       - kaleidoscope_nether:soul_pepper|kaleidoscopecookery:green_chili|kaleidoscopecookery:red_chili
       - kaleidoscope_nether:soul_pepper|kaleidoscopecookery:green_chili|kaleidoscopecookery:red_chili
@@ -908,8 +910,8 @@ conditional_exact_foods:
     result: kaleidoscope_nether:crimson_magma_stew
     count: 1
     ingredients:
-      - '#c:foods/raw_beef|kaleidoscope_grilling:beef_chunks|kaleidoscopecookery:raw_cow_offal|minecraft:beef'
-      - '#c:foods/raw_beef|kaleidoscope_grilling:beef_chunks|kaleidoscopecookery:raw_cow_offal|minecraft:beef'
+      - '#c:foods/raw_beef|kaleidoscopecookery:raw_cow_offal|minecraft:beef'
+      - '#c:foods/raw_beef|kaleidoscopecookery:raw_cow_offal|minecraft:beef'
       - minecraft:crimson_fungus
       - minecraft:crimson_fungus
       - minecraft:magma_cream
@@ -923,7 +925,7 @@ conditional_exact_foods:
     count: 1
     ingredients:
       - minecraft:gold_block
-      - '#c:foods/raw_beef|kaleidoscope_grilling:beef_chunks|kaleidoscopecookery:raw_cow_offal|minecraft:beef'
+      - '#c:foods/raw_beef|kaleidoscopecookery:raw_cow_offal|minecraft:beef'
     carrier: minecraft:stick
     cooking_time: 300
     stir_fry_count: 3
@@ -932,8 +934,8 @@ conditional_exact_foods:
     result: kaleidoscope_nether:golden_roast
     count: 1
     ingredients:
-      - '#c:foods/raw_beef|kaleidoscope_grilling:beef_chunks|kaleidoscopecookery:raw_cow_offal|minecraft:beef'
-      - '#c:foods/raw_beef|kaleidoscope_grilling:beef_chunks|kaleidoscopecookery:raw_cow_offal|minecraft:beef'
+      - '#c:foods/raw_beef|kaleidoscopecookery:raw_cow_offal|minecraft:beef'
+      - '#c:foods/raw_beef|kaleidoscopecookery:raw_cow_offal|minecraft:beef'
       - minecraft:blaze_powder|minecraft:magma_cream
       - minecraft:blaze_powder|minecraft:magma_cream
       - minecraft:gold_block
@@ -946,9 +948,9 @@ conditional_exact_foods:
     result: kaleidoscope_nether:magma_cream_stir_fry
     count: 1
     ingredients:
-      - '#c:foods/raw_beef|kaleidoscope_grilling:beef_chunks|kaleidoscopecookery:raw_cow_offal|minecraft:beef'
-      - '#c:foods/raw_beef|kaleidoscope_grilling:beef_chunks|kaleidoscopecookery:raw_cow_offal|minecraft:beef'
-      - '#c:foods/raw_beef|kaleidoscope_grilling:beef_chunks|kaleidoscopecookery:raw_cow_offal|minecraft:beef'
+      - '#c:foods/raw_beef|kaleidoscopecookery:raw_cow_offal|minecraft:beef'
+      - '#c:foods/raw_beef|kaleidoscopecookery:raw_cow_offal|minecraft:beef'
+      - '#c:foods/raw_beef|kaleidoscopecookery:raw_cow_offal|minecraft:beef'
       - minecraft:magma_cream
       - minecraft:magma_cream
       - minecraft:magma_cream
@@ -960,8 +962,8 @@ conditional_exact_foods:
     result: kaleidoscope_nether:magma_cream_stir_fry_rice
     count: 1
     ingredients:
-      - '#c:foods/raw_beef|kaleidoscope_grilling:beef_chunks|kaleidoscopecookery:raw_cow_offal|minecraft:beef'
-      - '#c:foods/raw_beef|kaleidoscope_grilling:beef_chunks|kaleidoscopecookery:raw_cow_offal|minecraft:beef'
+      - '#c:foods/raw_beef|kaleidoscopecookery:raw_cow_offal|minecraft:beef'
+      - '#c:foods/raw_beef|kaleidoscopecookery:raw_cow_offal|minecraft:beef'
       - minecraft:magma_cream
       - minecraft:magma_cream
       - minecraft:magma_cream
@@ -975,7 +977,7 @@ conditional_exact_foods:
     count: 1
     ingredients:
       - kaleidoscopecookery:raw_dough
-      - '#c:raw_meats|kaleidoscope_grilling:beef_chunks|kaleidoscope_grilling:chicken_skin|kaleidoscope_grilling:chicken_wing|kaleidoscope_nether:ham|kaleidoscope_nether:ham_slice|kaleidoscope_nether:raw_piglin_meat|kaleidoscope_nether:raw_strider_meat|kaleidoscopecookery:raw_cow_offal|kaleidoscopecookery:raw_cut_small_meats|kaleidoscopecookery:raw_lamb_chops|kaleidoscopecookery:raw_pork_belly|kaleidoscopecookery:sashimi|minecraft:beef|minecraft:chicken|minecraft:cod|minecraft:mutton|minecraft:porkchop|minecraft:salmon|minecraft:tropical_fish'
+      - '#c:raw_meats|kaleidoscope_nether:ham|kaleidoscope_nether:ham_slice|kaleidoscope_nether:raw_piglin_meat|kaleidoscope_nether:raw_strider_meat|kaleidoscopecookery:raw_cow_offal|kaleidoscopecookery:raw_cut_small_meats|kaleidoscopecookery:raw_lamb_chops|kaleidoscopecookery:raw_pork_belly|kaleidoscopecookery:sashimi|minecraft:beef|minecraft:chicken|minecraft:cod|minecraft:mutton|minecraft:porkchop|minecraft:salmon|minecraft:tropical_fish'
       - kaleidoscopecookery:raw_dough
     carrier: minecraft:air
     cooking_time: 400
@@ -987,8 +989,8 @@ conditional_exact_foods:
     ingredients:
       - kaleidoscopecookery:raw_dough
       - kaleidoscopecookery:raw_dough
-      - '#c:raw_meats|kaleidoscope_grilling:beef_chunks|kaleidoscope_grilling:chicken_skin|kaleidoscope_grilling:chicken_wing|kaleidoscope_nether:ham|kaleidoscope_nether:ham_slice|kaleidoscope_nether:raw_piglin_meat|kaleidoscope_nether:raw_strider_meat|kaleidoscopecookery:raw_cow_offal|kaleidoscopecookery:raw_cut_small_meats|kaleidoscopecookery:raw_lamb_chops|kaleidoscopecookery:raw_pork_belly|kaleidoscopecookery:sashimi|minecraft:beef|minecraft:chicken|minecraft:cod|minecraft:mutton|minecraft:porkchop|minecraft:salmon|minecraft:tropical_fish'
-      - '#c:raw_meats|kaleidoscope_grilling:beef_chunks|kaleidoscope_grilling:chicken_skin|kaleidoscope_grilling:chicken_wing|kaleidoscope_nether:ham|kaleidoscope_nether:ham_slice|kaleidoscope_nether:raw_piglin_meat|kaleidoscope_nether:raw_strider_meat|kaleidoscopecookery:raw_cow_offal|kaleidoscopecookery:raw_cut_small_meats|kaleidoscopecookery:raw_lamb_chops|kaleidoscopecookery:raw_pork_belly|kaleidoscopecookery:sashimi|minecraft:beef|minecraft:chicken|minecraft:cod|minecraft:mutton|minecraft:porkchop|minecraft:salmon|minecraft:tropical_fish'
+      - '#c:raw_meats|kaleidoscope_nether:ham|kaleidoscope_nether:ham_slice|kaleidoscope_nether:raw_piglin_meat|kaleidoscope_nether:raw_strider_meat|kaleidoscopecookery:raw_cow_offal|kaleidoscopecookery:raw_cut_small_meats|kaleidoscopecookery:raw_lamb_chops|kaleidoscopecookery:raw_pork_belly|kaleidoscopecookery:sashimi|minecraft:beef|minecraft:chicken|minecraft:cod|minecraft:mutton|minecraft:porkchop|minecraft:salmon|minecraft:tropical_fish'
+      - '#c:raw_meats|kaleidoscope_nether:ham|kaleidoscope_nether:ham_slice|kaleidoscope_nether:raw_piglin_meat|kaleidoscope_nether:raw_strider_meat|kaleidoscopecookery:raw_cow_offal|kaleidoscopecookery:raw_cut_small_meats|kaleidoscopecookery:raw_lamb_chops|kaleidoscopecookery:raw_pork_belly|kaleidoscopecookery:sashimi|minecraft:beef|minecraft:chicken|minecraft:cod|minecraft:mutton|minecraft:porkchop|minecraft:salmon|minecraft:tropical_fish'
       - kaleidoscopecookery:raw_dough
       - kaleidoscopecookery:raw_dough
     carrier: minecraft:air
@@ -1002,9 +1004,9 @@ conditional_exact_foods:
       - kaleidoscopecookery:raw_dough
       - kaleidoscopecookery:raw_dough
       - kaleidoscopecookery:raw_dough
-      - '#c:raw_meats|kaleidoscope_grilling:beef_chunks|kaleidoscope_grilling:chicken_skin|kaleidoscope_grilling:chicken_wing|kaleidoscope_nether:ham|kaleidoscope_nether:ham_slice|kaleidoscope_nether:raw_piglin_meat|kaleidoscope_nether:raw_strider_meat|kaleidoscopecookery:raw_cow_offal|kaleidoscopecookery:raw_cut_small_meats|kaleidoscopecookery:raw_lamb_chops|kaleidoscopecookery:raw_pork_belly|kaleidoscopecookery:sashimi|minecraft:beef|minecraft:chicken|minecraft:cod|minecraft:mutton|minecraft:porkchop|minecraft:salmon|minecraft:tropical_fish'
-      - '#c:raw_meats|kaleidoscope_grilling:beef_chunks|kaleidoscope_grilling:chicken_skin|kaleidoscope_grilling:chicken_wing|kaleidoscope_nether:ham|kaleidoscope_nether:ham_slice|kaleidoscope_nether:raw_piglin_meat|kaleidoscope_nether:raw_strider_meat|kaleidoscopecookery:raw_cow_offal|kaleidoscopecookery:raw_cut_small_meats|kaleidoscopecookery:raw_lamb_chops|kaleidoscopecookery:raw_pork_belly|kaleidoscopecookery:sashimi|minecraft:beef|minecraft:chicken|minecraft:cod|minecraft:mutton|minecraft:porkchop|minecraft:salmon|minecraft:tropical_fish'
-      - '#c:raw_meats|kaleidoscope_grilling:beef_chunks|kaleidoscope_grilling:chicken_skin|kaleidoscope_grilling:chicken_wing|kaleidoscope_nether:ham|kaleidoscope_nether:ham_slice|kaleidoscope_nether:raw_piglin_meat|kaleidoscope_nether:raw_strider_meat|kaleidoscopecookery:raw_cow_offal|kaleidoscopecookery:raw_cut_small_meats|kaleidoscopecookery:raw_lamb_chops|kaleidoscopecookery:raw_pork_belly|kaleidoscopecookery:sashimi|minecraft:beef|minecraft:chicken|minecraft:cod|minecraft:mutton|minecraft:porkchop|minecraft:salmon|minecraft:tropical_fish'
+      - '#c:raw_meats|kaleidoscope_nether:ham|kaleidoscope_nether:ham_slice|kaleidoscope_nether:raw_piglin_meat|kaleidoscope_nether:raw_strider_meat|kaleidoscopecookery:raw_cow_offal|kaleidoscopecookery:raw_cut_small_meats|kaleidoscopecookery:raw_lamb_chops|kaleidoscopecookery:raw_pork_belly|kaleidoscopecookery:sashimi|minecraft:beef|minecraft:chicken|minecraft:cod|minecraft:mutton|minecraft:porkchop|minecraft:salmon|minecraft:tropical_fish'
+      - '#c:raw_meats|kaleidoscope_nether:ham|kaleidoscope_nether:ham_slice|kaleidoscope_nether:raw_piglin_meat|kaleidoscope_nether:raw_strider_meat|kaleidoscopecookery:raw_cow_offal|kaleidoscopecookery:raw_cut_small_meats|kaleidoscopecookery:raw_lamb_chops|kaleidoscopecookery:raw_pork_belly|kaleidoscopecookery:sashimi|minecraft:beef|minecraft:chicken|minecraft:cod|minecraft:mutton|minecraft:porkchop|minecraft:salmon|minecraft:tropical_fish'
+      - '#c:raw_meats|kaleidoscope_nether:ham|kaleidoscope_nether:ham_slice|kaleidoscope_nether:raw_piglin_meat|kaleidoscope_nether:raw_strider_meat|kaleidoscopecookery:raw_cow_offal|kaleidoscopecookery:raw_cut_small_meats|kaleidoscopecookery:raw_lamb_chops|kaleidoscopecookery:raw_pork_belly|kaleidoscopecookery:sashimi|minecraft:beef|minecraft:chicken|minecraft:cod|minecraft:mutton|minecraft:porkchop|minecraft:salmon|minecraft:tropical_fish'
       - kaleidoscopecookery:raw_dough
       - kaleidoscopecookery:raw_dough
       - kaleidoscopecookery:raw_dough
@@ -1018,8 +1020,8 @@ conditional_exact_foods:
     ingredients:
       - kaleidoscope_nether:soul_pepper
       - kaleidoscope_nether:soul_pepper
-      - '#c:foods/raw_beef|kaleidoscope_grilling:beef_chunks|kaleidoscopecookery:raw_cow_offal|minecraft:beef'
-      - '#c:foods/raw_beef|kaleidoscope_grilling:beef_chunks|kaleidoscopecookery:raw_cow_offal|minecraft:beef'
+      - '#c:foods/raw_beef|kaleidoscopecookery:raw_cow_offal|minecraft:beef'
+      - '#c:foods/raw_beef|kaleidoscopecookery:raw_cow_offal|minecraft:beef'
       - kaleidoscopecookery:tomato
       - kaleidoscopecookery:tomato
       - kaleidoscopecookery:lettuce
@@ -1031,7 +1033,7 @@ conditional_exact_foods:
     result: kaleidoscope_nether:soul_pepper_stir_fry
     count: 1
     ingredients:
-      - '#c:foods/raw_beef|kaleidoscope_grilling:beef_chunks|kaleidoscopecookery:raw_cow_offal|minecraft:beef'
+      - '#c:foods/raw_beef|kaleidoscopecookery:raw_cow_offal|minecraft:beef'
       - kaleidoscopecookery:tomato
       - kaleidoscope_nether:soul_pepper
       - kaleidoscope_nether:soul_pepper
@@ -1043,8 +1045,8 @@ conditional_exact_foods:
     result: kaleidoscope_nether:soul_pepper_stir_fry
     count: 2
     ingredients:
-      - '#c:foods/raw_beef|kaleidoscope_grilling:beef_chunks|kaleidoscopecookery:raw_cow_offal|minecraft:beef'
-      - '#c:foods/raw_beef|kaleidoscope_grilling:beef_chunks|kaleidoscopecookery:raw_cow_offal|minecraft:beef'
+      - '#c:foods/raw_beef|kaleidoscopecookery:raw_cow_offal|minecraft:beef'
+      - '#c:foods/raw_beef|kaleidoscopecookery:raw_cow_offal|minecraft:beef'
       - kaleidoscopecookery:tomato
       - kaleidoscopecookery:tomato
       - kaleidoscopecookery:tomato
@@ -1059,8 +1061,8 @@ conditional_exact_foods:
     result: kaleidoscope_nether:spicy_pot
     count: 1
     ingredients:
-      - '#c:raw_meats|kaleidoscope_grilling:beef_chunks|kaleidoscope_grilling:chicken_skin|kaleidoscope_grilling:chicken_wing|kaleidoscope_nether:ham|kaleidoscope_nether:ham_slice|kaleidoscope_nether:raw_piglin_meat|kaleidoscope_nether:raw_strider_meat|kaleidoscopecookery:raw_cow_offal|kaleidoscopecookery:raw_cut_small_meats|kaleidoscopecookery:raw_lamb_chops|kaleidoscopecookery:raw_pork_belly|kaleidoscopecookery:sashimi|minecraft:beef|minecraft:chicken|minecraft:cod|minecraft:mutton|minecraft:porkchop|minecraft:salmon|minecraft:tropical_fish'
-      - '#c:raw_meats|kaleidoscope_grilling:beef_chunks|kaleidoscope_grilling:chicken_skin|kaleidoscope_grilling:chicken_wing|kaleidoscope_nether:ham|kaleidoscope_nether:ham_slice|kaleidoscope_nether:raw_piglin_meat|kaleidoscope_nether:raw_strider_meat|kaleidoscopecookery:raw_cow_offal|kaleidoscopecookery:raw_cut_small_meats|kaleidoscopecookery:raw_lamb_chops|kaleidoscopecookery:raw_pork_belly|kaleidoscopecookery:sashimi|minecraft:beef|minecraft:chicken|minecraft:cod|minecraft:mutton|minecraft:porkchop|minecraft:salmon|minecraft:tropical_fish'
+      - '#c:raw_meats|kaleidoscope_nether:ham|kaleidoscope_nether:ham_slice|kaleidoscope_nether:raw_piglin_meat|kaleidoscope_nether:raw_strider_meat|kaleidoscopecookery:raw_cow_offal|kaleidoscopecookery:raw_cut_small_meats|kaleidoscopecookery:raw_lamb_chops|kaleidoscopecookery:raw_pork_belly|kaleidoscopecookery:sashimi|minecraft:beef|minecraft:chicken|minecraft:cod|minecraft:mutton|minecraft:porkchop|minecraft:salmon|minecraft:tropical_fish'
+      - '#c:raw_meats|kaleidoscope_nether:ham|kaleidoscope_nether:ham_slice|kaleidoscope_nether:raw_piglin_meat|kaleidoscope_nether:raw_strider_meat|kaleidoscopecookery:raw_cow_offal|kaleidoscopecookery:raw_cut_small_meats|kaleidoscopecookery:raw_lamb_chops|kaleidoscopecookery:raw_pork_belly|kaleidoscopecookery:sashimi|minecraft:beef|minecraft:chicken|minecraft:cod|minecraft:mutton|minecraft:porkchop|minecraft:salmon|minecraft:tropical_fish'
       - minecraft:beetroot|minecraft:carrot|minecraft:potato
       - kaleidoscopecookery:lettuce
       - kaleidoscope_nether:soul_pepper|kaleidoscopecookery:green_chili|kaleidoscopecookery:red_chili|minecraft:blaze_powder|minecraft:magma_cream
@@ -1073,7 +1075,7 @@ conditional_exact_foods:
     result: kaleidoscope_nether:spicy_pot_rice
     count: 1
     ingredients:
-      - '#c:raw_meats|kaleidoscope_grilling:beef_chunks|kaleidoscope_grilling:chicken_skin|kaleidoscope_grilling:chicken_wing|kaleidoscope_nether:ham|kaleidoscope_nether:ham_slice|kaleidoscope_nether:raw_piglin_meat|kaleidoscope_nether:raw_strider_meat|kaleidoscopecookery:raw_cow_offal|kaleidoscopecookery:raw_cut_small_meats|kaleidoscopecookery:raw_lamb_chops|kaleidoscopecookery:raw_pork_belly|kaleidoscopecookery:sashimi|minecraft:beef|minecraft:chicken|minecraft:cod|minecraft:mutton|minecraft:porkchop|minecraft:salmon|minecraft:tropical_fish'
+      - '#c:raw_meats|kaleidoscope_nether:ham|kaleidoscope_nether:ham_slice|kaleidoscope_nether:raw_piglin_meat|kaleidoscope_nether:raw_strider_meat|kaleidoscopecookery:raw_cow_offal|kaleidoscopecookery:raw_cut_small_meats|kaleidoscopecookery:raw_lamb_chops|kaleidoscopecookery:raw_pork_belly|kaleidoscopecookery:sashimi|minecraft:beef|minecraft:chicken|minecraft:cod|minecraft:mutton|minecraft:porkchop|minecraft:salmon|minecraft:tropical_fish'
       - minecraft:beetroot|minecraft:carrot|minecraft:potato
       - kaleidoscopecookery:lettuce
       - kaleidoscope_nether:soul_pepper|kaleidoscopecookery:green_chili|kaleidoscopecookery:red_chili|minecraft:blaze_powder|minecraft:magma_cream
@@ -1087,9 +1089,9 @@ conditional_exact_foods:
     result: kaleidoscope_nether:star_stew_meat
     count: 1
     ingredients:
-      - '#c:foods/raw_beef|kaleidoscope_grilling:beef_chunks|kaleidoscopecookery:raw_cow_offal|minecraft:beef'
-      - '#c:foods/raw_beef|kaleidoscope_grilling:beef_chunks|kaleidoscopecookery:raw_cow_offal|minecraft:beef'
-      - '#c:foods/raw_beef|kaleidoscope_grilling:beef_chunks|kaleidoscopecookery:raw_cow_offal|minecraft:beef'
+      - '#c:foods/raw_beef|kaleidoscopecookery:raw_cow_offal|minecraft:beef'
+      - '#c:foods/raw_beef|kaleidoscopecookery:raw_cow_offal|minecraft:beef'
+      - '#c:foods/raw_beef|kaleidoscopecookery:raw_cow_offal|minecraft:beef'
       - kaleidoscope_nether:soul_pepper|kaleidoscopecookery:green_chili|kaleidoscopecookery:red_chili
       - kaleidoscope_nether:soul_pepper|kaleidoscopecookery:green_chili|kaleidoscopecookery:red_chili
       - kaleidoscope_nether:soul_pepper|kaleidoscopecookery:green_chili|kaleidoscopecookery:red_chili
@@ -1107,8 +1109,8 @@ conditional_exact_foods:
       - minecraft:cod
       - minecraft:kelp
       - kaleidoscopecookery:green_chili|kaleidoscopecookery:red_chili
-      - '#c:vegetables|kaleidoscope_grilling:houttuynia|kaleidoscope_grilling:onion|kaleidoscope_grilling:sweet_potato|kaleidoscope_nether:soul_pepper|kaleidoscopecookery:green_chili|kaleidoscopecookery:lettuce|kaleidoscopecookery:red_chili|kaleidoscopecookery:tomato|minecraft:carrot|minecraft:potato'
-      - '#c:vegetables|kaleidoscope_grilling:houttuynia|kaleidoscope_grilling:onion|kaleidoscope_grilling:sweet_potato|kaleidoscope_nether:soul_pepper|kaleidoscopecookery:green_chili|kaleidoscopecookery:lettuce|kaleidoscopecookery:red_chili|kaleidoscopecookery:tomato|minecraft:carrot|minecraft:potato'
+      - '#c:vegetables|kaleidoscope_nether:soul_pepper|kaleidoscopecookery:green_chili|kaleidoscopecookery:lettuce|kaleidoscopecookery:red_chili|kaleidoscopecookery:tomato|minecraft:carrot|minecraft:potato'
+      - '#c:vegetables|kaleidoscope_nether:soul_pepper|kaleidoscopecookery:green_chili|kaleidoscopecookery:lettuce|kaleidoscopecookery:red_chili|kaleidoscopecookery:tomato|minecraft:carrot|minecraft:potato'
     carrier: minecraft:bowl
     cooking_time: 300
     liquid:

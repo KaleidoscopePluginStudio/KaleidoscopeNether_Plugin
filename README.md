@@ -5,6 +5,7 @@
 <p align="center">
   <a href="https://github.com/KaleidoscopePluginStudio/KaleidoscopeNether_Plugin/actions/workflows/ci-release.yml"><img src="https://github.com/KaleidoscopePluginStudio/KaleidoscopeNether_Plugin/actions/workflows/ci-release.yml/badge.svg" alt="CI" /></a>
   <a href="https://github.com/KaleidoscopePluginStudio/KaleidoscopeNether_Plugin/releases"><img src="https://img.shields.io/github/v/release/KaleidoscopePluginStudio/KaleidoscopeNether_Plugin?logo=github&label=Release&color=1bd96a" alt="Release" /></a>
+  <a href="https://github.com/KaleidoscopePluginStudio/KaleidoscopeNether_Plugin/releases"><img src="https://img.shields.io/github/downloads/KaleidoscopePluginStudio/KaleidoscopeNether_Plugin/total?logo=github&label=Downloads&color=6366f1" alt="Downloads" /></a>
   <a href="https://bstats.org/plugin/bukkit/KaleidoscopeNetherPlugin/36052"><img src="https://img.shields.io/bstats/servers/36052?label=bStats%20Servers&color=3b82f6" alt="bStats Servers" /></a>
   <a href="https://bstats.org/plugin/bukkit/KaleidoscopeNetherPlugin/36052"><img src="https://img.shields.io/bstats/players/36052?label=bStats%20Players&color=10b981" alt="bStats Players" /></a>
   <img src="https://img.shields.io/badge/Paper%20%2F%20Folia-1.21.1%E2%80%9326.3-orange" alt="Paper & Folia 1.21.1-26.3" />
