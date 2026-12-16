@@ -1,5 +1,7 @@
 package ict.minesunshineone.nether.item;
 
+import net.kaleidoscope.lib.recipe.CraftingPolicy;
+
 import ict.minesunshineone.nether.plugin.KaleidoscopeNetherPlugin;
 import net.kaleidoscope.lib.item.Items;
 import net.kaleidoscope.lib.recipe.SourceRules;
@@ -29,23 +31,30 @@ public final class StarDustListener implements Listener {
         if (cursorDust == slotId.equals("kaleidoscope_nether:star_dust")) return;
         ItemStack dust = (cursorDust ? cursor : slot).clone(), target = (cursorDust ? slot : cursor).clone();
         ItemStack replacement = null, extra = null;
-        var upgrade = plugin.stars().find(cursorDust ? slotId : cursorId);
+        String targetId = cursorDust ? slotId : cursorId;
+        var settings = plugin.parameters();
+        var upgrade = plugin.stars().find(targetId);
+        // A blocked conversion still owns this input. Never repurpose the click as a durability repair.
         if (upgrade != null) {
+            if (!CraftingPolicy.allowed(upgrade.recipeId(), upgrade.result())) { event.setCancelled(true); return; }
             ItemStack result = Items.create(upgrade.result(), upgrade.count());
             if (result == null || result.getAmount() > result.getMaxStackSize()) { event.setCancelled(true); return; }
             target.subtract(1);
             if (target.isEmpty()) replacement = result;
             else { replacement = target; extra = result; }
-        } else if (plugin.getConfig().getBoolean("star-dust.repair-enabled", true) && target.getItemMeta() instanceof Damageable damage && damage.hasDamage()) {
+        } else if (settings.repairEnabled() && target.getItemMeta() instanceof Damageable damage && damage.hasDamage()) {
+            if (!CraftingPolicy.allowedResult(targetId)) { event.setCancelled(true); return; }
             int maximum = ItemStackUtils.wrap(target).maxDamage();
             if (maximum <= 0) return;
-            int percentage = plugin.getConfig().getInt("star-dust.repair-percentage", 25), flat = plugin.getConfig().getInt("star-dust.repair-flat", 150);
+            int percentage = settings.repairPercentage(), flat = settings.repairFlat();
             try { damage.setDamage(SourceRules.repairedDamage(maximum, damage.getDamage(), percentage, flat)); }
             catch (IllegalArgumentException invalid) { event.setCancelled(true); player.sendMessage("星尘修复配置无效，未消耗物品"); return; }
             target.setItemMeta(damage); replacement = target;
         }
         if (replacement == null) return;
-        event.setCancelled(true); dust.subtract(1);
+        event.setCancelled(true);
+        if (!CraftingPolicy.allowed(upgrade == null ? null : upgrade.recipeId(), Items.id(extra == null ? replacement : extra))) return;
+        dust.subtract(1);
         event.setCurrentItem(cursorDust ? replacement : dust);
         event.getView().setCursor(cursorDust ? dust : replacement);
         if (extra != null) player.getInventory().addItem(extra).values().forEach(left -> player.getWorld().dropItem(player.getLocation(), left));

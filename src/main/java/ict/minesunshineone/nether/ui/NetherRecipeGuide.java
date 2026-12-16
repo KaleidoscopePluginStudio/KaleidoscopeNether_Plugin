@@ -4,6 +4,7 @@ import ict.minesunshineone.nether.recipe.BootUpgradeRecipes;
 import ict.minesunshineone.nether.recipe.StarDustRecipes;
 import net.kaleidoscope.lib.item.Items;
 import net.kaleidoscope.lib.recipe.CraftEngineRecipeEntries;
+import net.kaleidoscope.lib.recipe.CraftingPolicy;
 import net.kaleidoscope.lib.recipe.RecipeEntry;
 import net.kaleidoscope.lib.recipe.RecipeGuide;
 import net.kaleidoscope.lib.recipe.RecipeHub;
@@ -88,6 +89,7 @@ public final class NetherRecipeGuide {
     public static List<RecipeGuide.Entry> entries(StarDustRecipes recipes) {
         List<RecipeGuide.Entry> views = new ArrayList<>();
         recipes.recipes().forEach((id, recipe) -> {
+            if (!CraftingPolicy.allowed(id.asString(), recipe.result())) return;
             Set<String> inputs = recipe.inputs().stream()
                     .filter(key -> Items.create(key, 1) != null)
                     .collect(Collectors.toSet());
@@ -118,6 +120,7 @@ public final class NetherRecipeGuide {
         }
         List<RecipeEntry> list = new ArrayList<>();
         stars.recipes().forEach((id, recipe) -> {
+            if (!CraftingPolicy.allowed(id.asString(), recipe.result())) return;
             List<String> inputs = recipe.inputs().stream()
                     .filter(key -> Items.create(key, 1) != null)
                     .sorted()
@@ -145,12 +148,15 @@ public final class NetherRecipeGuide {
         }
         List<RecipeEntry> list = new ArrayList<>();
         bootUpgrades.recipes().forEach((ingredientId, upgrade) -> {
+            if (!CraftingPolicy.allowed(upgrade.recipeId(), null)) return;
+            List<String> allowedBoots = VANILLA_BOOTS.stream().filter(CraftingPolicy::allowedResult).toList();
+            if (allowedBoots.isEmpty()) return;
             String enchantKey = upgrade.enchantment().getKey().toString();
             String enchantLabel = "kaleidoscope_nether:lava_walker".equals(enchantKey)
                     ? "熔岩行者 " + CraftEngineRecipeEntries.roman(upgrade.level())
                     : enchantKey + " " + CraftEngineRecipeEntries.roman(upgrade.level());
             RecipeEntry.InputSlot bootsSlot = new RecipeEntry.InputSlot(
-                    VANILLA_BOOTS,
+                    allowedBoots,
                     1,
                     false,
                     "任意靴子（未含冲突附魔）",
@@ -163,8 +169,8 @@ public final class NetherRecipeGuide {
                     null,
                     List.of("放在铁砧右槽", "每次消耗 " + upgrade.materials() + " 个")
             );
-            list.add(RecipeEntry.builder(NAMESPACE + ":boot_anvil/" + CraftEngineRecipeEntries.stripNamespace(ingredientId), VANILLA_BOOTS.get(0), 1)
-                    .resultChoices(VANILLA_BOOTS)
+            list.add(RecipeEntry.builder(NAMESPACE + ":boot_anvil/" + CraftEngineRecipeEntries.stripNamespace(ingredientId), allowedBoots.getFirst(), 1)
+                    .resultChoices(allowedBoots)
                     .resultGlint(true)
                     .resultName("附魔靴子（" + enchantLabel + "）")
                     .resultLore("保留原靴子材质、现有不冲突附魔与重命名", "附魔效果：" + enchantLabel)

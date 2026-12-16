@@ -1,3 +1,18 @@
+# 本目录的 items.yml、effects.yml、recipes.yml 分别控制单件物品、食用效果和配方。
+# 首次加载 CE 后自动生成，升级只追加新 ID。修改这三份文件后执行 /ce reload all。
+# 玩法开关：旧配置缺项默认开启。除标明需重启的项目外，修改后执行 /ce reload all。
+features:
+  # 佩戴恶魂吊坠时阻止恶魂锁定玩家，不移除已有装备。
+  ghast-pendant-protection: true
+  # 下界食物效果表与灵魂辣椒食用伤害；不改独立药水和原版物品组件。
+  food-effects: true
+  # 农夫套装对特殊植物中毒的防护。
+  farmer-suit-protection: true
+  # 向堡垒遗迹的疣猪兽棚和藏宝箱追加下界战利品。
+  chest-loot: true
+  # 新区域生成下界特色植物，不删除已有作物。
+  special-plant-worldgen: true
+
 star-dust:
   repair-enabled: true
   repair-percentage: 25
@@ -19,3 +34,9 @@ metrics:
 update-checker:
   enabled: true
   notify-op: true
+
+# 玩法参数（时间均按对应键名标注的单位）
+soul-pepper:
+  damage: 4.0
+lava-roasted-chicken:
+  fire-seconds: 29

@@ -3,6 +3,9 @@ loot-sources:
     type: container
     overwrite: none
     conditions:
+      - type: kaleidoscope_nether:feature_enabled
+        key: chest-loot
+        default: true
       - type: kaleidoscope_nether:source_loot
         kind: active
     loot:
@@ -78,6 +81,9 @@ loot-sources:
     type: container
     overwrite: none
     conditions:
+      - type: kaleidoscope_nether:feature_enabled
+        key: chest-loot
+        default: true
       - type: kaleidoscope_nether:source_loot
         kind: active
     loot:
