@@ -1,5 +1,7 @@
 package ict.minesunshineone.nether.item;
 
+import net.kaleidoscope.lib.recipe.ItemPolicy;
+
 import net.kaleidoscope.lib.scheduler.SafeScheduler;
 import ict.minesunshineone.nether.NetherPlatform;
 import ict.minesunshineone.nether.plugin.KaleidoscopeNetherPlugin;
@@ -30,26 +32,16 @@ import java.util.logging.Level;
 public final class NetherFoodListener extends ItemBehavior implements Listener {
     public static final String STEAK = "kaleidoscope_nether:everlasting_flame_steak";
 
-    private record Settings(boolean enabled, int cooldown) {
-    }
-
     private final KaleidoscopeNetherPlugin plugin;
     private final NetherPlatform platform;
-    private volatile Settings settings;
 
     public NetherFoodListener(KaleidoscopeNetherPlugin plugin, NetherPlatform platform) {
         this.plugin = plugin;
         this.platform = platform;
-        reload();
     }
 
     public void reload() {
-        boolean enabled = this.plugin.getConfig().getBoolean("everlasting-flame-steak.enabled", true);
-        int cooldown = this.plugin.getConfig().getInt("everlasting-flame-steak.cooldown", 300);
-        if (cooldown < 0 || cooldown > 1200) {
-            throw new IllegalArgumentException("不灭牛排冷却应为0..1200 tick；保留上一份可用设置");
-        }
-        this.settings = new Settings(enabled, cooldown);
+        this.plugin.reloadFoodParameters();
     }
 
     @Override
@@ -61,7 +53,7 @@ public final class NetherFoodListener extends ItemBehavior implements Listener {
         }
         Player actor = (Player) player.platformPlayer();
         ItemStack stack = (ItemStack) player.getItemInHand(hand).platformItem();
-        return !this.settings.enabled() || this.platform.hasItemCooldown(actor, stack)
+        return !ItemPolicy.consumable(STEAK) || !this.plugin.parameters().steakEnabled() || this.platform.hasItemCooldown(actor, stack)
                 ? InteractionResult.FAIL
                 : InteractionResult.PASS;
     }
@@ -72,7 +64,7 @@ public final class NetherFoodListener extends ItemBehavior implements Listener {
         if (!Items.id(item).equals(STEAK)) {
             return;
         }
-        if (!this.settings.enabled() || this.platform.hasItemCooldown(event.getPlayer(), item)) {
+        if (!this.plugin.parameters().steakEnabled() || this.platform.hasItemCooldown(event.getPlayer(), item)) {
             event.setCancelled(true);
             return;
         }
@@ -87,10 +79,14 @@ public final class NetherFoodListener extends ItemBehavior implements Listener {
         }
         String id = Items.id(food);
         if (STEAK.equals(id)) {
-            this.platform.setItemCooldown(player, food, this.settings.cooldown());
+            this.platform.setItemCooldown(player, food, this.plugin.parameters().steakCooldown());
+        } else if (!ItemPolicy.special(id) || !plugin.features().enabled("food-effects") || !net.kaleidoscope.lib.recipe.GameplaySettings.foodEnabled(id)) {
+            // Cooldown settlement above is not a food buff and must never be skipped.
+            return;
         } else if ("kaleidoscope_nether:lava_roasted_chicken".equals(id)) {
             player.getWorld().playSound(player.getLocation(), "kaleidoscope_nether:lava_roasted_chicken_eat", SoundCategory.PLAYERS, 1, 1);
-            this.platform.igniteForSeconds(player, 29f);
+            float seconds = (float) this.plugin.parameters().fireSeconds();
+            if (seconds > 0) this.platform.igniteForSeconds(player, seconds);
         } else if ("kaleidoscope_nether:soul_return_rice".equals(id) || "kaleidoscope_nether:forgetfulness_soup".equals(id)) {
             teleportToFoodTarget(player, id);
         }

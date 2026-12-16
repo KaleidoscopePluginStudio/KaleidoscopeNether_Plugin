@@ -1,5 +1,7 @@
 package ict.minesunshineone.nether.item;
 
+import net.kaleidoscope.lib.recipe.CraftingPolicy;
+
 import ict.minesunshineone.nether.recipe.BootUpgradeRecipes;
 import net.kaleidoscope.lib.item.Items;
 import net.kyori.adventure.text.Component;
@@ -10,6 +12,8 @@ import org.bukkit.enchantments.Enchantment;
 import org.bukkit.entity.Player;
 import org.bukkit.event.*;
 import org.bukkit.event.inventory.PrepareAnvilEvent;
+import org.bukkit.event.inventory.InventoryClickEvent;
+import org.bukkit.inventory.AnvilInventory;
 
 public final class BootAnvilListener implements Listener {
     private final BootUpgradeRecipes recipes;
@@ -19,7 +23,13 @@ public final class BootAnvilListener implements Listener {
         if(!(event.getView().getPlayer() instanceof Player player)||!Bukkit.isOwnedByCurrentRegion(player))return;
         var left=event.getInventory().getItem(0);var right=event.getInventory().getItem(1);
         if(left==null||left.isEmpty()||!left.getType().name().endsWith("_BOOTS"))return;
-        var recipe=recipes.find(Items.id(right));if(recipe==null||right.getAmount()<recipe.materials()||left.getEnchantmentLevel(recipe.enchantment())>0)return;
+        var recipe = recipes.find(Items.id(right));
+        if (recipe == null) return;
+        if (!CraftingPolicy.allowed(recipe.recipeId(), Items.id(left))) {
+            event.setResult(null);
+            return;
+        }
+        if (right.getAmount() < recipe.materials() || left.getEnchantmentLevel(recipe.enchantment()) > 0) return;
         for (Enchantment existing : left.getEnchantments().keySet()) {
             if (existing.conflictsWith(recipe.enchantment())) {
                 return;
@@ -36,6 +46,18 @@ public final class BootAnvilListener implements Listener {
             }
         }
         output.setItemMeta(meta);
+        if (!CraftingPolicy.allowed(recipe.recipeId(), Items.id(output))) { event.setResult(null); return; }
         event.getView().setRepairItemCountCost(recipe.materials());event.getView().setRepairCost(recipe.experience());event.setResult(output);
+    }
+
+    // A preview created before policy reload must not charge experience or consume the shell.
+    @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
+    public void take(InventoryClickEvent event) {
+        if (event.getRawSlot() != 2 || !(event.getInventory() instanceof AnvilInventory anvil)) return;
+        var left = anvil.getItem(0);
+        if (left == null || !left.getType().name().endsWith("_BOOTS")) return;
+        var recipe = recipes.find(Items.id(anvil.getItem(1)));
+        if (recipe != null && (!CraftingPolicy.allowed(recipe.recipeId(), Items.id(left))
+                || !CraftingPolicy.allowedResult(Items.id(event.getCurrentItem())))) event.setCancelled(true);
     }
 }

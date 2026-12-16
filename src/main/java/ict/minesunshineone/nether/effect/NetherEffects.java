@@ -62,6 +62,7 @@ public final class NetherEffects extends LivingEffects implements AutoCloseable 
             "movement_efficiency", "generic.movement_efficiency");
 
     private final NetherPlatform platform;
+    private final java.util.function.BooleanSupplier farmerProtection;
     private final TropicalProjection tropicalProjection;
     private final Set<UUID> crimsonUsers = ConcurrentHashMap.newKeySet();
     private final Set<UUID> striderUsers = ConcurrentHashMap.newKeySet();
@@ -71,6 +72,7 @@ public final class NetherEffects extends LivingEffects implements AutoCloseable 
     public NetherEffects(KaleidoscopeNetherPlugin plugin, NetherPlatform platform) {
         super(plugin, plugin.namespace());
         this.platform = platform;
+        this.farmerProtection = plugin.features().bind("farmer-suit-protection");
         this.tropicalProjection = new TropicalProjection(plugin, platform);
     }
 
@@ -91,7 +93,7 @@ public final class NetherEffects extends LivingEffects implements AutoCloseable 
             return;
         }
         PlayerInventory inventory = actor.getInventory();
-        if (Items.id(inventory.getBoots()).equals("kaleidoscopecookery:farmer_boots")
+        if (farmerProtection.getAsBoolean() && Items.id(inventory.getBoots()).equals("kaleidoscopecookery:farmer_boots")
                 && Items.id(inventory.getLeggings()).equals("kaleidoscopecookery:farmer_leggings")
                 && Items.id(inventory.getChestplate()).equals("kaleidoscopecookery:farmer_chest_plate")) {
             return;

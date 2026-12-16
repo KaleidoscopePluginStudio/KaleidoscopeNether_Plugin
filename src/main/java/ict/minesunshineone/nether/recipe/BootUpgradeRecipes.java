@@ -12,8 +12,12 @@ import java.nio.file.Path;
 import java.util.*;
 
 /** CE owns recipe data; the native anvil owns slots, experience, material payment and cancellation. */
-public final class BootUpgradeRecipes extends RetainingSectionParser {
-    public record Upgrade(Enchantment enchantment,int level,int experience,int materials){}
+public final class BootUpgradeRecipes extends RetainingSectionParser implements net.kaleidoscope.lib.recipe.GameplayCatalog.Recipes {
+    public record Upgrade(Enchantment enchantment, int level, int experience, int materials, String recipeId) {
+        public Upgrade(Enchantment enchantment, int level, int experience, int materials) {
+            this(enchantment, level, experience, materials, null);
+        }
+    }
     private final Map<String,Upgrade> pending=new LinkedHashMap<>();private volatile Map<String,Upgrade> recipes=Map.of();
     private final LoadingStage stage=new LoadingStage("nether boot anvil upgrades");
     @Override public Key type(){return Key.of("kaleidoscope_nether:boot_anvil_upgrades");}
@@ -32,7 +36,7 @@ public final class BootUpgradeRecipes extends RetainingSectionParser {
         }
         int level=section.getInt("level",1),experience=section.getInt("experience_cost",1),materials=section.getInt("material_cost",1);
         if(level<1||level>enchant.getMaxLevel()||experience<1||experience>39||materials<1||materials>64)throw new IllegalArgumentException("Invalid boot anvil upgrade");
-        if(pending.putIfAbsent(ingredient.asString(),new Upgrade(enchant,level,experience,materials))!=null)throw new IllegalArgumentException("Overlapping boot-upgrade ingredient");
+        if(pending.putIfAbsent(ingredient.asString(),new Upgrade(enchant,level,experience,materials,id.asString()))!=null)throw new IllegalArgumentException("Overlapping boot-upgrade ingredient");
     }
     @Override public void postProcess(){if(!loadFailed())recipes=Collections.unmodifiableMap(new LinkedHashMap<>(pending));}
     public Upgrade find(String ingredient){return recipes.get(ingredient);}

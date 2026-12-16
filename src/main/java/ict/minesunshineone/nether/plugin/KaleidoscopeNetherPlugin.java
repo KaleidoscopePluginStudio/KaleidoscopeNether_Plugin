@@ -1,5 +1,9 @@
 package ict.minesunshineone.nether.plugin;
 
+import net.kaleidoscope.lib.recipe.ItemPolicy;
+
+import net.kaleidoscope.lib.recipe.GameplaySettings;
+
 import com.google.gson.JsonObject;
 import ict.minesunshineone.nether.NetherPlatform;
 import ict.minesunshineone.nether.block.SoulCropSickleListener;
@@ -50,6 +54,10 @@ import java.util.Map;
 import java.util.Set;
 
 public final class KaleidoscopeNetherPlugin extends AddonPlugin {
+    private volatile NetherParameters parameters = NetherParameters.DEFAULTS;
+
+    public NetherParameters parameters() { return parameters; }
+
     private NetherPlatform platform;
     private StarDustRecipes stars;
     private BootUpgradeRecipes bootUpgrades;
@@ -104,7 +112,7 @@ public final class KaleidoscopeNetherPlugin extends AddonPlugin {
 
     @Override
     protected int requiredLibApiLevel() {
-        return 8;
+        return 10;
     }
 
     @Override
@@ -133,9 +141,11 @@ public final class KaleidoscopeNetherPlugin extends AddonPlugin {
     @Override
     public void reloadConfig() {
         super.reloadConfig();
-        if (this.foods != null) {
-            this.foods.reload();
-        }
+        reloadFoodParameters();
+    }
+
+    public void reloadFoodParameters() {
+        parameters = parameters.reload(getConfig(), getLogger());
     }
 
     private AutoCloseable blowgunScope(Object rawStack) {
@@ -210,7 +220,7 @@ public final class KaleidoscopeNetherPlugin extends AddonPlugin {
                 new Profile("kaleidoscope_nether:poisonous_fruit", "UNDERGROUND_DECORATION", 0),
                 new Profile("kaleidoscope_nether:twisting_cave_vines", "VEGETAL_DECORATION", 0),
                 new Profile("kaleidoscope_nether:weeping_cave_vines", "VEGETAL_DECORATION", 1)
-        )));
+        ), features().bind("special-plant-worldgen")));
         getServer().getPluginManager().registerEvents(plantDecoration, this);
 
         for (NetherVineBehavior.Profile profile : List.of(NetherVineBehavior.TWISTING, NetherVineBehavior.WEEPING)) {
@@ -278,11 +288,13 @@ public final class KaleidoscopeNetherPlugin extends AddonPlugin {
     private void registerRecipesAndFoods() {
         // Soul pepper burn merged into unified ConsumptionService (eliminates SoulPepperHook ByteBuddy transformer).
         ConsumptionService.instance().registerBefore(this, (actor, food) -> {
-            if (Items.id(food).equals(SoulCropBehavior.PEPPER)
+            if (features().enabled("food-effects") && Items.id(food).equals(SoulCropBehavior.PEPPER)
+                    && ItemPolicy.special(SoulCropBehavior.PEPPER) && GameplaySettings.foodEnabled(SoulCropBehavior.PEPPER)
                     && Bukkit.isOwnedByCurrentRegion(actor)
                     && actor.isValid()
                     && !actor.isDead()) {
-                actor.damage(4.0, DamageSource.builder(DamageType.MAGIC).build());
+                double damage = parameters.pepperDamage();
+                if (damage > 0) actor.damage(damage, DamageSource.builder(DamageType.MAGIC).build());
             }
         });
         registerSourceFoods(new SourceFoodEffectProfiles(this), (actor, food) -> {

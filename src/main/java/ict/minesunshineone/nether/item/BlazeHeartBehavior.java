@@ -1,5 +1,7 @@
 package ict.minesunshineone.nether.item;
 
+import net.kaleidoscope.lib.recipe.ItemPolicy;
+
 import com.destroystokyo.paper.event.entity.EntityAddToWorldEvent;
 import com.destroystokyo.paper.event.entity.EntityRemoveFromWorldEvent;
 import ict.minesunshineone.nether.NetherPlatform;
@@ -129,7 +131,7 @@ public final class BlazeHeartBehavior extends ItemBehavior implements Listener, 
         EquipmentSlot slot = hand == InteractionHand.MAIN_HAND ? EquipmentSlot.HAND : EquipmentSlot.OFF_HAND;
         ItemStack held = actor.getInventory().getItem(slot).clone();
         Location before = actor.getLocation();
-        if (!Items.id(held).equals(ID) || !ready(actor, before, slot, held)) {
+        if (!ItemPolicy.special(ID) || !Items.id(held).equals(ID) || !ready(actor, before, slot, held)) {
             return InteractionResult.FAIL;
         }
         Location spawn = actor.getEyeLocation().subtract(0, 0.1, 0);
