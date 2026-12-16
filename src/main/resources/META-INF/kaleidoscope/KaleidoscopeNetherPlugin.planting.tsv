@@ -1,0 +1,5 @@
+# block	name	produce	seed	reset-limit-exclusive	[additional block]
+soul_pepper	灵魂辣椒	soul_pepper	kaleidoscopecookery:chili_seed	7
+poisonous_fruit	毒果	poisonous_fruit	-	7
+twisting_cave_vines	诡异果藤	warped_fruit	-	0	twisting_cave_vines_plant
+weeping_cave_vines	绯红果藤	crimson_fruit	-	0	weeping_cave_vines_plant

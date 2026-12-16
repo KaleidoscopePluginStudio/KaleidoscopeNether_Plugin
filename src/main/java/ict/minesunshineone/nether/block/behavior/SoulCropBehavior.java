@@ -1,9 +1,10 @@
 package ict.minesunshineone.nether.block.behavior;
 
+import net.kaleidoscope.lib.recipe.CropLoot;
+import net.kaleidoscope.lib.recipe.CropSettings;
 import ict.minesunshineone.nether.plugin.KaleidoscopeNetherPlugin;
 import net.kaleidoscope.lib.compat.BlockGrowCompat;
 import net.kaleidoscope.lib.compat.GameRuleCompat;
-import net.kaleidoscope.lib.item.Items;
 import net.momirealms.craftengine.bukkit.api.*;
 import net.momirealms.craftengine.bukkit.block.behavior.*;
 import net.momirealms.craftengine.bukkit.plugin.BukkitCraftEngine;
@@ -14,8 +15,6 @@ import net.momirealms.craftengine.core.block.property.IntegerProperty;
 import net.momirealms.craftengine.core.entity.player.InteractionHand;
 import net.momirealms.craftengine.core.entity.player.InteractionResult;
 import net.momirealms.craftengine.core.plugin.config.ConfigSection;
-import net.momirealms.craftengine.core.plugin.context.ContextHolder;
-import net.momirealms.craftengine.core.plugin.context.parameter.DirectContextParameters;
 import net.momirealms.craftengine.core.world.*;
 import net.momirealms.craftengine.core.world.context.*;
 import net.momirealms.craftengine.libraries.antigrieflib.Flag;
@@ -28,13 +27,12 @@ import org.bukkit.entity.Player;
 import org.bukkit.inventory.*;
 import org.bukkit.event.player.PlayerHarvestBlockEvent;
 import java.util.*;
-import java.util.concurrent.ThreadLocalRandom;
 
 /** Soul-soil crop: native random ticks, no light/soil-bonus calculation or idle task. */
 public final class SoulCropBehavior extends BukkitBlockBehavior implements RandomTickBlock,BonemealableBlock {
     public static final String POISON="kaleidoscope_nether:poisonous_fruit",PEPPER="kaleidoscope_nether:soul_pepper",SEED="kaleidoscopecookery:chili_seed";
     private final IntegerProperty age;private final CropBlockBehavior bonemeal;private final KaleidoscopeNetherPlugin plugin;private final boolean poisonous;
-    public SoulCropBehavior(BlockDefinition block,ConfigSection config,KaleidoscopeNetherPlugin plugin){super(block);this.plugin=plugin;poisonous=block.id().asString().equals(POISON);age=(IntegerProperty)block.getProperty("age");bonemeal=CropBlockBehavior.FACTORY.create(block,config);}
+    public SoulCropBehavior(BlockDefinition block,ConfigSection config,KaleidoscopeNetherPlugin plugin){super(block);this.plugin=plugin;poisonous=block.id().asString().equals(POISON);age=(IntegerProperty)block.getProperty("age");bonemeal=CropBlockBehavior.FACTORY.create(block,CropSettings.of(block).growthSection(config));}
     public static SoulCropBehavior from(ImmutableBlockState state){return state==null?null:state.behavior().getFirst(SoulCropBehavior.class);}
     @Override public ImmutableBlockState updateStateForPlacement(BlockPlaceContext context,ImmutableBlockState state){return state.with(age,0);}
     @Override public boolean canRandomlyTick(ImmutableBlockState state){return state.get(age)<7;}
@@ -42,7 +40,7 @@ public final class SoulCropBehavior extends BukkitBlockBehavior implements Rando
         var pos=LocationUtils.fromBlockPos(args[2]);var world=LevelProxy.INSTANCE.getWorld(args[1]);
         if(!world.isChunkLoaded(pos.x()>>4,pos.z()>>4)||!Bukkit.isOwnedByCurrentRegion(world,pos.x()>>4,pos.z()>>4))return;
         var state=BlockStateUtils.getNullableCustomBlockState(args[0]);if(from(state)!=this||state.get(age)>=7)return;
-        if(ThreadLocalRandom.current().nextInt(10)==0)BlockGrowCompat.handleBlockGrowEvent(args[1],args[2],state.with(age,state.get(age)+1).customBlockState().minecraftState(),UpdateFlags.UPDATE_CLIENTS);
+        if(CropSettings.of(state).grows(10))BlockGrowCompat.handleBlockGrowEvent(args[1],args[2],state.with(age,state.get(age)+1).customBlockState().minecraftState(),UpdateFlags.UPDATE_CLIENTS);
     }
     @Override public boolean isValidBonemealTarget(Object block,Object[] args){return bonemeal.isValidBonemealTarget(block,args);}
     @Override public boolean isBonemealSuccess(Object block,Object[] args){return true;}
@@ -62,7 +60,7 @@ public final class SoulCropBehavior extends BukkitBlockBehavior implements Rando
         if(context.getPlayer()==null)return InteractionResult.PASS;
         var actor=(Player)context.getPlayer().platformPlayer();var pos=context.getClickedPos();var at=new Location((World)context.getLevel().platformWorld(),pos.x(),pos.y(),pos.z());
         if(!Bukkit.isOwnedByCurrentRegion(actor)||!Bukkit.isOwnedByCurrentRegion(at))return InteractionResult.FAIL;
-        if(Items.id(actor.getInventory().getItemInMainHand()).equals("kaleidoscopecookery:sickle")||Items.id(actor.getInventory().getItemInOffHand()).equals("kaleidoscopecookery:sickle"))return InteractionResult.PASS;
+        if(CropLoot.isRangeTool(context.getItem()) || state.get(age)==7 && !CropSettings.of(state).hand())return InteractionResult.PASS;
         if(state.get(age)==7)return harvest(context,false)?InteractionResult.SUCCESS_AND_CANCEL:InteractionResult.FAIL;
         return bonemeal.useOnBlock(context,state);
     }
@@ -79,11 +77,12 @@ public final class SoulCropBehavior extends BukkitBlockBehavior implements Rando
         if(!unchanged(actor,before,at,state)||!BukkitCraftEngine.instance().antiGriefProvider().test(actor,Flag.BREAK,at)||!unchanged(actor,before,at,state)
             ||!BukkitCraftEngine.instance().antiGriefProvider().test(actor,Flag.INTERACT,at)||!unchanged(actor,before,at,state))return false;
         var world=BukkitAdaptor.adapt(at.getWorld());var player=BukkitAdaptor.adapt(actor);var center=new WorldPosition(world,at.getX()+.5,at.getY()+.5,at.getZ()+.5);
-        var loot=state.getDrops(ContextHolder.builder().withParameter(DirectContextParameters.POSITION,center).withParameter(DirectContextParameters.CUSTOM_BLOCK_STATE,state).withOptionalParameter(DirectContextParameters.PLAYER,player).build(),world,player);
-        var drops=new ArrayList<ItemStack>();for(var item:loot)if(poisonous||sickle||!item.id().asString().equals(SEED))drops.add(ItemStackUtils.getBukkitStack(item).clone());
+        var rule = CropSettings.of(state);
+        if (!rule.allow(sickle)) return false;
+        var drops = CropLoot.stacks(CropLoot.roll(state, center, player, sickle, null, poisonous || sickle, 0));
         var event=new PlayerHarvestBlockEvent(actor,at.getBlock(),hand,drops);
         if(!event.callEvent()||!unchanged(actor,before,at,state))return false;
-        if(!CraftEngineBlocks.place(at,state.with(age,sickle?0:5),false))return false;
+        if(!CraftEngineBlocks.place(at,state.with(age,rule.reset(sickle,sickle?0:5,7)),false))return false;
         if(GameRuleCompat.blockDrops(at.getWorld()))for(var drop:event.getItemsHarvested())if(drop!=null&&!drop.isEmpty())at.getWorld().dropItemNaturally(at.clone().add(.5,.5,.5),drop);
         at.getWorld().playSound(at,Sound.BLOCK_CROP_BREAK,SoundCategory.BLOCKS,1,1);if(hand==EquipmentSlot.HAND)actor.swingMainHand();else actor.swingOffHand();return true;
     }
