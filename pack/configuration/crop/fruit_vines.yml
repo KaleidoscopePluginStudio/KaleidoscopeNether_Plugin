@@ -185,10 +185,14 @@ blocks:
           entries:
             - type: item
               item: kaleidoscope_nether:warped_fruit
+          functions:
+            - type: kaleidoscopecookery:crop_drops
         - rolls: 1
           entries:
             - type: item
               item: minecraft:twisting_vines
+          functions:
+            - type: kaleidoscopecookery:crop_drops
   kaleidoscope_nether:twisting_cave_vines_plant:
     settings:
       item: kaleidoscope_nether:warped_fruit
@@ -245,10 +249,14 @@ blocks:
           entries:
             - type: item
               item: kaleidoscope_nether:warped_fruit
+          functions:
+            - type: kaleidoscopecookery:crop_drops
         - rolls: 1
           entries:
             - type: item
               item: minecraft:twisting_vines
+          functions:
+            - type: kaleidoscopecookery:crop_drops
   kaleidoscope_nether:weeping_cave_vines:
     settings:
       item: kaleidoscope_nether:crimson_fruit
@@ -410,10 +418,14 @@ blocks:
           entries:
             - type: item
               item: kaleidoscope_nether:crimson_fruit
+          functions:
+            - type: kaleidoscopecookery:crop_drops
         - rolls: 1
           entries:
             - type: item
               item: minecraft:weeping_vines
+          functions:
+            - type: kaleidoscopecookery:crop_drops
   kaleidoscope_nether:weeping_cave_vines_plant:
     settings:
       item: kaleidoscope_nether:crimson_fruit
@@ -470,7 +482,11 @@ blocks:
           entries:
             - type: item
               item: kaleidoscope_nether:crimson_fruit
+          functions:
+            - type: kaleidoscopecookery:crop_drops
         - rolls: 1
           entries:
             - type: item
               item: minecraft:weeping_vines
+          functions:
+            - type: kaleidoscopecookery:crop_drops
