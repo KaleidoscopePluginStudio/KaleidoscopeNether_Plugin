@@ -4,7 +4,7 @@
 
 编辑 **`plugins/KaleidoscopeNetherPlugin/config.yml`**。表中点号表示 YAML 层级，例如 `features.food-effects` 是 `features:` 下的 `food-effects:`，不是带点号的键。布尔值写 `true` 或 `false`，不要加引号。20 tick 约为 1 秒。
 
-这份说明对应共享库 **API 12** 的 `26.12.19` 同版本更新。首次升级请停服备份，配套更换核心和所用附属，完整重启。旧版同名文件不保证包含种植配置。日常修改执行 `/ce reload all` 并等待工作流完成；表中注明重启的设置除外。只改本模块一般玩法参数也可用 `/kn reload`，它不能重新编译 CE 内容或厨房的全局规则。旧配置不会自动补齐所有新键；缺项可对照上方默认文件手动合并。
+这份说明对应共享库 **API 14** 的 `26.12.20` 同版本更新（本模块要求共享库 `API >= 14`）。首次升级请停服备份，配套更换核心和所用附属，完整重启。旧版同名文件不保证包含种植配置。日常修改执行 `/ce reload all` 并等待工作流完成；表中注明重启的设置除外。只改本模块一般玩法参数也可用 `/kn reload`，它不能重新编译 CE 内容或厨房的全局规则。旧配置不会自动补齐所有新键；缺项可对照上方默认文件手动合并。
 
 **只想调产量？** 请改厨房目录的 [crops.yml](#planting)，不是本模块的 CE 模型或配方文件。
 
@@ -47,7 +47,7 @@
 |---|---|---|---|
 | `metrics.enabled` | `true` | 布尔 | 是否在启用插件时启动 bStats 匿名统计。改后重启。 |
 | `update-checker.enabled` | `true` | 布尔 | 是否参加异步版本检查；厨房关闭时所有模块停止统一检查，不会自动下载或安装。改后重启。 |
-| `update-checker.notify-op` | `true` | 布尔 | 是否向有权限的管理员提示更新；同时受厨房通知开关约束。改后重启。 |
+| `update-checker.notify-op` | `true` | 布尔 | 是否向 OP 或拥有 `kaleidoscope.update.notify` 权限的玩家提示更新；同时受厨房通知开关约束。改后重启。 |
 
 ### `soul-pepper`
 
@@ -60,6 +60,27 @@
 | 字段路径 | 出厂值 | 类型或范围 | 作用与限制 |
 |---|---|---|---|
 | `lava-roasted-chicken.fire-seconds` | `29` | 数值 0～3600 秒 | 熔岩烤鸡相关着火时长，不是 tick。 |
+
+### `star-blessing`
+
+| 字段路径 | 出厂值 | 类型或范围 | 作用与限制 |
+|---|---|---|---|
+| `star-blessing.damage-multiplier` | `0.2` | 数值 0～1 | 星之祝福生效时保留的伤害比例（`0.2` 即保留 20%、减免 80%）。 |
+| `star-blessing.heal-interval-ticks` | `10` | 整数 1～72000 tick | 星之祝福周期回复间隔。 |
+| `star-blessing.heal-fraction` | `0.02` | 数值 0～1 | 每次按最大生命回复的比例（`0.02` 即 2%，`0` 关闭回血）。 |
+| `star-blessing.negative-immunity` | `true` | 布尔 | 是否持续清除并免疫有害状态（关闭不会补回已清除的状态）。 |
+| `star-blessing.knockback-immunity` | `true` | 布尔 | 是否免疫受击击退。 |
+
+## 命令与权限速查
+
+| 命令 / 权限节点 | 默认归属 | 说明 |
+|---|---|---|
+| `/kn status` | 所有玩家 / 控制台 | 查看本模块物品数、未找到提供者的效果列表与下界作物状态。 |
+| `/kn recipes [设备] [页码]` · `/knrecipe [设备]` | OP | 打开下界配方中心（需 `kaleidoscope_nether.recipe.browse` 或未显式拒绝时的 `kaleidoscopecookery.recipe.browse.all`）。 |
+| `/kn reload` · `/kn give <玩家> <物品ID> [数量]` | OP | 重载 `config.yml` 或发放本模块物品。 |
+| `kaleidoscope_nether.admin` | OP | 允许执行 `/kn reload`、`/kn give` 及查看缺失原料详情。 |
+| `kaleidoscope_nether.recipe.browse` | OP | 允许浏览本模块配方界面。 |
+| `kaleidoscope.update.notify` | OP | 登录时接收本模块更新提醒。 |
 
 ## 星尘修复与内置清单
 

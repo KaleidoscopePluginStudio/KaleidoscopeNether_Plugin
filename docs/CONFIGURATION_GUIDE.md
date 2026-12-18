@@ -13,7 +13,7 @@
 | **引导类（Bootstrap）** | `ict.minesunshineone.nether.bootstrap.NetherBootstrap`（负责 `kaleidoscope-lib` ABI 校验与内置数据包注册） |
 | **命名空间** | `kaleidoscope_nether:` |
 | **纯展示模型命名空间** | `show:kaleidoscope_nether/...` |
-| **必需前置** | **CraftEngine `26.11`** + **同版本 `KaleidoscopeCookeryPlugin`**（提供共享库 `net.kaleidoscope:kaleidoscope-lib`，API 等级 `>= 12`） |
+| **必需前置** | **CraftEngine `26.11`** + **同版本 `KaleidoscopeCookeryPlugin`**（提供共享库 `net.kaleidoscope:kaleidoscope-lib`，API 等级 `>= 14`） |
 | **服务端平台** | Paper / Folia，Minecraft `1.21.1–26.3`，Java 21+ |
 
 > ⚠️ 修改物品 / 方块 / 行为 Key 的命名空间时，CraftEngine 端 `.yml` 与资源包内的模型、贴图、语言 Key 必须同步修改，否则运行时将无法解析对应条目。
@@ -45,8 +45,8 @@ features:
 
 star-dust:
   repair-enabled: true      # 是否允许在背包中用星尘右键修复受损装备
-  repair-percentage: 25     # 每次修复按最大耐久比例回复的百分比
-  repair-flat: 150          # 每次修复保底回复的固定耐久值（与比例取较大值）
+  repair-percentage: 25     # 每次修复按最大耐久比例回复的百分比（1~100，向下取整）
+  repair-flat: 150          # 在比例回复之外额外叠加的固定耐久值（1~1000，总修复量 = 比例部分 + 固定值）
 
 everlasting-flame-steak:
   enabled: true             # 是否启用不灭烈焰牛排食用与返还机制
@@ -517,6 +517,12 @@ soul-pepper:
   damage: 4.0
 lava-roasted-chicken:
   fire-seconds: 29
+star-blessing:
+  damage-multiplier: 0.2    # 0~1，保留的受击伤害比例
+  heal-interval-ticks: 10   # 1~72000 tick
+  heal-fraction: 0.02       # 0~1，单次按最大生命回复的比例
+  negative-immunity: true
+  knockback-immunity: true
 ```
 
-灵魂辣椒的额外伤害和岩浆烤鸡的着火秒数独立于食物状态表。
+灵魂辣椒的额外伤害、岩浆烤鸡的着火秒数以及星之祝福的减伤/回血/免疫开关均支持 `/kn reload` 或 `/ce reload all` 热更新。
