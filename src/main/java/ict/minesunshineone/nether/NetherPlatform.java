@@ -40,7 +40,7 @@ public interface NetherPlatform {
 
     boolean inNether(LivingEntity actor);
 
-    void tickStarBlessingHealing(Player player);
+    void healStarBlessing(Player player, float fraction);
 
     int nativeTickCount(LivingEntity actor);
 

@@ -40,3 +40,10 @@ soul-pepper:
   damage: 4.0
 lava-roasted-chicken:
   fire-seconds: 29
+
+star-blessing:
+  damage-multiplier: 0.2  # 受伤后保留比例，0~1
+  heal-interval-ticks: 10  # 1~72000
+  heal-fraction: 0.02  # 每次恢复的最大生命比例，0 关闭
+  negative-immunity: true  # 净化并免疫有害状态，不影响免死冷却
+  knockback-immunity: true

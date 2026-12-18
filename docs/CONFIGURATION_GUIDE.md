@@ -321,7 +321,7 @@ behaviors:
 | --- | --- | --- | --- |
 | `kaleidoscope_nether:crimson`（猩红） | 有益 | `#FF0000`（`16711680`） | 攻击伤害倍率 `1.5 + 0.5 × amplifier`；攻击时通过 `DamageArmorHooks`（优先级 `10`）削减目标护甲：`effective = max(0, armor - (armor × 0.3 + 10))` |
 | `kaleidoscope_nether:warped`（诡异） | 有益 | `#00FFA2`（`65442`） | 首次获得时清除周围 40 格内所有生物对自己的仇恨，期间生物无法主动锁定玩家；玩家一旦主动伤害任意生物则立即移除此效果 |
-| `kaleidoscope_nether:star_blessing`（星辰祝福） | 有益 | `#87CEEB`（`8900331`） | 获得时清除并全程免疫一切原版与自定义有害效果（`EffectCategory.HARMFUL`）；免疫击退；所受伤害降至 `20%`（×0.2）；每 10 tick 恢复 `2%` 最大生命；获得时授予成就 `kaleidoscope_nether/star_blessing_buff` |
+| `kaleidoscope_nether:star_blessing`（星辰祝福） | 有益 | `#87CEEB`（`8900331`） | 获得时清除并全程免疫一切原版与自定义有害效果（`EffectCategory.HARMFUL`）；免疫击退；默认保留 `20%` 伤害，与其他已接入的百分比减伤默认取最强一项；每 10 tick 恢复 `2%` 最大生命（减伤、回血、免疫均可调）；获得时授予成就 `kaleidoscope_nether/star_blessing_buff` |
 | `kaleidoscope_nether:ghost`（幽灵） | 有益 | `#4A90E2`（`4886754`） | 贴墙（水平碰撞）时归零摔落距离并向上攀升（潜行可悬停不下滑），每 10 tick 伴随灵魂粒子；增强客户端同步通道 `ghost_prediction/self_v1` |
 | `kaleidoscope_nether:tropical_strider`（热带疾行） | 有益 | `#CC3300`（`13382400`） | 全程免疫火焰伤害并熄灭着火；在下界维度中按脚下方块摩擦系数通过 `NetherSpeedHook` 获得移速加成（`base = 1 + max(1 - friction, 0) × 0.2`），每 20 tick 站在岩浆块上自动灭火；增强客户端同步通道 `tropical_prediction/tracked_v1` |
 | `kaleidoscope_nether:mysterious_poison`（神秘毒素） | 有害 | `#8A2BE2`（`9055202`） | 间隔 `max(20 - amplifier × 3, 5)` tick 造成一次魔法伤害，单次伤害 `max(maxHealth × 0.01 + amplifier × 0.5, 1)` |

@@ -112,7 +112,7 @@ public final class KaleidoscopeNetherPlugin extends AddonPlugin {
 
     @Override
     protected int requiredLibApiLevel() {
-        return 12;
+        return 14;
     }
 
     @Override
@@ -277,7 +277,7 @@ public final class KaleidoscopeNetherPlugin extends AddonPlugin {
         getServer().getPluginManager().registerEvents(pendant, this);
         pendant.start();
 
-        // Crimson armor reduction registered at priority 10 (ahead of End Void armor bypass at priority 20).
+        // Partial penetration runs only if no full armor bypass already handled this hit.
         DamageArmorHooks.instance().register(this, DamageArmorHooks.Stage.ARMOR, 10, this.effects::armor);
         DamageArmorHooks.instance().setActive(this, DamageArmorHooks.Stage.ARMOR, false);
         NetherPlatform.ActiveHook speedHook = manage(this.platform.installSpeedHook(this.effects::nativeSpeed, this.effects::speedNeeded));
