@@ -24,7 +24,9 @@ public final class NetherEffectRules {
         return base + efficiency * (1 - base);
     }
     public static PreDamage preDamage(double reduced, double absorption, int directCrimson, boolean blessing) {
-        float multiplier = blessing ? .2f : 1;
+        return preDamage(reduced, absorption, directCrimson, blessing ? .2f : 1f);
+    }
+    public static PreDamage preDamage(double reduced, double absorption, int directCrimson, float multiplier) {
         if (directCrimson >= 0) multiplier *= crimsonMultiplier(directCrimson);
         double result = reduced * multiplier;
         return new PreDamage(result, Math.min(absorption, Math.max(0, result)));

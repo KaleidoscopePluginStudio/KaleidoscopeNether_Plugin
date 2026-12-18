@@ -61,6 +61,7 @@ public final class NetherEffects extends LivingEffects implements AutoCloseable 
     private static final Attribute MOVEMENT_EFFICIENCY = net.kaleidoscope.lib.compat.RegistryCompat.attribute(
             "movement_efficiency", "generic.movement_efficiency");
 
+    private final KaleidoscopeNetherPlugin owner;
     private final NetherPlatform platform;
     private final java.util.function.BooleanSupplier farmerProtection;
     private final TropicalProjection tropicalProjection;
@@ -71,6 +72,7 @@ public final class NetherEffects extends LivingEffects implements AutoCloseable 
 
     public NetherEffects(KaleidoscopeNetherPlugin plugin, NetherPlatform platform) {
         super(plugin, plugin.namespace());
+        this.owner = plugin;
         this.platform = platform;
         this.farmerProtection = plugin.features().bind("farmer-suit-protection");
         this.tropicalProjection = new TropicalProjection(plugin, platform);
@@ -132,6 +134,8 @@ public final class NetherEffects extends LivingEffects implements AutoCloseable 
         this.tropicalProjection.start();
         ClientEnhancedHandshake.instance().onEnhanced(this.plugin, this::syncGhost);
         super.start();
+        EffectService.instance().registerReduction(this.plugin, STAR_BLESSING,
+                source -> (float) this.owner.parameters().starDamageMultiplier());
         EffectService.instance().registerInterceptor(this.plugin, (entity, effectId, ticks, amplifier) -> {
             EffectDefinition definition = EffectService.instance().definition(effectId.asString());
             return definition == null || definition.category() != EffectCategory.HARMFUL || !starBlessed(entity);
@@ -248,7 +252,7 @@ public final class NetherEffects extends LivingEffects implements AutoCloseable 
 
     @Override
     protected void added(LivingEntity actor, String id, boolean first) {
-        if (STAR_BLESSING.equals(id)) {
+        if (STAR_BLESSING.equals(id) && this.owner.parameters().starImmunity()) {
             for (PotionEffect effect : List.copyOf(actor.getActivePotionEffects())) {
                 if (effect.getType().getEffectCategory() == PotionEffectType.Category.HARMFUL) {
                     actor.removePotionEffect(effect.getType());
@@ -272,7 +276,7 @@ public final class NetherEffects extends LivingEffects implements AutoCloseable 
     }
 
     public boolean starBlessed(LivingEntity actor) {
-        return Bukkit.isOwnedByCurrentRegion(actor) && actor.isValid() && has(actor, STAR_BLESSING);
+        return this.owner.parameters().starImmunity() && Bukkit.isOwnedByCurrentRegion(actor) && actor.isValid() && has(actor, STAR_BLESSING);
     }
 
     @Override
@@ -313,7 +317,10 @@ public final class NetherEffects extends LivingEffects implements AutoCloseable 
             }
         }
         if (has(actor, STAR_BLESSING) && actor instanceof Player player) {
-            this.platform.tickStarBlessingHealing(player);
+            var policy = this.owner.parameters();
+            if (policy.starHealFraction() > 0 && this.platform.nativeTickCount(player) % policy.starHealInterval() == 0) {
+                this.platform.healStarBlessing(player, (float) policy.starHealFraction());
+            }
         }
         if (has(actor, TROPICAL) && this.tropicalProjection.inNether(actor)
                 && remaining(actor, TROPICAL) % 20 == 0 && actor.getFireTicks() > 0) {
@@ -368,7 +375,7 @@ public final class NetherEffects extends LivingEffects implements AutoCloseable 
 
     @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
     public void immune(EntityPotionEffectEvent event) {
-        if (event.getNewEffect() != null
+        if (this.owner.parameters().starImmunity() && event.getNewEffect() != null
                 && event.getNewEffect().getType().getEffectCategory() == PotionEffectType.Category.HARMFUL
                 && has(event.getEntity().getUniqueId(), STAR_BLESSING)) {
             event.setCancelled(true);
@@ -377,7 +384,7 @@ public final class NetherEffects extends LivingEffects implements AutoCloseable 
 
     @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
     public void knockback(EntityKnockbackEvent event) {
-        if (has(event.getEntity().getUniqueId(), STAR_BLESSING)) {
+        if (this.owner.parameters().starKnockbackImmunity() && has(event.getEntity().getUniqueId(), STAR_BLESSING)) {
             event.setCancelled(true);
         }
     }
@@ -409,9 +416,11 @@ public final class NetherEffects extends LivingEffects implements AutoCloseable 
                 SafeScheduler.runEntity(this.plugin, attacker, () -> remove(attacker, WARPED));
             }
         }
-        boolean blessing = has(target, STAR_BLESSING);
+        float multiplier = has(target, STAR_BLESSING)
+                ? EffectService.instance().reduction(target, source, STAR_BLESSING, (float) this.owner.parameters().starDamageMultiplier())
+                : 1f;
         int crimsonLevel = attacker != null ? amplifier(attacker, CRIMSON) : -1;
-        if (!blessing && crimsonLevel < 0) {
+        if (multiplier == 1f && crimsonLevel < 0) {
             return;
         }
         boolean hasAbsorption = event.isApplicable(EntityDamageEvent.DamageModifier.ABSORPTION);
@@ -419,7 +428,7 @@ public final class NetherEffects extends LivingEffects implements AutoCloseable 
         if (!Double.isFinite(before) || before < 0.0) {
             return;
         }
-        NetherEffectRules.PreDamage after = NetherEffectRules.preDamage(before, target.getAbsorptionAmount(), crimsonLevel, blessing);
+        NetherEffectRules.PreDamage after = NetherEffectRules.preDamage(before, target.getAbsorptionAmount(), crimsonLevel, multiplier);
         // Native Pre modifies the post-reduction amount without recalculating armor, then absorption consumes it.
         EntityDamageEvent.DamageModifier modifier = event.isApplicable(EntityDamageEvent.DamageModifier.MAGIC)
                 ? EntityDamageEvent.DamageModifier.MAGIC

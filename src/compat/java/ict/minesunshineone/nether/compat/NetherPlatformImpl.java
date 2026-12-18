@@ -1,7 +1,6 @@
 package ict.minesunshineone.nether.compat;
 
 import ict.minesunshineone.nether.NetherPlatform;
-import ict.minesunshineone.nether.effect.NetherEffectRules;
 import net.kaleidoscope.lib.combat.RangedActors;
 import net.kaleidoscope.lib.compat.EntityClassResolver;
 import net.kaleidoscope.lib.compat.ItemCompat;
@@ -79,15 +78,12 @@ public final class NetherPlatformImpl implements NetherPlatform {
     }
 
     @Override
-    public void tickStarBlessingHealing(Player player) {
+    public void healStarBlessing(Player player, float fraction) {
         if (!Bukkit.isOwnedByCurrentRegion(player) || !player.isValid() || player.isDead()) {
             return;
         }
         net.minecraft.world.entity.LivingEntity actor = nativeLiving(player);
-        if (actor.tickCount % 10 != 0) {
-            return;
-        }
-        actor.heal(NetherEffectRules.starBlessingHeal(actor.getMaxHealth()));
+        if (actor.getHealth() < actor.getMaxHealth()) actor.heal(actor.getMaxHealth() * fraction);
     }
 
     @Override

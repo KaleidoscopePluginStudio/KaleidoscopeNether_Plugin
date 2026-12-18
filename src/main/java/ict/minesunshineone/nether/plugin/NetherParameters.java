@@ -12,8 +12,13 @@ public record NetherParameters(
         int repairPercentage,
         int repairFlat,
         boolean steakEnabled,
-        int steakCooldown) {
-    public static final NetherParameters DEFAULTS = new NetherParameters(4, 29, true, 25, 150, true, 300);
+        int steakCooldown,
+        double starDamageMultiplier,
+        int starHealInterval,
+        double starHealFraction,
+        boolean starImmunity,
+        boolean starKnockbackImmunity) {
+    public static final NetherParameters DEFAULTS = new NetherParameters(4, 29, true, 25, 150, true, 300, .2, 10, .02, true, true);
 
     NetherParameters reload(ConfigurationSection config, Logger log) {
         return new NetherParameters(
@@ -23,6 +28,11 @@ public record NetherParameters(
                 ConfigValues.integer(config, log, "star-dust.repair-percentage", DEFAULTS.repairPercentage, repairPercentage, 1, 100),
                 ConfigValues.integer(config, log, "star-dust.repair-flat", DEFAULTS.repairFlat, repairFlat, 1, 1000),
                 ConfigValues.flag(config, log, "everlasting-flame-steak.enabled", DEFAULTS.steakEnabled, steakEnabled),
-                ConfigValues.integer(config, log, "everlasting-flame-steak.cooldown", DEFAULTS.steakCooldown, steakCooldown, 0, 1200));
+                ConfigValues.integer(config, log, "everlasting-flame-steak.cooldown", DEFAULTS.steakCooldown, steakCooldown, 0, 1200),
+                ConfigValues.number(config, log, "star-blessing.damage-multiplier", DEFAULTS.starDamageMultiplier, starDamageMultiplier, 0, 1),
+                ConfigValues.integer(config, log, "star-blessing.heal-interval-ticks", DEFAULTS.starHealInterval, starHealInterval, 1, 72000),
+                ConfigValues.number(config, log, "star-blessing.heal-fraction", DEFAULTS.starHealFraction, starHealFraction, 0, 1),
+                ConfigValues.flag(config, log, "star-blessing.negative-immunity", DEFAULTS.starImmunity, starImmunity),
+                ConfigValues.flag(config, log, "star-blessing.knockback-immunity", DEFAULTS.starKnockbackImmunity, starKnockbackImmunity));
     }
 }
