@@ -8,6 +8,10 @@
 
 **只想调产量？** 请改厨房目录的 [crops.yml](#planting)，不是本模块的 CE 模型或配方文件。
 
+**全系列附魔开关**：厨房 `plugins/KaleidoscopeCookeryPlugin/config.yml` 中的 `features.custom-enchantments` 默认开启，需完整重启。关闭后停用熔岩行者的铁砧升级与行走能力。已有附魔数据保留。
+
+如需只关这一项，在 `plugins/KaleidoscopeCookeryPlugin/enchantments.yml` 中设 `kaleidoscope_nether:lava_walker: false`（停止铁砧升级和行走能力，不影响原版靴子附魔），完整重启生效。
+
 ## config.yml 逐项说明
 
 ### 玩法开关

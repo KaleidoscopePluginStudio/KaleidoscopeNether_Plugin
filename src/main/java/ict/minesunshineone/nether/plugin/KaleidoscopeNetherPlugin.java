@@ -255,9 +255,11 @@ public final class KaleidoscopeNetherPlugin extends AddonPlugin {
         DataComponentPredicates.register(Key.of("kaleidoscope_nether:base_potion"),
                 section -> createBasePotionPredicate(section.getNonNullIdentifier("potion")));
 
-        WalkerEnchantments walker = manage(new WalkerEnchantments(
-                this, new NamespacedKey("kaleidoscope_nether", "lava_walker"), WalkerEnchantments.Mode.LAVA));
-        getServer().getPluginManager().registerEvents(walker, this);
+        if (features().enabled("enchantment:kaleidoscope_nether:lava_walker")) {
+            WalkerEnchantments walker = manage(new WalkerEnchantments(
+                    this, new NamespacedKey("kaleidoscope_nether", "lava_walker"), WalkerEnchantments.Mode.LAVA));
+            getServer().getPluginManager().registerEvents(walker, this);
+        }
 
         manage(this.blowgunScopes::remove);
         manage(this.platform.installBlowgunHooks(this::blowgunScope, this::blowgunPower));
@@ -311,7 +313,7 @@ public final class KaleidoscopeNetherPlugin extends AddonPlugin {
         net.kaleidoscope.lib.plugin.IntegrationStatus.register(this, "条件合成", () -> "已激活 " + conditionalCrafting.activeIds().size());
         getServer().getPluginManager().registerEvents(conditionalCrafting, this);
 
-        this.bootUpgrades = new BootUpgradeRecipes();
+        this.bootUpgrades = new BootUpgradeRecipes(features().enabled("enchantment:kaleidoscope_nether:lava_walker"));
         registerManagedParser(this.bootUpgrades);
         getServer().getPluginManager().registerEvents(new BootAnvilListener(this.bootUpgrades), this);
         getServer().getPluginManager().registerEvents(new StarDustListener(this), this);

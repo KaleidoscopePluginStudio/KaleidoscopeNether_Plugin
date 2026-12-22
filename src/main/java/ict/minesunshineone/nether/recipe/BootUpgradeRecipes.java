@@ -13,6 +13,11 @@ import java.util.*;
 
 /** CE owns recipe data; the native anvil owns slots, experience, material payment and cancellation. */
 public final class BootUpgradeRecipes extends RetainingSectionParser implements net.kaleidoscope.lib.recipe.GameplayCatalog.Recipes {
+    private final boolean lavaWalkerEnabled;
+
+    public BootUpgradeRecipes() { this(true); }
+    public BootUpgradeRecipes(boolean lavaWalkerEnabled) { this.lavaWalkerEnabled = lavaWalkerEnabled; }
+
     public record Upgrade(Enchantment enchantment, int level, int experience, int materials, String recipeId) {
         public Upgrade(Enchantment enchantment, int level, int experience, int materials) {
             this(enchantment, level, experience, materials, null);
@@ -28,7 +33,9 @@ public final class BootUpgradeRecipes extends RetainingSectionParser implements 
     @Override public void preProcess(){pending.clear();clearIdToPath();}
     @Override protected void parseSection(Pack pack,Path path,Key id,ConfigSection section){
         Key ingredient=section.getNonNullIdentifier("ingredient");var stack=Item.byId(ingredient);if(stack==null||stack.isEmpty())throw new IllegalArgumentException("Unknown boot-upgrade ingredient: "+ingredient);
-        Key enchantment=section.getNonNullIdentifier("enchantment");var enchant=Registry.ENCHANTMENT.get(NamespacedKey.fromString(enchantment.asString()));
+        Key enchantment=section.getNonNullIdentifier("enchantment");
+        if (!lavaWalkerEnabled && enchantment.asString().equals("kaleidoscope_nether:lava_walker")) return;
+        var enchant=Registry.ENCHANTMENT.get(NamespacedKey.fromString(enchantment.asString()));
         if (enchant == null) {
             Bukkit.getLogger().warning("Cannot load boot upgrade " + id + " from " + path
                     + ": missing enchantment " + enchantment + "; check the native datapack and restart.");
