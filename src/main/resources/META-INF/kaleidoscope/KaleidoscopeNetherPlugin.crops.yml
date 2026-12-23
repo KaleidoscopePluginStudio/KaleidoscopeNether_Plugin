@@ -3,7 +3,6 @@ entries:
     block: kaleidoscope_nether:soul_pepper
     group: farmland
     pool: tripwire
-    fallback-pool: twisting_vines
     models:
       '0': kaleidoscope_nether:block/soul_pepper/stage0
       '1': kaleidoscope_nether:block/soul_pepper/stage0
