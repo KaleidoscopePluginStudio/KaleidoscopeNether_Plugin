@@ -25,7 +25,7 @@ public final class BootAnvilListener implements Listener {
     @EventHandler(priority=EventPriority.HIGHEST) public void prepare(PrepareAnvilEvent event){
         if(!(event.getView().getPlayer() instanceof Player player)||!Bukkit.isOwnedByCurrentRegion(player))return;
         var left=event.getInventory().getItem(0);var right=event.getInventory().getItem(1);
-        if(left==null||left.isEmpty()||!left.getType().name().endsWith("_BOOTS"))return;
+        if(left==null||left.isEmpty()||right==null||right.isEmpty()||!left.getType().name().endsWith("_BOOTS"))return;
         var recipe = recipes.find(Items.id(right));
         if (recipe == null) return;
         if (!CraftingPolicy.allowed(recipe.recipeId(), Items.id(left))
@@ -64,8 +64,9 @@ public final class BootAnvilListener implements Listener {
     public void take(InventoryClickEvent event) {
         if (event.getRawSlot() != 2 || !(event.getInventory() instanceof AnvilInventory anvil)) return;
         var left = anvil.getItem(0);
-        if (left == null || !left.getType().name().endsWith("_BOOTS")) return;
-        var recipe = recipes.find(Items.id(anvil.getItem(1)));
+        var right = anvil.getItem(1);
+        if (left == null || right == null || right.isEmpty() || !left.getType().name().endsWith("_BOOTS")) return;
+        var recipe = recipes.find(Items.id(right));
         if (recipe != null && (!CraftingPolicy.allowed(recipe.recipeId(), Items.id(left))
                 || !CraftingPolicy.allowedResult(Items.id(event.getCurrentItem())))) event.setCancelled(true);
     }

@@ -61,6 +61,10 @@ public interface NetherPlatform {
 
     float friction(Block block);
 
+    Float belowFriction(LivingEntity actor);
+
+    boolean isOnMagma(LivingEntity actor);
+
     void stopTargeting(Mob mob);
 
     void igniteForSeconds(Player player, float seconds);

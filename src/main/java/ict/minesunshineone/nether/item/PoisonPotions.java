@@ -125,7 +125,7 @@ public final class PoisonPotions implements Listener, AutoCloseable {
 
     @EventHandler
     public void cloudRemoved(EntityRemoveFromWorldEvent event) {
-        if (event.getEntity() instanceof AreaEffectCloud) {
+        if (!this.activeClouds.isEmpty() && event.getEntity() instanceof AreaEffectCloud) {
             untrackCloud(event.getEntity().getUniqueId());
         }
     }
@@ -140,6 +140,11 @@ public final class PoisonPotions implements Listener, AutoCloseable {
 
     public static boolean isPoison(ItemStack stack) {
         if (stack == null || stack.isEmpty()) {
+            return false;
+        }
+        Material type = stack.getType();
+        if (type != Material.POTION && type != Material.SPLASH_POTION
+                && type != Material.LINGERING_POTION && type != Material.TIPPED_ARROW) {
             return false;
         }
         if (POISON_IDS.contains(Items.id(stack))) {
@@ -306,10 +311,10 @@ public final class PoisonPotions implements Listener, AutoCloseable {
 
     private boolean marked(Object raw) {
         return !this.closed
+                && !this.activeClouds.isEmpty()
                 && this.activeClouds.contains(EntityProxy.INSTANCE.getUUID(raw))
                 && EntityProxy.INSTANCE.getBukkitEntity(raw) instanceof AreaEffectCloud cloud
-                && Bukkit.isOwnedByCurrentRegion(cloud)
-                && cloud.getPersistentDataContainer().has(CLOUD, PersistentDataType.BYTE);
+                && Bukkit.isOwnedByCurrentRegion(cloud);
     }
 
     private boolean customTarget(Object rawCloud, Object rawTarget) {

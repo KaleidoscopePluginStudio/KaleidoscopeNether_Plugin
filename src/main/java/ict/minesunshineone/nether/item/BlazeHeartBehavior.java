@@ -105,7 +105,7 @@ public final class BlazeHeartBehavior extends ItemBehavior implements Listener, 
 
     @EventHandler
     public void removed(EntityRemoveFromWorldEvent event) {
-        if (event.getEntity() instanceof Snowball) {
+        if (!this.activeProjectiles.isEmpty() && event.getEntity() instanceof Snowball) {
             untrack(event.getEntity().getUniqueId());
         }
     }
@@ -167,9 +167,7 @@ public final class BlazeHeartBehavior extends ItemBehavior implements Listener, 
             return null;
         }
         Entity entity = EntityProxy.INSTANCE.getBukkitEntity(raw);
-        return entity instanceof Snowball snowball
-                && Bukkit.isOwnedByCurrentRegion(snowball)
-                && snowball.getPersistentDataContainer().has(MARK, PersistentDataType.BYTE)
+        return entity instanceof Snowball snowball && Bukkit.isOwnedByCurrentRegion(snowball)
                 ? snowball
                 : null;
     }

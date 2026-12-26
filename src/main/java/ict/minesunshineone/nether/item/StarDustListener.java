@@ -26,6 +26,7 @@ public final class StarDustListener implements Listener {
                 || event.getSlot() < 0 || event.getSlot() >= 36) return;
         ItemStack cursor = event.getCursor(), slot = event.getCurrentItem();
         if (cursor == null || cursor.isEmpty() || slot == null || slot.isEmpty()) return;
+        if (cursor.getType() != Material.PAPER && slot.getType() != Material.PAPER) return;
         String cursorId = Items.id(cursor), slotId = Items.id(slot);
         boolean cursorDust = cursorId.equals("kaleidoscope_nether:star_dust");
         if (cursorDust == slotId.equals("kaleidoscope_nether:star_dust")) return;

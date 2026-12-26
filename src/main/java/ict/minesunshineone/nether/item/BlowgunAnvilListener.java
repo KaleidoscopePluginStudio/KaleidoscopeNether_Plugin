@@ -2,6 +2,7 @@ package ict.minesunshineone.nether.item;
 
 import net.kaleidoscope.lib.item.Items;
 import org.bukkit.Bukkit;
+import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
@@ -21,7 +22,7 @@ public final class BlowgunAnvilListener implements Listener {
     public static final String BLOWGUN_ID = "kaleidoscope_nether:blowgun";
 
     private static boolean isBlowgun(ItemStack stack) {
-        return stack != null && !stack.isEmpty() && BLOWGUN_ID.equals(Items.id(stack));
+        return stack != null && stack.getType() == Material.BOW && BLOWGUN_ID.equals(Items.id(stack));
     }
 
     private static boolean blockedAnvil(AnvilInventory anvil) {

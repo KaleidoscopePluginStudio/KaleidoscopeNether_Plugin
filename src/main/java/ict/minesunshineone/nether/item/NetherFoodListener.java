@@ -72,7 +72,7 @@ public final class NetherFoodListener extends ItemBehavior implements Listener {
     @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
     public void finish(PlayerItemConsumeEvent event) {
         ItemStack item = event.getItem();
-        if (!Items.id(item).equals(STEAK)) {
+        if (item.getType() != org.bukkit.Material.APPLE || !Items.id(item).equals(STEAK)) {
             return;
         }
         if (!this.plugin.parameters().steakEnabled() || this.platform.hasItemCooldown(event.getPlayer(), item)) {

@@ -13,6 +13,7 @@ import net.minecraft.world.entity.ai.memory.MemoryModuleType;
 import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.HitResult;
 import net.momirealms.craftengine.bukkit.api.BukkitAdaptor;
 import net.momirealms.craftengine.bukkit.util.BlockStateUtils;
@@ -147,6 +148,32 @@ public final class NetherPlatformImpl implements NetherPlatform {
     @Override
     public float friction(org.bukkit.block.Block block) {
         return ((Block) BlockStateUtils.getBlockOwner(BlockStateUtils.blockDataToBlockState(block.getBlockData()))).getFriction();
+    }
+
+    @Override
+    public Float belowFriction(LivingEntity actor) {
+        net.minecraft.world.entity.LivingEntity nativeActor = nativeLiving(actor);
+        BlockPos pos = nativeActor.getBlockPosBelowThatAffectsMyMovement();
+        org.bukkit.World world = actor.getWorld();
+        int chunkX = pos.getX() >> 4;
+        int chunkZ = pos.getZ() >> 4;
+        if (!world.isChunkLoaded(chunkX, chunkZ) || !Bukkit.isOwnedByCurrentRegion(world, chunkX, chunkZ)) {
+            return null;
+        }
+        return nativeActor.level().getBlockState(pos).getBlock().getFriction();
+    }
+
+    @Override
+    public boolean isOnMagma(LivingEntity actor) {
+        net.minecraft.world.entity.LivingEntity nativeActor = nativeLiving(actor);
+        BlockPos pos = nativeActor.getOnPos();
+        org.bukkit.World world = actor.getWorld();
+        int chunkX = pos.getX() >> 4;
+        int chunkZ = pos.getZ() >> 4;
+        if (!world.isChunkLoaded(chunkX, chunkZ) || !Bukkit.isOwnedByCurrentRegion(world, chunkX, chunkZ)) {
+            return false;
+        }
+        return nativeActor.level().getBlockState(pos).getBlock() == Blocks.MAGMA_BLOCK;
     }
 
     @Override

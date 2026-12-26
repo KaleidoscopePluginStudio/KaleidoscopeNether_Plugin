@@ -326,11 +326,9 @@ public final class NetherEffects extends LivingEffects implements AutoCloseable 
             }
         }
         if (has(actor, TROPICAL) && this.tropicalProjection.inNether(actor)
-                && remaining(actor, TROPICAL) % 20 == 0 && actor.getFireTicks() > 0) {
-            Block below = this.platform.below(actor, false);
-            if (below != null && below.getType() == Material.MAGMA_BLOCK) {
-                actor.setFireTicks(0);
-            }
+                && remaining(actor, TROPICAL) % 20 == 0 && actor.getFireTicks() > 0
+                && this.platform.isOnMagma(actor)) {
+            actor.setFireTicks(0);
         }
         int poison = amplifier(actor, POISON);
         if (poison >= 0 && remaining(actor, POISON) % NetherEffectRules.poisonInterval(poison) == 0) {
@@ -368,12 +366,12 @@ public final class NetherEffects extends LivingEffects implements AutoCloseable 
         if (!Bukkit.isOwnedByCurrentRegion(actor) || !has(actor, TROPICAL) || !this.tropicalProjection.inNether(actor)) {
             return null;
         }
-        Block below = this.platform.below(actor, true);
-        if (below == null) {
+        Float blockFriction = this.platform.belowFriction(actor);
+        if (blockFriction == null) {
             return null;
         }
         AttributeInstance efficiency = MOVEMENT_EFFICIENCY == null ? null : actor.getAttribute(MOVEMENT_EFFICIENCY);
-        return NetherEffectRules.striderSpeed(this.platform.friction(below), efficiency == null ? 0f : (float) efficiency.getValue());
+        return NetherEffectRules.striderSpeed(blockFriction, efficiency == null ? 0f : (float) efficiency.getValue());
     }
 
     public Float nativeSpeed(Object actor) {
