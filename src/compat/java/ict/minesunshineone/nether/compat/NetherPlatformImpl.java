@@ -33,6 +33,7 @@ import org.bukkit.inventory.ItemStack;
 import java.lang.invoke.MethodHandle;
 import java.lang.invoke.MethodHandles;
 import java.lang.invoke.MethodType;
+import java.util.UUID;
 import java.util.function.BiConsumer;
 import java.util.function.BiPredicate;
 import java.util.function.BooleanSupplier;
@@ -94,6 +95,12 @@ public final class NetherPlatformImpl implements NetherPlatform {
     @Override
     public int armor(Object nativeLivingEntity) {
         return ((net.minecraft.world.entity.LivingEntity) nativeLivingEntity).getArmorValue();
+    }
+
+    @Override
+    public UUID causingEntityUuid(Object nativeDamageSource) {
+        Entity actor = ((net.minecraft.world.damagesource.DamageSource) nativeDamageSource).getEntity();
+        return actor == null ? null : actor.getUUID();
     }
 
     @Override

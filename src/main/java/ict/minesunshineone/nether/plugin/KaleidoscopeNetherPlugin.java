@@ -11,6 +11,7 @@ import ict.minesunshineone.nether.block.behavior.NetherVineBehavior;
 import ict.minesunshineone.nether.block.behavior.SoulCropBehavior;
 import ict.minesunshineone.nether.effect.NetherEffects;
 import ict.minesunshineone.nether.item.BlazeHeartBehavior;
+import ict.minesunshineone.nether.item.BlowgunAnvilListener;
 import ict.minesunshineone.nether.item.BootAnvilListener;
 import ict.minesunshineone.nether.item.GhastPendantListener;
 import ict.minesunshineone.nether.item.NetherFoodListener;
@@ -149,13 +150,16 @@ public final class KaleidoscopeNetherPlugin extends AddonPlugin {
     }
 
     private AutoCloseable blowgunScope(Object rawStack) {
+        boolean isBlowgun = Items.id(net.momirealms.craftengine.bukkit.util.ItemStackUtils.asCraftMirror(rawStack))
+                .equals("kaleidoscope_nether:blowgun");
         ArrayDeque<Boolean> values = this.blowgunScopes.get();
+        if (!isBlowgun && values == null) {
+            return null;
+        }
         if (values == null) {
             values = new ArrayDeque<>();
             this.blowgunScopes.set(values);
         }
-        boolean isBlowgun = Items.id(net.momirealms.craftengine.bukkit.util.ItemStackUtils.asCraftMirror(rawStack))
-                .equals("kaleidoscope_nether:blowgun");
         values.push(isBlowgun);
         return () -> {
             ArrayDeque<Boolean> active = this.blowgunScopes.get();
@@ -263,6 +267,7 @@ public final class KaleidoscopeNetherPlugin extends AddonPlugin {
 
         manage(this.blowgunScopes::remove);
         manage(this.platform.installBlowgunHooks(this::blowgunScope, this::blowgunPower));
+        getServer().getPluginManager().registerEvents(new BlowgunAnvilListener(), this);
 
         this.potions = manage(new PoisonPotions(this, this.platform));
         getServer().getPluginManager().registerEvents(this.potions, this);

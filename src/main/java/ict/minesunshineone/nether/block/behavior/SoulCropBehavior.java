@@ -46,12 +46,17 @@ public final class SoulCropBehavior extends BukkitBlockBehavior implements Rando
     @Override public boolean isBonemealSuccess(Object block,Object[] args){return true;}
     @Override public void performBonemeal(Object block,Object[] args){bonemeal.performBonemeal(block,args);}
     @Override public void entityInside(Object block,Object[] args){
-        var entity=EntityProxy.INSTANCE.getBukkitEntity(args[3]);var pos=LocationUtils.fromBlockPos(args[2]);var world=LevelProxy.INSTANCE.getWorld(args[1]);var at=new Location(world,pos.x(),pos.y(),pos.z());
+        var entity=EntityProxy.INSTANCE.getBukkitEntity(args[3]);
+        boolean applyPoison=poisonous&&entity instanceof Player player
+                &&player.getGameMode()!=GameMode.CREATIVE&&player.getGameMode()!=GameMode.SPECTATOR;
+        boolean ravager=entity instanceof org.bukkit.entity.Ravager;
+        if(!applyPoison&&!ravager)return;
+        var pos=LocationUtils.fromBlockPos(args[2]);var world=LevelProxy.INSTANCE.getWorld(args[1]);var at=new Location(world,pos.x(),pos.y(),pos.z());
         if(!Bukkit.isOwnedByCurrentRegion(entity)||!Bukkit.isOwnedByCurrentRegion(at)||entity.getWorld()!=world||!entity.isValid()||entity.isDead())return;
         var state=BlockStateUtils.getNullableCustomBlockState(args[0]);if(from(state)!=this||CraftEngineBlocks.getCustomBlockState(at.getBlock())!=state)return;
         if(!new io.papermc.paper.event.entity.EntityInsideBlockEvent(entity,at.getBlock()).callEvent()||!Bukkit.isOwnedByCurrentRegion(entity)||entity.getWorld()!=world||CraftEngineBlocks.getCustomBlockState(at.getBlock())!=state)return;
-        if(poisonous&&entity instanceof Player player)plugin.effects().plantPoison(player);
-        if(entity instanceof org.bukkit.entity.Ravager){
+        if(applyPoison)plugin.effects().plantPoison((Player)entity);
+        if(ravager){
             var event=new org.bukkit.event.entity.EntityChangeBlockEvent(entity,at.getBlock(),Material.AIR.createBlockData());event.setCancelled(!GameRuleCompat.mobGriefing(world));event.callEvent();
             if(!event.isCancelled()&&Bukkit.isOwnedByCurrentRegion(entity)&&entity.isValid()&&!entity.isDead()&&entity.getWorld()==world&&CraftEngineBlocks.getCustomBlockState(at.getBlock())==state)LevelWriterProxy.INSTANCE.destroyBlock(args[1],args[2],true);
         }
@@ -79,11 +84,12 @@ public final class SoulCropBehavior extends BukkitBlockBehavior implements Rando
         var world=BukkitAdaptor.adapt(at.getWorld());var player=BukkitAdaptor.adapt(actor);var center=new WorldPosition(world,at.getX()+.5,at.getY()+.5,at.getZ()+.5);
         var rule = CropSettings.of(state);
         if (!rule.allow(sickle)) return false;
-        var drops = CropLoot.stacks(CropLoot.roll(state, center, player, sickle, null, poisonous || sickle, 0));
+        boolean creative = actor.getGameMode() == GameMode.CREATIVE;
+        var drops = creative ? new ArrayList<ItemStack>() : CropLoot.stacks(CropLoot.roll(state, center, player, sickle, null, poisonous || sickle, 0));
         var event=new PlayerHarvestBlockEvent(actor,at.getBlock(),hand,drops);
         if(!event.callEvent()||!unchanged(actor,before,at,state))return false;
         if(!CraftEngineBlocks.place(at,state.with(age,rule.reset(sickle,sickle?0:5,7)),false))return false;
-        if(GameRuleCompat.blockDrops(at.getWorld()))for(var drop:event.getItemsHarvested())if(drop!=null&&!drop.isEmpty())at.getWorld().dropItemNaturally(at.clone().add(.5,.5,.5),drop);
+        if(!creative&&GameRuleCompat.blockDrops(at.getWorld()))for(var drop:event.getItemsHarvested())if(drop!=null&&!drop.isEmpty())at.getWorld().dropItemNaturally(at.clone().add(.5,.5,.5),drop);
         at.getWorld().playSound(at,Sound.BLOCK_CROP_BREAK,SoundCategory.BLOCKS,1,1);if(hand==EquipmentSlot.HAND)actor.swingMainHand();else actor.swingOffHand();return true;
     }
 }

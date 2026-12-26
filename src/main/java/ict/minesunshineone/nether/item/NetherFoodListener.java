@@ -7,9 +7,12 @@ import ict.minesunshineone.nether.NetherPlatform;
 import ict.minesunshineone.nether.plugin.KaleidoscopeNetherPlugin;
 import net.kaleidoscope.lib.compat.RespawnCompat;
 import net.kaleidoscope.lib.item.Items;
+import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.format.NamedTextColor;
 import net.momirealms.craftengine.core.entity.player.InteractionHand;
 import net.momirealms.craftengine.core.entity.player.InteractionResult;
 import net.momirealms.craftengine.core.item.behavior.ItemBehavior;
+import net.momirealms.craftengine.core.world.context.UseOnContext;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.NamespacedKey;
@@ -52,10 +55,18 @@ public final class NetherFoodListener extends ItemBehavior implements Listener {
             return InteractionResult.PASS;
         }
         Player actor = (Player) player.platformPlayer();
+        if (!Bukkit.isOwnedByCurrentRegion(actor)) {
+            return InteractionResult.FAIL;
+        }
         ItemStack stack = (ItemStack) player.getItemInHand(hand).platformItem();
         return !ItemPolicy.consumable(STEAK) || !this.plugin.parameters().steakEnabled() || this.platform.hasItemCooldown(actor, stack)
                 ? InteractionResult.FAIL
                 : InteractionResult.PASS;
+    }
+
+    @Override
+    public InteractionResult useOnBlock(UseOnContext context) {
+        return use(context.getLevel(), context.getPlayer(), context.getHand());
     }
 
     @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
@@ -102,7 +113,12 @@ public final class NetherFoodListener extends ItemBehavior implements Listener {
             }
         };
         if ("kaleidoscope_nether:soul_return_rice".equals(id)) {
-            onFound.accept(player.getLastDeathLocation());
+            Location lastDeath = player.getLastDeathLocation();
+            if (lastDeath == null) {
+                player.sendActionBar(Component.text("没有可返回的死亡位置", NamedTextColor.GRAY));
+                return;
+            }
+            onFound.accept(lastDeath);
             return;
         }
         RespawnCompat.RespawnSnapshot respawn = RespawnCompat.snapshot(player);

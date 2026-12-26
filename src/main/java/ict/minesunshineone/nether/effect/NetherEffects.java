@@ -289,7 +289,9 @@ public final class NetherEffects extends LivingEffects implements AutoCloseable 
     @Override
     protected void tick(LivingEntity actor, int tick) {
         if (has(actor, GHOST)) {
-            if (this.platform.horizontal(actor)) {
+            boolean freeMove = actor.isInsideVehicle()
+                    || (actor instanceof Player p && (p.isFlying() || p.isGliding()));
+            if (!freeMove && this.platform.horizontal(actor)) {
                 Vector velocity = actor.getVelocity();
                 actor.setFallDistance(0);
                 actor.setVelocity(new Vector(
@@ -300,7 +302,8 @@ public final class NetherEffects extends LivingEffects implements AutoCloseable 
             }
             if (this.platform.nativeTickCount(actor) % 10 == 0) {
                 ThreadLocalRandom random = ThreadLocalRandom.current();
-                for (int index = 0; index <= amplifier(actor, GHOST); index++) {
+                int count = Math.min(16, Math.max(0, amplifier(actor, GHOST)));
+                for (int index = 0; index <= count; index++) {
                     Location point = actor.getLocation().add(
                             (random.nextDouble() - 0.5) * actor.getWidth(),
                             random.nextDouble() * actor.getHeight(),
@@ -341,10 +344,20 @@ public final class NetherEffects extends LivingEffects implements AutoCloseable 
         if (!armorNeeded()) {
             return null;
         }
-        LivingEntity attacker = nativeDamageSource instanceof LivingEntity living
-                ? living
-                : this.platform.attacker(nativeDamageSource);
-        if (attacker == null) {
+        LivingEntity attacker;
+        if (nativeDamageSource instanceof LivingEntity living) {
+            if (!this.crimsonUsers.contains(living.getUniqueId())) {
+                return null;
+            }
+            attacker = living;
+        } else {
+            UUID causingId = this.platform.causingEntityUuid(nativeDamageSource);
+            if (causingId != null && !this.crimsonUsers.contains(causingId)) {
+                return null;
+            }
+            attacker = this.platform.attacker(nativeDamageSource);
+        }
+        if (attacker == null || !this.crimsonUsers.contains(attacker.getUniqueId())) {
             return null;
         }
         int level = amplifier(attacker, CRIMSON);
@@ -409,7 +422,8 @@ public final class NetherEffects extends LivingEffects implements AutoCloseable 
         }
         DamageSource source = event.getDamageSource();
         LivingEntity attacker = RangedActors.attacker(source);
-        if (attacker != null && has(attacker.getUniqueId(), WARPED)) {
+        boolean externalAttacker = attacker != null && !attacker.getUniqueId().equals(target.getUniqueId());
+        if (externalAttacker && has(attacker.getUniqueId(), WARPED)) {
             if (Bukkit.isOwnedByCurrentRegion(attacker)) {
                 remove(attacker, WARPED);
             } else {
@@ -419,7 +433,7 @@ public final class NetherEffects extends LivingEffects implements AutoCloseable 
         float multiplier = has(target, STAR_BLESSING)
                 ? EffectService.instance().reduction(target, source, STAR_BLESSING, (float) this.owner.parameters().starDamageMultiplier())
                 : 1f;
-        int crimsonLevel = attacker != null ? amplifier(attacker, CRIMSON) : -1;
+        int crimsonLevel = externalAttacker ? amplifier(attacker, CRIMSON) : -1;
         if (multiplier == 1f && crimsonLevel < 0) {
             return;
         }

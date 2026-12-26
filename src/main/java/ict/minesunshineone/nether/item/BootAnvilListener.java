@@ -3,10 +3,13 @@ package ict.minesunshineone.nether.item;
 import net.kaleidoscope.lib.recipe.CraftingPolicy;
 
 import ict.minesunshineone.nether.recipe.BootUpgradeRecipes;
+import net.kaleidoscope.lib.compat.DataComponentCompat;
 import net.kaleidoscope.lib.item.Items;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer;
 import net.momirealms.craftengine.bukkit.util.ItemStackUtils;
+import net.momirealms.craftengine.core.item.component.DataComponentKeys;
+import net.momirealms.craftengine.core.util.VersionHelper;
 import org.bukkit.Bukkit;
 import org.bukkit.enchantments.Enchantment;
 import org.bukkit.entity.Player;
@@ -25,13 +28,19 @@ public final class BootAnvilListener implements Listener {
         if(left==null||left.isEmpty()||!left.getType().name().endsWith("_BOOTS"))return;
         var recipe = recipes.find(Items.id(right));
         if (recipe == null) return;
-        if (!CraftingPolicy.allowed(recipe.recipeId(), Items.id(left))) {
+        if (!CraftingPolicy.allowed(recipe.recipeId(), Items.id(left))
+                || left.getAmount() != 1
+                || (VersionHelper.isOrAbove1_21_2 && !DataComponentCompat.hasComponent(left, DataComponentKeys.ENCHANTABLE))) {
             event.setResult(null);
             return;
         }
-        if (right.getAmount() < recipe.materials() || left.getEnchantmentLevel(recipe.enchantment()) > 0) return;
+        if (right.getAmount() < recipe.materials() || left.getEnchantmentLevel(recipe.enchantment()) > 0) {
+            event.setResult(null);
+            return;
+        }
         for (Enchantment existing : left.getEnchantments().keySet()) {
             if (existing.conflictsWith(recipe.enchantment())) {
+                event.setResult(null);
                 return;
             }
         }

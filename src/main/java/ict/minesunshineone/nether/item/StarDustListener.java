@@ -42,7 +42,9 @@ public final class StarDustListener implements Listener {
             target.subtract(1);
             if (target.isEmpty()) replacement = result;
             else { replacement = target; extra = result; }
-        } else if (settings.repairEnabled() && target.getItemMeta() instanceof Damageable damage && damage.hasDamage()) {
+        } else if (settings.repairEnabled() && target.getAmount() == 1
+                && target.getItemMeta() instanceof Damageable damage
+                && damage.hasDamage() && !damage.isUnbreakable()) {
             if (!CraftingPolicy.allowedResult(targetId)) { event.setCancelled(true); return; }
             int maximum = ItemStackUtils.wrap(target).maxDamage();
             if (maximum <= 0) return;

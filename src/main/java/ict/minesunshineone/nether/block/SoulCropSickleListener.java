@@ -12,6 +12,10 @@ public final class SoulCropSickleListener implements Listener {
     @EventHandler(priority=EventPriority.HIGH,ignoreCancelled=true) public void harvest(SickleHarvestEvent event){
         var at=event.block().getLocation();if(!Bukkit.isOwnedByCurrentRegion(at)||!Bukkit.isOwnedByCurrentRegion(event.player()))return;
         var behavior=SoulCropBehavior.from(CraftEngineBlocks.getCustomBlockState(event.block()));if(behavior==null)return;
-        event.setCancelled(true);event.setCostDurability(behavior.harvest(event.player(),at,true,EquipmentSlot.HAND));
+        var sickle=event.sickle();
+        EquipmentSlot hand=sickle!=null&&!sickle.equals(event.player().getInventory().getItemInMainHand())
+                &&sickle.equals(event.player().getInventory().getItemInOffHand())
+                ?EquipmentSlot.OFF_HAND:EquipmentSlot.HAND;
+        event.setCancelled(true);event.setCostDurability(behavior.harvest(event.player(),at,true,hand));
     }
 }

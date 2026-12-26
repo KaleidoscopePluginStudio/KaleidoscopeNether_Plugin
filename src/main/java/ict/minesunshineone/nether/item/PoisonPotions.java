@@ -160,7 +160,8 @@ public final class PoisonPotions implements Listener, AutoCloseable {
         if (event.getDamager() instanceof AbstractArrow arrow
                 && Bukkit.isOwnedByCurrentRegion(arrow)
                 && isPoison(arrow.getItemStack())
-                && event.getEntity() instanceof LivingEntity target) {
+                && event.getEntity() instanceof LivingEntity target
+                && eligible(target)) {
             this.plugin.effects().arrowPoison(target);
         }
     }
@@ -205,11 +206,18 @@ public final class PoisonPotions implements Listener, AutoCloseable {
         wanted.forEach(event::setIntensity);
     }
 
-    private static boolean pvp(LivingEntity target, Object source) {
-        return !(target instanceof Player)
-                || !(source instanceof Player player)
-                || target.getWorld().getPVP()
-                || (Bukkit.isOwnedByCurrentRegion(player) && player.getUniqueId().equals(target.getUniqueId()));
+    private static boolean pvp(LivingEntity target, Object source, ThrownPotion potion) {
+        if (!(target instanceof Player) || target.getWorld().getPVP()) {
+            return true;
+        }
+        if (source instanceof Player player) {
+            return Bukkit.isOwnedByCurrentRegion(player) && player.getUniqueId().equals(target.getUniqueId());
+        }
+        if (source != null) {
+            return true;
+        }
+        String savedOwner = potion.getPersistentDataContainer().get(CLOUD_PLAYER, PersistentDataType.STRING);
+        return savedOwner == null || target.getUniqueId().toString().equals(savedOwner);
     }
 
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
@@ -220,7 +228,7 @@ public final class PoisonPotions implements Listener, AutoCloseable {
         }
         LivingEntity source = RangedActors.owner(potion);
         for (LivingEntity target : event.getAffectedEntities()) {
-            if (!eligible(target) || target.getWorld() != potion.getWorld() || !pvp(target, source)) {
+            if (!eligible(target) || target.getWorld() != potion.getWorld() || !pvp(target, source, potion)) {
                 continue;
             }
             int ticks = NetherEffectRules.poisonSplashTicks(event.getIntensity(target));
@@ -232,9 +240,11 @@ public final class PoisonPotions implements Listener, AutoCloseable {
 
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
     public void rememberCloudShooter(ProjectileLaunchEvent event) {
-        if (!(event.getEntity() instanceof ThrownPotion potion)
-                || potion.getItem().getType() != Material.LINGERING_POTION
-                || !isPoison(potion.getItem())) {
+        if (!(event.getEntity() instanceof ThrownPotion potion)) {
+            return;
+        }
+        Material type = potion.getItem().getType();
+        if ((type != Material.LINGERING_POTION && type != Material.SPLASH_POTION) || !isPoison(potion.getItem())) {
             return;
         }
         if (potion.getShooter() instanceof Player player) {
@@ -255,7 +265,6 @@ public final class PoisonPotions implements Listener, AutoCloseable {
         }
         event.allowsEmptyCreation(true);
         cloud.getPersistentDataContainer().set(CLOUD, PersistentDataType.BYTE, (byte) 1);
-        trackCloud(cloud.getUniqueId());
         ProjectileSource source = cloud.getSource();
         if (source == null && owner != null && EntityProxy.INSTANCE.getBukkitEntity(owner) instanceof LivingEntity actor) {
             source = actor;
@@ -267,6 +276,17 @@ public final class PoisonPotions implements Listener, AutoCloseable {
             cloud.getPersistentDataContainer().set(CLOUD_PLAYER, PersistentDataType.STRING, playerId);
         }
         cloud.setColor(Color.fromRGB(9055202));
+    }
+
+    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+    public void trackLingering(LingeringPotionSplashEvent event) {
+        ThrownPotion potion = event.getEntity();
+        if (!this.closed && isPoison(potion.getItem())) {
+            AreaEffectCloud cloud = event.getAreaEffectCloud();
+            if (cloud.getPersistentDataContainer().has(CLOUD, PersistentDataType.BYTE)) {
+                trackCloud(cloud.getUniqueId());
+            }
+        }
     }
 
     private static boolean cloudPvp(LivingEntity target, AreaEffectCloud cloud) {

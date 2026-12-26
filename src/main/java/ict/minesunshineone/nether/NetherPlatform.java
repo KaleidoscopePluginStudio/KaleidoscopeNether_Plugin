@@ -9,6 +9,7 @@ import org.bukkit.entity.Player;
 import org.bukkit.entity.Snowball;
 import org.bukkit.inventory.ItemStack;
 
+import java.util.UUID;
 import java.util.function.BiConsumer;
 import java.util.function.BiPredicate;
 import java.util.function.BooleanSupplier;
@@ -45,6 +46,8 @@ public interface NetherPlatform {
     int nativeTickCount(LivingEntity actor);
 
     int armor(Object nativeLivingEntity);
+
+    UUID causingEntityUuid(Object nativeDamageSource);
 
     LivingEntity attacker(Object nativeDamageSource);
 

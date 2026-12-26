@@ -43,6 +43,7 @@ import java.util.concurrent.ThreadLocalRandom;
 public final class BlazeHeartBehavior extends ItemBehavior implements Listener, AutoCloseable {
     public static final String ID = "kaleidoscope_nether:blaze_heart";
     private static final NamespacedKey MARK = new NamespacedKey("kaleidoscope_nether", "blaze_heart_projectile");
+    private static final NamespacedKey SHOOTER_PLAYER = new NamespacedKey("kaleidoscope_nether", "blaze_heart_player");
 
     private final NetherPlatform platform;
     private final Set<UUID> activeProjectiles = ConcurrentHashMap.newKeySet();
@@ -142,6 +143,7 @@ public final class BlazeHeartBehavior extends ItemBehavior implements Listener, 
             entity.setShooter(actor);
             entity.setItem(held.asOne());
             entity.getPersistentDataContainer().set(MARK, PersistentDataType.BYTE, (byte) 1);
+            entity.getPersistentDataContainer().set(SHOOTER_PLAYER, PersistentDataType.STRING, actor.getUniqueId().toString());
             this.platform.shootFromRotation(entity, player.minecraftPlayer(), before.getPitch(), before.getYaw(), 0f, 1.5f, 1f);
             track(entity.getUniqueId());
         });
@@ -183,12 +185,30 @@ public final class BlazeHeartBehavior extends ItemBehavior implements Listener, 
         return marked(raw) != null;
     }
 
+    private static boolean impactAllowed(Player shooter, Location at) {
+        double[][] offsets = {{0, 0}, {3, 0}, {-3, 0}, {0, 3}, {0, -3}};
+        for (double[] offset : offsets) {
+            Location sample = at.clone().add(offset[0], 0, offset[1]);
+            if (!known(sample)
+                    || !BukkitCraftEngine.instance().antiGriefProvider().test(shooter, Flag.INTERACT, sample)
+                    || !BukkitCraftEngine.instance().antiGriefProvider().test(shooter, Flag.BREAK, sample)) {
+                return false;
+            }
+        }
+        return true;
+    }
+
     public boolean hit(Object raw, Object result) {
         Snowball projectile = marked(raw);
         if (projectile == null) {
             return false;
         }
-        if (this.platform.dispatchBlazeSuperHit(raw, result) || !projectile.isValid()) {
+        boolean cancelled = this.platform.dispatchBlazeSuperHit(raw, result);
+        if (cancelled || !projectile.isValid()) {
+            untrack(projectile.getUniqueId());
+            if (projectile.isValid()) {
+                projectile.remove();
+            }
             return true;
         }
         Location at = projectile.getLocation();
@@ -197,11 +217,18 @@ public final class BlazeHeartBehavior extends ItemBehavior implements Listener, 
                 return true;
             }
             Entity source = projectile;
+            boolean playerThrown = projectile.getPersistentDataContainer().has(SHOOTER_PLAYER, PersistentDataType.STRING);
             if (projectile.getShooter() instanceof LivingEntity owner
                     && Bukkit.isOwnedByCurrentRegion(owner)
                     && owner.getWorld() == at.getWorld()
                     && owner.isValid()) {
+                if (owner instanceof Player shooter && !impactAllowed(shooter, at)) {
+                    return true;
+                }
                 source = owner;
+            } else if (playerThrown && !at.getWorld().getPVP()) {
+                // Shooter left the region/world or disconnected: never emit an unattributed explosion in a non-PvP world.
+                return true;
             }
             at.getWorld().createExplosion(at.getX(), at.getY(), at.getZ(), 3f, false, false, source);
         } finally {
