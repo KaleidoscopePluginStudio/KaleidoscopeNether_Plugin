@@ -1,25 +1,41 @@
 items:
   show:kaleidoscope_nether/soul_pepper/0:
+    data:
+      item_name: <!i><white><lang:item.kaleidoscope_nether.soul_pepper>
     material: minecraft:paper
     model: kaleidoscope_nether:block/soul_pepper/stage0
   show:kaleidoscope_nether/soul_pepper/1:
+    data:
+      item_name: <!i><white><lang:item.kaleidoscope_nether.soul_pepper>
     material: minecraft:paper
     model: kaleidoscope_nether:block/soul_pepper/stage1
   show:kaleidoscope_nether/soul_pepper/2:
+    data:
+      item_name: <!i><white><lang:item.kaleidoscope_nether.soul_pepper>
     material: minecraft:paper
     model: kaleidoscope_nether:block/soul_pepper/stage2
   show:kaleidoscope_nether/soul_pepper/3:
+    data:
+      item_name: <!i><white><lang:item.kaleidoscope_nether.soul_pepper>
     material: minecraft:paper
     model: kaleidoscope_nether:block/soul_pepper/stage3
   show:kaleidoscope_nether/soul_pepper/4:
+    data:
+      item_name: <!i><white><lang:item.kaleidoscope_nether.soul_pepper>
     material: minecraft:paper
     model: kaleidoscope_nether:block/soul_pepper/stage4
   show:kaleidoscope_nether/soul_pepper/5:
+    data:
+      item_name: <!i><white><lang:item.kaleidoscope_nether.soul_pepper>
     material: minecraft:paper
     model: kaleidoscope_nether:block/soul_pepper/stage5
   show:kaleidoscope_nether/soul_pepper/6:
+    data:
+      item_name: <!i><white><lang:item.kaleidoscope_nether.soul_pepper>
     material: minecraft:paper
     model: kaleidoscope_nether:block/soul_pepper/stage6
   show:kaleidoscope_nether/soul_pepper/7:
+    data:
+      item_name: <!i><white><lang:item.kaleidoscope_nether.soul_pepper>
     material: minecraft:paper
     model: kaleidoscope_nether:block/soul_pepper/stage7

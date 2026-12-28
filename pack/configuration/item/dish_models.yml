@@ -1,70 +1,116 @@
 items:
   show:kaleidoscope_nether/dish/soul_lamb_chop/0:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_nether.soul_lamb_chop>
     material: minecraft:paper
     model: kaleidoscope_nether:block/food/soul_lamb_chop/soul_lamb_chop_0
   show:kaleidoscope_nether/dish/soul_lamb_chop/1:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_nether.soul_lamb_chop>
     material: minecraft:paper
     model: kaleidoscope_nether:block/food/soul_lamb_chop/soul_lamb_chop_1
   show:kaleidoscope_nether/dish/soul_lamb_chop/2:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_nether.soul_lamb_chop>
     material: minecraft:paper
     model: kaleidoscope_nether:block/food/soul_lamb_chop/soul_lamb_chop_2
   show:kaleidoscope_nether/dish/soul_lamb_chop/3:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_nether.soul_lamb_chop>
     material: minecraft:paper
     model: kaleidoscope_nether:block/food/soul_lamb_chop/soul_lamb_chop_3
   show:kaleidoscope_nether/dish/braised_pork_rice/0:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_nether.braised_pork_rice>
     material: minecraft:paper
     model: kaleidoscope_nether:block/food/braised_pork_rice/braised_pork_rice_0
   show:kaleidoscope_nether/dish/braised_pork_rice/1:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_nether.braised_pork_rice>
     material: minecraft:paper
     model: kaleidoscope_nether:block/food/braised_pork_rice/braised_pork_rice_1
   show:kaleidoscope_nether/dish/braised_pork_rice/2:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_nether.braised_pork_rice>
     material: minecraft:paper
     model: kaleidoscope_nether:block/food/braised_pork_rice/braised_pork_rice_2
   show:kaleidoscope_nether/dish/braised_pork_rice/3:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_nether.braised_pork_rice>
     material: minecraft:paper
     model: kaleidoscope_nether:block/food/braised_pork_rice/braised_pork_rice_3
   show:kaleidoscope_nether/dish/braised_pork_rice/4:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_nether.braised_pork_rice>
     material: minecraft:paper
     model: kaleidoscope_nether:block/food/braised_pork_rice/braised_pork_rice_4
   show:kaleidoscope_nether/dish/braised_lion_head/0:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_nether.braised_lion_head>
     material: minecraft:paper
     model: kaleidoscope_nether:block/food/braised_lion_head/braised_lion_head_0
   show:kaleidoscope_nether/dish/braised_lion_head/1:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_nether.braised_lion_head>
     material: minecraft:paper
     model: kaleidoscope_nether:block/food/braised_lion_head/braised_lion_head_1
   show:kaleidoscope_nether/dish/braised_lion_head/2:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_nether.braised_lion_head>
     material: minecraft:paper
     model: kaleidoscope_nether:block/food/braised_lion_head/braised_lion_head_2
   show:kaleidoscope_nether/dish/braised_lion_head/3:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_nether.braised_lion_head>
     material: minecraft:paper
     model: kaleidoscope_nether:block/food/braised_lion_head/braised_lion_head_3
   show:kaleidoscope_nether/dish/braised_lion_head/4:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_nether.braised_lion_head>
     material: minecraft:paper
     model: kaleidoscope_nether:block/food/braised_lion_head/braised_lion_head_4
   show:kaleidoscope_nether/dish/braised_lion_head/5:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_nether.braised_lion_head>
     material: minecraft:paper
     model: kaleidoscope_nether:block/food/braised_lion_head/braised_lion_head_5
   show:kaleidoscope_nether/dish/corn_carrot_pork_rib_soup/0:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_nether.corn_carrot_pork_rib_soup>
     material: minecraft:paper
     model: kaleidoscope_nether:block/food/corn_carrot_pork_rib_soup/corn_carrot_pork_rib_soup_0
   show:kaleidoscope_nether/dish/corn_carrot_pork_rib_soup/1:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_nether.corn_carrot_pork_rib_soup>
     material: minecraft:paper
     model: kaleidoscope_nether:block/food/corn_carrot_pork_rib_soup/corn_carrot_pork_rib_soup_1
   show:kaleidoscope_nether/dish/corn_carrot_pork_rib_soup/2:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_nether.corn_carrot_pork_rib_soup>
     material: minecraft:paper
     model: kaleidoscope_nether:block/food/corn_carrot_pork_rib_soup/corn_carrot_pork_rib_soup_2
   show:kaleidoscope_nether/dish/corn_carrot_pork_rib_soup/3:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_nether.corn_carrot_pork_rib_soup>
     material: minecraft:paper
     model: kaleidoscope_nether:block/food/corn_carrot_pork_rib_soup/corn_carrot_pork_rib_soup_3
   show:kaleidoscope_nether/dish/nether_caterpillar_sashimi/0:
+    data:
+      item_name: <!i><white><lang:item.kaleidoscope_nether.nether_caterpillar_sashimi>
     material: minecraft:paper
     model: kaleidoscope_nether:block/food/nether_caterpillar_sashimi/nether_caterpillar_sashimi_0
   show:kaleidoscope_nether/dish/nether_caterpillar_sashimi/1:
+    data:
+      item_name: <!i><white><lang:item.kaleidoscope_nether.nether_caterpillar_sashimi>
     material: minecraft:paper
     model: kaleidoscope_nether:block/food/nether_caterpillar_sashimi/nether_caterpillar_sashimi_1
   show:kaleidoscope_nether/dish/nether_caterpillar_sashimi/2:
+    data:
+      item_name: <!i><white><lang:item.kaleidoscope_nether.nether_caterpillar_sashimi>
     material: minecraft:paper
     model: kaleidoscope_nether:block/food/nether_caterpillar_sashimi/nether_caterpillar_sashimi_2
   show:kaleidoscope_nether/dish/nether_caterpillar_sashimi/3:
+    data:
+      item_name: <!i><white><lang:item.kaleidoscope_nether.nether_caterpillar_sashimi>
     material: minecraft:paper
     model: kaleidoscope_nether:block/food/nether_caterpillar_sashimi/nether_caterpillar_sashimi_3

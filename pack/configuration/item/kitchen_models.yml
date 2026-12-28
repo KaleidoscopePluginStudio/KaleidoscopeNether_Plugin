@@ -1,7 +1,11 @@
 items:
   show:kaleidoscope_nether/nether_stove:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_nether.nether_stove>
     material: minecraft:paper
     model: kaleidoscope_nether:block/nether_stove
   show:kaleidoscope_nether/nether_stove_lit:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_nether.nether_stove>
     material: minecraft:paper
     model: kaleidoscope_nether:block/nether_stove_lit

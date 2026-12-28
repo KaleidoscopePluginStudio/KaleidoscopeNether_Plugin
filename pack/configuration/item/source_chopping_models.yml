@@ -1,19 +1,31 @@
 items:
   show:kaleidoscope_nether/chopping_board/ham/0:
+    data:
+      item_name: <!i><white><lang:item.kaleidoscope_nether.ham>
     material: minecraft:paper
     model: kaleidoscope_nether:chopping_board/ham/0
   show:kaleidoscope_nether/chopping_board/ham/1:
+    data:
+      item_name: <!i><white><lang:item.kaleidoscope_nether.ham>
     material: minecraft:paper
     model: kaleidoscope_nether:chopping_board/ham/1
   show:kaleidoscope_nether/chopping_board/ham/2:
+    data:
+      item_name: <!i><white><lang:item.kaleidoscope_nether.ham>
     material: minecraft:paper
     model: kaleidoscope_nether:chopping_board/ham/2
   show:kaleidoscope_nether/chopping_board/ham/3:
+    data:
+      item_name: <!i><white><lang:item.kaleidoscope_nether.ham>
     material: minecraft:paper
     model: kaleidoscope_nether:chopping_board/ham/3
   show:kaleidoscope_nether/chopping_board/ham/4:
+    data:
+      item_name: <!i><white><lang:item.kaleidoscope_nether.ham>
     material: minecraft:paper
     model: kaleidoscope_nether:chopping_board/ham/4
   show:kaleidoscope_nether/chopping_board/ham/5:
+    data:
+      item_name: <!i><white><lang:item.kaleidoscope_nether.ham>
     material: minecraft:paper
     model: kaleidoscope_nether:chopping_board/ham/5

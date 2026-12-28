@@ -1510,41 +1510,67 @@ blocks:
             - type: survives_explosion
 items:
   show:kaleidoscope_nether/doll/doll_0:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_nether.doll>
     material: minecraft:paper
     model: kaleidoscope_nether:block/doll_0
   show:kaleidoscope_nether/doll/doll_1:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_nether.doll>
     material: minecraft:paper
     model: kaleidoscope_nether:block/doll_1
   show:kaleidoscope_nether/doll/doll_2:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_nether.doll>
     material: minecraft:paper
     model: kaleidoscope_nether:block/doll_2
   show:kaleidoscope_nether/doll/doll_3:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_nether.doll>
     material: minecraft:paper
     model: kaleidoscope_nether:block/doll_3
   show:kaleidoscope_nether/doll/doll_4:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_nether.doll>
     material: minecraft:paper
     model: kaleidoscope_nether:block/doll_4
   show:kaleidoscope_nether/doll/doll_5:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_nether.doll>
     material: minecraft:paper
     model: kaleidoscope_nether:block/doll_5
   show:kaleidoscope_nether/doll/doll_6:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_nether.doll>
     material: minecraft:paper
     model: kaleidoscope_nether:block/doll_6
   show:kaleidoscope_nether/doll/doll_7:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_nether.doll>
     material: minecraft:paper
     model: kaleidoscope_nether:block/doll_7
   show:kaleidoscope_nether/doll/doll_8:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_nether.doll>
     material: minecraft:paper
     model: kaleidoscope_nether:block/doll_8
   show:kaleidoscope_nether/doll/doll_9:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_nether.doll>
     material: minecraft:paper
     model: kaleidoscope_nether:block/doll_9
   show:kaleidoscope_nether/doll/doll_10:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_nether.doll>
     material: minecraft:paper
     model: kaleidoscope_nether:block/doll_10
   show:kaleidoscope_nether/doll/doll_11:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_nether.doll>
     material: minecraft:paper
     model: kaleidoscope_nether:block/doll_11
   show:kaleidoscope_nether/doll/doll_12:
+    data:
+      item_name: <!i><white><lang:block.kaleidoscope_nether.doll>
     material: minecraft:paper
     model: kaleidoscope_nether:block/doll_12

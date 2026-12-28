@@ -1995,7 +1995,8 @@ items:
         components:
           minecraft:equippable:
             slot: head
-            equip_sound: minecraft:intentionally_empty
+            $$<26.4:
+              equip_sound: minecraft:intentionally_empty
             swappable: false
             dispensable: false
             damage_on_hurt: false
@@ -2017,7 +2018,8 @@ items:
             consume_seconds: 3600
             animation: bow
             has_consume_particles: false
-            sound: minecraft:intentionally_empty
+            $$<26.4:
+              sound: minecraft:intentionally_empty
         $$<1.21.2:
           minecraft:food:
             nutrition: 0
@@ -2042,7 +2044,8 @@ items:
         components:
           minecraft:equippable:
             slot: head
-            equip_sound: minecraft:intentionally_empty
+            $$<26.4:
+              equip_sound: minecraft:intentionally_empty
             swappable: false
             dispensable: false
             damage_on_hurt: false
@@ -2064,7 +2067,8 @@ items:
             consume_seconds: 3600
             animation: bow
             has_consume_particles: false
-            sound: minecraft:intentionally_empty
+            $$<26.4:
+              sound: minecraft:intentionally_empty
         $$<1.21.2:
           minecraft:food:
             nutrition: 0
@@ -2089,7 +2093,8 @@ items:
         components:
           minecraft:equippable:
             slot: head
-            equip_sound: minecraft:intentionally_empty
+            $$<26.4:
+              equip_sound: minecraft:intentionally_empty
             swappable: false
             dispensable: false
             damage_on_hurt: false
@@ -2111,7 +2116,8 @@ items:
             consume_seconds: 3600
             animation: bow
             has_consume_particles: false
-            sound: minecraft:intentionally_empty
+            $$<26.4:
+              sound: minecraft:intentionally_empty
         $$<1.21.2:
           minecraft:food:
             nutrition: 0
@@ -2136,7 +2142,8 @@ items:
         components:
           minecraft:equippable:
             slot: head
-            equip_sound: minecraft:intentionally_empty
+            $$<26.4:
+              equip_sound: minecraft:intentionally_empty
             swappable: false
             dispensable: false
             damage_on_hurt: false
@@ -2158,7 +2165,8 @@ items:
             consume_seconds: 3600
             animation: bow
             has_consume_particles: false
-            sound: minecraft:intentionally_empty
+            $$<26.4:
+              sound: minecraft:intentionally_empty
         $$<1.21.2:
           minecraft:food:
             nutrition: 0
@@ -2183,7 +2191,8 @@ items:
         components:
           minecraft:equippable:
             slot: head
-            equip_sound: minecraft:intentionally_empty
+            $$<26.4:
+              equip_sound: minecraft:intentionally_empty
             swappable: false
             dispensable: false
             damage_on_hurt: false
@@ -2205,7 +2214,8 @@ items:
             consume_seconds: 3600
             animation: bow
             has_consume_particles: false
-            sound: minecraft:intentionally_empty
+            $$<26.4:
+              sound: minecraft:intentionally_empty
         $$<1.21.2:
           minecraft:food:
             nutrition: 0
@@ -2230,7 +2240,8 @@ items:
         components:
           minecraft:equippable:
             slot: head
-            equip_sound: minecraft:intentionally_empty
+            $$<26.4:
+              equip_sound: minecraft:intentionally_empty
             swappable: false
             dispensable: false
             damage_on_hurt: false
@@ -2252,7 +2263,8 @@ items:
             consume_seconds: 3600
             animation: bow
             has_consume_particles: false
-            sound: minecraft:intentionally_empty
+            $$<26.4:
+              sound: minecraft:intentionally_empty
         $$<1.21.2:
           minecraft:food:
             nutrition: 0
@@ -2277,7 +2289,8 @@ items:
         components:
           minecraft:equippable:
             slot: head
-            equip_sound: minecraft:intentionally_empty
+            $$<26.4:
+              equip_sound: minecraft:intentionally_empty
             swappable: false
             dispensable: false
             damage_on_hurt: false
@@ -2299,7 +2312,8 @@ items:
             consume_seconds: 3600
             animation: bow
             has_consume_particles: false
-            sound: minecraft:intentionally_empty
+            $$<26.4:
+              sound: minecraft:intentionally_empty
         $$<1.21.2:
           minecraft:food:
             nutrition: 0
@@ -2324,7 +2338,8 @@ items:
         components:
           minecraft:equippable:
             slot: head
-            equip_sound: minecraft:intentionally_empty
+            $$<26.4:
+              equip_sound: minecraft:intentionally_empty
             swappable: false
             dispensable: false
             damage_on_hurt: false
@@ -2346,7 +2361,8 @@ items:
             consume_seconds: 3600
             animation: bow
             has_consume_particles: false
-            sound: minecraft:intentionally_empty
+            $$<26.4:
+              sound: minecraft:intentionally_empty
         $$<1.21.2:
           minecraft:food:
             nutrition: 0
@@ -2371,7 +2387,8 @@ items:
         components:
           minecraft:equippable:
             slot: head
-            equip_sound: minecraft:intentionally_empty
+            $$<26.4:
+              equip_sound: minecraft:intentionally_empty
             swappable: false
             dispensable: false
             damage_on_hurt: false
@@ -2393,7 +2410,8 @@ items:
             consume_seconds: 3600
             animation: bow
             has_consume_particles: false
-            sound: minecraft:intentionally_empty
+            $$<26.4:
+              sound: minecraft:intentionally_empty
         $$<1.21.2:
           minecraft:food:
             nutrition: 0
@@ -2418,7 +2436,8 @@ items:
         components:
           minecraft:equippable:
             slot: head
-            equip_sound: minecraft:intentionally_empty
+            $$<26.4:
+              equip_sound: minecraft:intentionally_empty
             swappable: false
             dispensable: false
             damage_on_hurt: false
@@ -2440,7 +2459,8 @@ items:
             consume_seconds: 3600
             animation: bow
             has_consume_particles: false
-            sound: minecraft:intentionally_empty
+            $$<26.4:
+              sound: minecraft:intentionally_empty
         $$<1.21.2:
           minecraft:food:
             nutrition: 0
@@ -2465,7 +2485,8 @@ items:
         components:
           minecraft:equippable:
             slot: head
-            equip_sound: minecraft:intentionally_empty
+            $$<26.4:
+              equip_sound: minecraft:intentionally_empty
             swappable: false
             dispensable: false
             damage_on_hurt: false
@@ -2487,7 +2508,8 @@ items:
             consume_seconds: 3600
             animation: bow
             has_consume_particles: false
-            sound: minecraft:intentionally_empty
+            $$<26.4:
+              sound: minecraft:intentionally_empty
         $$<1.21.2:
           minecraft:food:
             nutrition: 0
@@ -2512,7 +2534,8 @@ items:
         components:
           minecraft:equippable:
             slot: head
-            equip_sound: minecraft:intentionally_empty
+            $$<26.4:
+              equip_sound: minecraft:intentionally_empty
             swappable: false
             dispensable: false
             damage_on_hurt: false
@@ -2534,7 +2557,8 @@ items:
             consume_seconds: 3600
             animation: bow
             has_consume_particles: false
-            sound: minecraft:intentionally_empty
+            $$<26.4:
+              sound: minecraft:intentionally_empty
         $$<1.21.2:
           minecraft:food:
             nutrition: 0
@@ -2559,7 +2583,8 @@ items:
         components:
           minecraft:equippable:
             slot: head
-            equip_sound: minecraft:intentionally_empty
+            $$<26.4:
+              equip_sound: minecraft:intentionally_empty
             swappable: false
             dispensable: false
             damage_on_hurt: false
@@ -2581,7 +2606,8 @@ items:
             consume_seconds: 3600
             animation: bow
             has_consume_particles: false
-            sound: minecraft:intentionally_empty
+            $$<26.4:
+              sound: minecraft:intentionally_empty
         $$<1.21.2:
           minecraft:food:
             nutrition: 0
