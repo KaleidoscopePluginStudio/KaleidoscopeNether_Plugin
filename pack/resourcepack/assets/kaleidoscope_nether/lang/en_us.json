@@ -300,6 +300,7 @@
   "tooltip.kaleidoscope_nether.pepper_pork_belly_chicken_soup.maxim": "Warming white pepper, springy tripe and a rich Cantonese chicken broth.",
   "item.kaleidoscope_nether.primitive_machete": "Primitive Machete",
   "tooltip.kaleidoscope_nether.kitchen_knife": "Used to kill pigs/piglins/hoglins to get oil.",
-  "tooltip.kaleidoscope_nether.placeable": "Placeable",
-  "tooltip.kaleidoscope_nether.placeable_sneak": "[Sneak + Right-click] Place"
+  "tooltip.kaleidoscope_nether.placeable": "Right-click a block to place",
+  "tooltip.kaleidoscope_nether.place_eat": "Right-click a block to place, or hold use in the air to eat",
+  "tooltip.kaleidoscope_nether.plant_eat": "Right-click to plant, or hold use in the air to eat"
 }

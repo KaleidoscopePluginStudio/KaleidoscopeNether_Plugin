@@ -223,12 +223,12 @@ blocks:
 
 ### 🌿 绯红 / 诡异洞穴果藤（`fruit_vines.yml`）
 
-由 `NetherVineBehavior`（继承 `net.kaleidoscope.lib.block.FruitVineBehavior`）驱动，包含两组头/体方块与对应果实放置物品：
+由 `NetherVineBehavior`（继承 `net.kaleidoscope.lib.block.FruitVineBehavior`）驱动，果实右键种植，对空气长按右键食用：
 
-| 植物 | 顶部（生长尖端）方块与行为 | 茎体方块与行为 | 生长方向 | 产出与种植果实 | 碰撞箱（16 分制） |
+| 植物 | 顶部（生长尖端）方块与行为 | 茎体方块与行为 | 生长方向 | 产出与种植果实 | 选取框（16 分制） |
 | --- | --- | --- | --- | --- | --- |
-| 诡异缠怨果藤 | `kaleidoscope_nether:twisting_cave_vines` | `kaleidoscope_nether:twisting_cave_vines_plant` | 向上（`UP`） | `kaleidoscope_nether:warped_fruit` | `[4, 0, 4, 12, 16, 12]`（无碰撞） |
-| 绯红垂泪果藤 | `kaleidoscope_nether:weeping_cave_vines` | `kaleidoscope_nether:weeping_cave_vines_plant` | 向下（`DOWN`） | `kaleidoscope_nether:crimson_fruit` | `[0, 0, 0, 16, 16, 16]`（无碰撞） |
+| 诡异缠怨果藤 | `kaleidoscope_nether:twisting_cave_vines` | `kaleidoscope_nether:twisting_cave_vines_plant` | 向上（`UP`） | `kaleidoscope_nether:warped_fruit` | 水平 4–12，茎体高 16，尖端高 15（无碰撞） |
+| 绯红垂泪果藤 | `kaleidoscope_nether:weeping_cave_vines` | `kaleidoscope_nether:weeping_cave_vines_plant` | 向下（`DOWN`） | `kaleidoscope_nether:crimson_fruit` | 茎体高 16，尖端从顶部下垂 7，结果时下垂 11（无碰撞） |
 
 - **方块状态**：头端具 `berries`（boolean）与 `age`（`0..25`），茎体具 `berries`（boolean）；外观使用 `auto_state`（`twisting_vines` / `weeping_vines` 隐藏态）叠加 `entity_renderer`。
 - **物品行为**：`warped_fruit` 绑定 `kaleidoscope_nether:twisting_cave_vines`，`crimson_fruit` 绑定 `kaleidoscope_nether:weeping_cave_vines`（均为 `GuardedBlockItemBehavior`）。
@@ -260,7 +260,7 @@ behaviors:
       max: 5
 ```
 
-- 生长阶段 `age: 0..7`，碰撞箱高度随阶段变化 `(age + 1) * 2` 像素，原版随机刻每次有 `1/10` 概率生长 1 阶（无光照/湿润开销）。
+- 生长阶段 `age: 0..7`，选取框高度跟随各阶段贴图，不阻挡通行，原版随机刻每次有 `1/10` 概率生长 1 阶（无光照/湿润开销）。
 - 成熟（`age=7`）后空手右键收割：掉落果实并将作物重置至 `age=5`（魂椒右键不会额外掉落辣椒种子）；使用森罗厨房镰刀范围收割（`SoulCropSickleListener` 监听 `SickleHarvestEvent`）会连同种子一并结算并重置至 `age=0`。
 - 劫掠兽经过时会遵循 `mobGriefing` 游戏规则破坏作物。
 
@@ -270,9 +270,11 @@ behaviors:
 
 - **默认关闭**：`dolls.enabled: false` 时，`DollPackFilter` 会在启动释放内容包阶段过滤掉全部玩偶方块、物品、分类与转换配方；设为 `true` 并重启后启用 `DollContent` 完整功能。
 - **方块行为与含水状态**：绑定 `kaleidoscope_nether:doll`，状态包含 `facing`（4 方向）与 `waterlogged`（boolean，借 `minecraft:barrier` / `minecraft:barrier[waterlogged=true]` 并配置 `fluid_state: water`），`entity_renderer` 使用 `display_transform: none`。
-- **穿戴与转换**：MC `>=1.21.2` 下方块玩偶带有 `minecraft:equippable`（`slot: head`）可戴在头上；与黏液球或黏土球无序合成可转为可投掷/摆放的实体玩偶 `entity_doll_<n>`（绑定 `kaleidoscope_nether:entity_doll`）。
+- **穿戴与转换**：MC `>=1.21.2` 下方块玩偶带有 `minecraft:equippable`（`slot: head`）可戴在头上；与黏液球或黏土球无序合成可转为可投掷/摆放的实体玩偶 `entity_doll_<n>`（绑定 `kaleidoscope_nether:entity_doll`）。右键方块摆放，右键实体搭载；潜行长按右键蓄力，松开投掷。
 
 ### 🍽️ 5 道下界摆盘菜（NBT 品质持久化）
+
+右键有效方块摆盘，对空气长按右键食用。
 
 联装森罗厨房后，`configuration/block/dish_blocks.yml` 为 5 道可摆放盘菜绑定 `kaleidoscopecookery:source_dish` 行为（对应物品绑定 `kaleidoscopecookery:source_dish_item`）：
 

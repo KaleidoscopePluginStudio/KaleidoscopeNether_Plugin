@@ -234,11 +234,14 @@ public final class NetherEffects extends LivingEffects implements AutoCloseable 
 
     @Override
     protected void departed(LivingEntity actor) {
-        this.crimsonUsers.remove(actor.getUniqueId());
-        DamageArmorHooks.instance().setActive(this.plugin, DamageArmorHooks.Stage.ARMOR, !this.crimsonUsers.isEmpty());
-        this.striderUsers.remove(actor.getUniqueId());
-        this.ghostSynced.remove(actor.getUniqueId());
-        syncSpeedHook();
+        UUID id = actor.getUniqueId();
+        if (this.crimsonUsers.remove(id)) {
+            DamageArmorHooks.instance().setActive(this.plugin, DamageArmorHooks.Stage.ARMOR, !this.crimsonUsers.isEmpty());
+        }
+        if (this.striderUsers.remove(id)) {
+            syncSpeedHook();
+        }
+        this.ghostSynced.remove(id);
         this.tropicalProjection.departed(actor);
     }
 

@@ -21,6 +21,7 @@ import ict.minesunshineone.nether.recipe.BootUpgradeRecipes;
 import ict.minesunshineone.nether.recipe.StarDustRecipes;
 import ict.minesunshineone.nether.ui.NetherRecipeGuide;
 import net.kaleidoscope.cookery.api.CookeryExtensionRegistry;
+import net.kaleidoscope.lib.block.ClientShapes;
 import net.kaleidoscope.lib.block.GuardedBlockItemBehavior;
 import net.kaleidoscope.lib.combat.DamageArmorHooks;
 import net.kaleidoscope.lib.compat.DataComponentCompat;
@@ -211,8 +212,7 @@ public final class KaleidoscopeNetherPlugin extends AddonPlugin {
     public void onEnable() {
         super.onEnable();
         if (!isEnabled()) return;
-        manage(net.kaleidoscope.lib.block.ClientShapes.instance().register(this,
-                SoulCropBehavior.class, NetherVineBehavior.class));
+        manage(ClientShapes.instance().register(this, SoulCropBehavior.class, NetherVineBehavior.class));
         this.platform = NetherPlatform.load();
         registerWorldContent();
         registerCombatAndEffects();
@@ -229,10 +229,9 @@ public final class KaleidoscopeNetherPlugin extends AddonPlugin {
 
         for (NetherVineBehavior.Profile profile : List.of(NetherVineBehavior.TWISTING, NetherVineBehavior.WEEPING)) {
             for (String id : List.of(profile.head(), profile.body())) {
-                BlockBehaviors.register(Key.of(id), (block, section) -> new NetherVineBehavior(block, id.equals(profile.head()), profile));
-                registerBlockShape(id,
-                        state -> profile == NetherVineBehavior.TWISTING ? new double[][]{{4, 0, 4, 12, 16, 12}} : new double[][]{{0, 0, 0, 16, 16, 16}},
-                        false);
+                boolean head = id.equals(profile.head());
+                BlockBehaviors.register(Key.of(id), (block, section) -> new NetherVineBehavior(block, head, profile));
+                registerBlockShape(id, state -> NetherVineBehavior.outline(profile, head, state), false);
             }
             ItemBehaviors.register(Key.of(profile.head()), (pack, path, id, section) ->
                     new GuardedBlockItemBehavior(Key.of(profile.fruit()), Key.of(profile.head())));
@@ -247,9 +246,12 @@ public final class KaleidoscopeNetherPlugin extends AddonPlugin {
                     net.kaleidoscope.lib.hud.BlockHudSnapshot.tr("item." + id.replace(':', '.'),
                             id.equals(SoulCropBehavior.PEPPER) ? "灵魂辣椒" : "迷毒果"));
             BlockBehaviors.register(Key.of(id), (block, config) -> new SoulCropBehavior(block, config, this));
-            registerBlockShape(id,
-                    state -> new double[][]{{0, 0, 0, 16, (state.get(state.<Integer>getProperty("age")) + 1) * 2, 16}},
-                    false);
+            // Opaque height of the cross texture for each age, including reused growth stages.
+            int[] heights = id.equals(SoulCropBehavior.PEPPER)
+                    ? new int[]{7, 7, 11, 13, 14, 16, 16, 16}
+                    : new int[]{9, 9, 9, 16, 16, 16, 16, 16};
+            registerBlockShape(id, state -> new double[][]{
+                    {0, 0, 0, 16, heights[state.get(state.<Integer>getProperty("age"))], 16}}, false);
         }
         getServer().getPluginManager().registerEvents(new SoulCropSickleListener(), this);
     }

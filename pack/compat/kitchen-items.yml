@@ -129,7 +129,7 @@ items:
         id: minecraft:bowl
       lore:
         - <dark_gray><i><lang:tooltip.kaleidoscope_nether.braised_lion_head.maxim>
-        - <dark_gray><i><lang:tooltip.kaleidoscope_nether.placeable>
+        - <dark_gray><i><lang:tooltip.kaleidoscope_nether.place_eat>
     model: kaleidoscope_nether:item/braised_lion_head
     behavior:
       type: kaleidoscopecookery:source_dish_item
@@ -156,7 +156,7 @@ items:
         id: minecraft:bowl
       lore:
         - <dark_gray><i><lang:tooltip.kaleidoscope_nether.braised_pork_rice.maxim>
-        - <dark_gray><i><lang:tooltip.kaleidoscope_nether.placeable>
+        - <dark_gray><i><lang:tooltip.kaleidoscope_nether.place_eat>
     model: kaleidoscope_nether:item/braised_pork_rice
     behavior:
       type: kaleidoscopecookery:source_dish_item
@@ -307,7 +307,7 @@ items:
         id: minecraft:flower_pot
       lore:
         - <dark_gray><i><lang:tooltip.kaleidoscope_nether.corn_carrot_pork_rib_soup.maxim>
-        - <dark_gray><i><lang:tooltip.kaleidoscope_nether.placeable>
+        - <dark_gray><i><lang:tooltip.kaleidoscope_nether.place_eat>
     model: kaleidoscope_nether:item/corn_carrot_pork_rib_soup
     behavior:
       type: kaleidoscopecookery:source_dish_item
@@ -353,7 +353,7 @@ items:
             layers: minecraft:compostable/medium
         minecraft:rarity: common
       lore:
-        - <dark_gray><i><lang:tooltip.kaleidoscope_nether.placeable>
+        - <dark_gray><i><lang:tooltip.kaleidoscope_nether.plant_eat>
     model: kaleidoscope_nether:item/crimson_fruit
     behavior:
       type: kaleidoscope_nether:weeping_cave_vines
@@ -1038,7 +1038,7 @@ items:
           - minecraft:compostable
       lore:
         - <dark_gray><i><lang:tooltip.kaleidoscope_nether.nether_caterpillar_sashimi.maxim>
-        - <dark_gray><i><lang:tooltip.kaleidoscope_nether.placeable>
+        - <dark_gray><i><lang:tooltip.kaleidoscope_nether.place_eat>
     model: kaleidoscope_nether:item/nether_caterpillar_sashimi
     behavior:
       type: kaleidoscopecookery:source_dish_item
@@ -1138,7 +1138,7 @@ items:
             layers: minecraft:compostable/medium
         minecraft:rarity: common
       lore:
-        - <dark_gray><i><lang:tooltip.kaleidoscope_nether.placeable>
+        - <dark_gray><i><lang:tooltip.kaleidoscope_nether.plant_eat>
     model: kaleidoscope_nether:item/poisonous_fruit
     behavior:
       type: block_item
@@ -1401,7 +1401,7 @@ items:
         id: minecraft:bowl
       lore:
         - <dark_gray><i><lang:tooltip.kaleidoscope_nether.soul_lamb_chop.maxim>
-        - <dark_gray><i><lang:tooltip.kaleidoscope_nether.placeable>
+        - <dark_gray><i><lang:tooltip.kaleidoscope_nether.place_eat>
     model: kaleidoscope_nether:item/soul_lamb_chop
     behavior:
       type: kaleidoscopecookery:source_dish_item
@@ -1790,7 +1790,7 @@ items:
             layers: minecraft:compostable/medium
         minecraft:rarity: common
       lore:
-        - <dark_gray><i><lang:tooltip.kaleidoscope_nether.placeable>
+        - <dark_gray><i><lang:tooltip.kaleidoscope_nether.plant_eat>
     model: kaleidoscope_nether:item/warped_fruit
     behavior:
       type: kaleidoscope_nether:twisting_cave_vines

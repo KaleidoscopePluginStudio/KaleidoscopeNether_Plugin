@@ -341,7 +341,7 @@ items:
             layers: minecraft:compostable/medium
         minecraft:rarity: common
       lore:
-        - <dark_gray><i><lang:tooltip.kaleidoscope_nether.placeable>
+        - <dark_gray><i><lang:tooltip.kaleidoscope_nether.plant_eat>
     model: kaleidoscope_nether:item/crimson_fruit
     behavior:
       type: kaleidoscope_nether:weeping_cave_vines
@@ -1117,7 +1117,7 @@ items:
             layers: minecraft:compostable/medium
         minecraft:rarity: common
       lore:
-        - <dark_gray><i><lang:tooltip.kaleidoscope_nether.placeable>
+        - <dark_gray><i><lang:tooltip.kaleidoscope_nether.plant_eat>
     model: kaleidoscope_nether:item/poisonous_fruit
     behavior:
       type: block_item
@@ -1765,7 +1765,7 @@ items:
             layers: minecraft:compostable/medium
         minecraft:rarity: common
       lore:
-        - <dark_gray><i><lang:tooltip.kaleidoscope_nether.placeable>
+        - <dark_gray><i><lang:tooltip.kaleidoscope_nether.plant_eat>
     model: kaleidoscope_nether:item/warped_fruit
     behavior:
       type: kaleidoscope_nether:twisting_cave_vines

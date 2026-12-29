@@ -26,82 +26,98 @@ blocks:
           default: 0
       appearances:
         bites=0,facing=east:
-          state: minecraft:barrier
+          state: "minecraft:iron_trapdoor[facing=north,half=bottom,open=false,powered=true,waterlogged=false]"
+          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/dish/soul_lamb_chop/0
             yaw: 270
         bites=0,facing=north:
-          state: minecraft:barrier
+          state: "minecraft:iron_trapdoor[facing=north,half=bottom,open=false,powered=true,waterlogged=false]"
+          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/dish/soul_lamb_chop/0
             yaw: 180
         bites=0,facing=south:
-          state: minecraft:barrier
+          state: "minecraft:iron_trapdoor[facing=north,half=bottom,open=false,powered=true,waterlogged=false]"
+          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/dish/soul_lamb_chop/0
             yaw: 0
         bites=0,facing=west:
-          state: minecraft:barrier
+          state: "minecraft:iron_trapdoor[facing=north,half=bottom,open=false,powered=true,waterlogged=false]"
+          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/dish/soul_lamb_chop/0
             yaw: 90
         bites=1,facing=east:
-          state: minecraft:barrier
+          state: "minecraft:iron_trapdoor[facing=north,half=bottom,open=false,powered=true,waterlogged=false]"
+          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/dish/soul_lamb_chop/1
             yaw: 270
         bites=1,facing=north:
-          state: minecraft:barrier
+          state: "minecraft:iron_trapdoor[facing=north,half=bottom,open=false,powered=true,waterlogged=false]"
+          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/dish/soul_lamb_chop/1
             yaw: 180
         bites=1,facing=south:
-          state: minecraft:barrier
+          state: "minecraft:iron_trapdoor[facing=north,half=bottom,open=false,powered=true,waterlogged=false]"
+          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/dish/soul_lamb_chop/1
             yaw: 0
         bites=1,facing=west:
-          state: minecraft:barrier
+          state: "minecraft:iron_trapdoor[facing=north,half=bottom,open=false,powered=true,waterlogged=false]"
+          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/dish/soul_lamb_chop/1
             yaw: 90
         bites=2,facing=east:
-          state: minecraft:barrier
+          state: "minecraft:iron_trapdoor[facing=north,half=bottom,open=false,powered=true,waterlogged=false]"
+          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/dish/soul_lamb_chop/2
             yaw: 270
         bites=2,facing=north:
-          state: minecraft:barrier
+          state: "minecraft:iron_trapdoor[facing=north,half=bottom,open=false,powered=true,waterlogged=false]"
+          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/dish/soul_lamb_chop/2
             yaw: 180
         bites=2,facing=south:
-          state: minecraft:barrier
+          state: "minecraft:iron_trapdoor[facing=north,half=bottom,open=false,powered=true,waterlogged=false]"
+          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/dish/soul_lamb_chop/2
             yaw: 0
         bites=2,facing=west:
-          state: minecraft:barrier
+          state: "minecraft:iron_trapdoor[facing=north,half=bottom,open=false,powered=true,waterlogged=false]"
+          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/dish/soul_lamb_chop/2
             yaw: 90
         bites=3,facing=east:
-          state: minecraft:barrier
+          state: "minecraft:iron_trapdoor[facing=north,half=bottom,open=false,powered=true,waterlogged=false]"
+          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/dish/soul_lamb_chop/3
             yaw: 270
         bites=3,facing=north:
-          state: minecraft:barrier
+          state: "minecraft:iron_trapdoor[facing=north,half=bottom,open=false,powered=true,waterlogged=false]"
+          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/dish/soul_lamb_chop/3
             yaw: 180
         bites=3,facing=south:
-          state: minecraft:barrier
+          state: "minecraft:iron_trapdoor[facing=north,half=bottom,open=false,powered=true,waterlogged=false]"
+          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/dish/soul_lamb_chop/3
             yaw: 0
         bites=3,facing=west:
-          state: minecraft:barrier
+          state: "minecraft:iron_trapdoor[facing=north,half=bottom,open=false,powered=true,waterlogged=false]"
+          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/dish/soul_lamb_chop/3
             yaw: 90
@@ -181,102 +197,122 @@ blocks:
           default: 0
       appearances:
         bites=0,facing=east:
-          state: minecraft:barrier
+          state: "minecraft:soul_campfire[facing=east,lit=false,signal_fire=true,waterlogged=false]"
+          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/dish/braised_pork_rice/0
             yaw: 270
         bites=0,facing=north:
-          state: minecraft:barrier
+          state: "minecraft:soul_campfire[facing=east,lit=false,signal_fire=true,waterlogged=false]"
+          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/dish/braised_pork_rice/0
             yaw: 180
         bites=0,facing=south:
-          state: minecraft:barrier
+          state: "minecraft:soul_campfire[facing=east,lit=false,signal_fire=true,waterlogged=false]"
+          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/dish/braised_pork_rice/0
             yaw: 0
         bites=0,facing=west:
-          state: minecraft:barrier
+          state: "minecraft:soul_campfire[facing=east,lit=false,signal_fire=true,waterlogged=false]"
+          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/dish/braised_pork_rice/0
             yaw: 90
         bites=1,facing=east:
-          state: minecraft:barrier
+          state: "minecraft:soul_campfire[facing=east,lit=false,signal_fire=true,waterlogged=false]"
+          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/dish/braised_pork_rice/1
             yaw: 270
         bites=1,facing=north:
-          state: minecraft:barrier
+          state: "minecraft:soul_campfire[facing=east,lit=false,signal_fire=true,waterlogged=false]"
+          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/dish/braised_pork_rice/1
             yaw: 180
         bites=1,facing=south:
-          state: minecraft:barrier
+          state: "minecraft:soul_campfire[facing=east,lit=false,signal_fire=true,waterlogged=false]"
+          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/dish/braised_pork_rice/1
             yaw: 0
         bites=1,facing=west:
-          state: minecraft:barrier
+          state: "minecraft:soul_campfire[facing=east,lit=false,signal_fire=true,waterlogged=false]"
+          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/dish/braised_pork_rice/1
             yaw: 90
         bites=2,facing=east:
-          state: minecraft:barrier
+          state: "minecraft:soul_campfire[facing=east,lit=false,signal_fire=true,waterlogged=false]"
+          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/dish/braised_pork_rice/2
             yaw: 270
         bites=2,facing=north:
-          state: minecraft:barrier
+          state: "minecraft:soul_campfire[facing=east,lit=false,signal_fire=true,waterlogged=false]"
+          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/dish/braised_pork_rice/2
             yaw: 180
         bites=2,facing=south:
-          state: minecraft:barrier
+          state: "minecraft:soul_campfire[facing=east,lit=false,signal_fire=true,waterlogged=false]"
+          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/dish/braised_pork_rice/2
             yaw: 0
         bites=2,facing=west:
-          state: minecraft:barrier
+          state: "minecraft:soul_campfire[facing=east,lit=false,signal_fire=true,waterlogged=false]"
+          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/dish/braised_pork_rice/2
             yaw: 90
         bites=3,facing=east:
-          state: minecraft:barrier
+          state: "minecraft:soul_campfire[facing=east,lit=false,signal_fire=true,waterlogged=false]"
+          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/dish/braised_pork_rice/3
             yaw: 270
         bites=3,facing=north:
-          state: minecraft:barrier
+          state: "minecraft:soul_campfire[facing=east,lit=false,signal_fire=true,waterlogged=false]"
+          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/dish/braised_pork_rice/3
             yaw: 180
         bites=3,facing=south:
-          state: minecraft:barrier
+          state: "minecraft:soul_campfire[facing=east,lit=false,signal_fire=true,waterlogged=false]"
+          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/dish/braised_pork_rice/3
             yaw: 0
         bites=3,facing=west:
-          state: minecraft:barrier
+          state: "minecraft:soul_campfire[facing=east,lit=false,signal_fire=true,waterlogged=false]"
+          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/dish/braised_pork_rice/3
             yaw: 90
         bites=4,facing=east:
-          state: minecraft:barrier
+          state: "minecraft:soul_campfire[facing=east,lit=false,signal_fire=true,waterlogged=false]"
+          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/dish/braised_pork_rice/4
             yaw: 270
         bites=4,facing=north:
-          state: minecraft:barrier
+          state: "minecraft:soul_campfire[facing=east,lit=false,signal_fire=true,waterlogged=false]"
+          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/dish/braised_pork_rice/4
             yaw: 180
         bites=4,facing=south:
-          state: minecraft:barrier
+          state: "minecraft:soul_campfire[facing=east,lit=false,signal_fire=true,waterlogged=false]"
+          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/dish/braised_pork_rice/4
             yaw: 0
         bites=4,facing=west:
-          state: minecraft:barrier
+          state: "minecraft:soul_campfire[facing=east,lit=false,signal_fire=true,waterlogged=false]"
+          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/dish/braised_pork_rice/4
             yaw: 90
@@ -364,122 +400,146 @@ blocks:
           default: 0
       appearances:
         bites=0,facing=east:
-          state: minecraft:barrier
+          state: "minecraft:iron_trapdoor[facing=north,half=bottom,open=false,powered=true,waterlogged=false]"
+          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/dish/braised_lion_head/0
             yaw: 270
         bites=0,facing=north:
-          state: minecraft:barrier
+          state: "minecraft:iron_trapdoor[facing=north,half=bottom,open=false,powered=true,waterlogged=false]"
+          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/dish/braised_lion_head/0
             yaw: 180
         bites=0,facing=south:
-          state: minecraft:barrier
+          state: "minecraft:iron_trapdoor[facing=north,half=bottom,open=false,powered=true,waterlogged=false]"
+          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/dish/braised_lion_head/0
             yaw: 0
         bites=0,facing=west:
-          state: minecraft:barrier
+          state: "minecraft:iron_trapdoor[facing=north,half=bottom,open=false,powered=true,waterlogged=false]"
+          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/dish/braised_lion_head/0
             yaw: 90
         bites=1,facing=east:
-          state: minecraft:barrier
+          state: "minecraft:iron_trapdoor[facing=north,half=bottom,open=false,powered=true,waterlogged=false]"
+          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/dish/braised_lion_head/1
             yaw: 270
         bites=1,facing=north:
-          state: minecraft:barrier
+          state: "minecraft:iron_trapdoor[facing=north,half=bottom,open=false,powered=true,waterlogged=false]"
+          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/dish/braised_lion_head/1
             yaw: 180
         bites=1,facing=south:
-          state: minecraft:barrier
+          state: "minecraft:iron_trapdoor[facing=north,half=bottom,open=false,powered=true,waterlogged=false]"
+          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/dish/braised_lion_head/1
             yaw: 0
         bites=1,facing=west:
-          state: minecraft:barrier
+          state: "minecraft:iron_trapdoor[facing=north,half=bottom,open=false,powered=true,waterlogged=false]"
+          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/dish/braised_lion_head/1
             yaw: 90
         bites=2,facing=east:
-          state: minecraft:barrier
+          state: "minecraft:iron_trapdoor[facing=north,half=bottom,open=false,powered=true,waterlogged=false]"
+          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/dish/braised_lion_head/2
             yaw: 270
         bites=2,facing=north:
-          state: minecraft:barrier
+          state: "minecraft:iron_trapdoor[facing=north,half=bottom,open=false,powered=true,waterlogged=false]"
+          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/dish/braised_lion_head/2
             yaw: 180
         bites=2,facing=south:
-          state: minecraft:barrier
+          state: "minecraft:iron_trapdoor[facing=north,half=bottom,open=false,powered=true,waterlogged=false]"
+          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/dish/braised_lion_head/2
             yaw: 0
         bites=2,facing=west:
-          state: minecraft:barrier
+          state: "minecraft:iron_trapdoor[facing=north,half=bottom,open=false,powered=true,waterlogged=false]"
+          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/dish/braised_lion_head/2
             yaw: 90
         bites=3,facing=east:
-          state: minecraft:barrier
+          state: "minecraft:iron_trapdoor[facing=north,half=bottom,open=false,powered=true,waterlogged=false]"
+          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/dish/braised_lion_head/3
             yaw: 270
         bites=3,facing=north:
-          state: minecraft:barrier
+          state: "minecraft:iron_trapdoor[facing=north,half=bottom,open=false,powered=true,waterlogged=false]"
+          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/dish/braised_lion_head/3
             yaw: 180
         bites=3,facing=south:
-          state: minecraft:barrier
+          state: "minecraft:iron_trapdoor[facing=north,half=bottom,open=false,powered=true,waterlogged=false]"
+          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/dish/braised_lion_head/3
             yaw: 0
         bites=3,facing=west:
-          state: minecraft:barrier
+          state: "minecraft:iron_trapdoor[facing=north,half=bottom,open=false,powered=true,waterlogged=false]"
+          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/dish/braised_lion_head/3
             yaw: 90
         bites=4,facing=east:
-          state: minecraft:barrier
+          state: "minecraft:iron_trapdoor[facing=north,half=bottom,open=false,powered=true,waterlogged=false]"
+          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/dish/braised_lion_head/4
             yaw: 270
         bites=4,facing=north:
-          state: minecraft:barrier
+          state: "minecraft:iron_trapdoor[facing=north,half=bottom,open=false,powered=true,waterlogged=false]"
+          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/dish/braised_lion_head/4
             yaw: 180
         bites=4,facing=south:
-          state: minecraft:barrier
+          state: "minecraft:iron_trapdoor[facing=north,half=bottom,open=false,powered=true,waterlogged=false]"
+          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/dish/braised_lion_head/4
             yaw: 0
         bites=4,facing=west:
-          state: minecraft:barrier
+          state: "minecraft:iron_trapdoor[facing=north,half=bottom,open=false,powered=true,waterlogged=false]"
+          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/dish/braised_lion_head/4
             yaw: 90
         bites=5,facing=east:
-          state: minecraft:barrier
+          state: "minecraft:iron_trapdoor[facing=north,half=bottom,open=false,powered=true,waterlogged=false]"
+          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/dish/braised_lion_head/5
             yaw: 270
         bites=5,facing=north:
-          state: minecraft:barrier
+          state: "minecraft:iron_trapdoor[facing=north,half=bottom,open=false,powered=true,waterlogged=false]"
+          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/dish/braised_lion_head/5
             yaw: 180
         bites=5,facing=south:
-          state: minecraft:barrier
+          state: "minecraft:iron_trapdoor[facing=north,half=bottom,open=false,powered=true,waterlogged=false]"
+          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/dish/braised_lion_head/5
             yaw: 0
         bites=5,facing=west:
-          state: minecraft:barrier
+          state: "minecraft:iron_trapdoor[facing=north,half=bottom,open=false,powered=true,waterlogged=false]"
+          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/dish/braised_lion_head/5
             yaw: 90
@@ -575,82 +635,98 @@ blocks:
           default: 0
       appearances:
         bites=0,facing=east:
-          state: minecraft:barrier
+          state: "minecraft:soul_campfire[facing=east,lit=false,signal_fire=true,waterlogged=false]"
+          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/dish/corn_carrot_pork_rib_soup/0
             yaw: 270
         bites=0,facing=north:
-          state: minecraft:barrier
+          state: "minecraft:soul_campfire[facing=east,lit=false,signal_fire=true,waterlogged=false]"
+          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/dish/corn_carrot_pork_rib_soup/0
             yaw: 180
         bites=0,facing=south:
-          state: minecraft:barrier
+          state: "minecraft:soul_campfire[facing=east,lit=false,signal_fire=true,waterlogged=false]"
+          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/dish/corn_carrot_pork_rib_soup/0
             yaw: 0
         bites=0,facing=west:
-          state: minecraft:barrier
+          state: "minecraft:soul_campfire[facing=east,lit=false,signal_fire=true,waterlogged=false]"
+          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/dish/corn_carrot_pork_rib_soup/0
             yaw: 90
         bites=1,facing=east:
-          state: minecraft:barrier
+          state: "minecraft:soul_campfire[facing=east,lit=false,signal_fire=true,waterlogged=false]"
+          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/dish/corn_carrot_pork_rib_soup/1
             yaw: 270
         bites=1,facing=north:
-          state: minecraft:barrier
+          state: "minecraft:soul_campfire[facing=east,lit=false,signal_fire=true,waterlogged=false]"
+          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/dish/corn_carrot_pork_rib_soup/1
             yaw: 180
         bites=1,facing=south:
-          state: minecraft:barrier
+          state: "minecraft:soul_campfire[facing=east,lit=false,signal_fire=true,waterlogged=false]"
+          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/dish/corn_carrot_pork_rib_soup/1
             yaw: 0
         bites=1,facing=west:
-          state: minecraft:barrier
+          state: "minecraft:soul_campfire[facing=east,lit=false,signal_fire=true,waterlogged=false]"
+          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/dish/corn_carrot_pork_rib_soup/1
             yaw: 90
         bites=2,facing=east:
-          state: minecraft:barrier
+          state: "minecraft:soul_campfire[facing=east,lit=false,signal_fire=true,waterlogged=false]"
+          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/dish/corn_carrot_pork_rib_soup/2
             yaw: 270
         bites=2,facing=north:
-          state: minecraft:barrier
+          state: "minecraft:soul_campfire[facing=east,lit=false,signal_fire=true,waterlogged=false]"
+          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/dish/corn_carrot_pork_rib_soup/2
             yaw: 180
         bites=2,facing=south:
-          state: minecraft:barrier
+          state: "minecraft:soul_campfire[facing=east,lit=false,signal_fire=true,waterlogged=false]"
+          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/dish/corn_carrot_pork_rib_soup/2
             yaw: 0
         bites=2,facing=west:
-          state: minecraft:barrier
+          state: "minecraft:soul_campfire[facing=east,lit=false,signal_fire=true,waterlogged=false]"
+          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/dish/corn_carrot_pork_rib_soup/2
             yaw: 90
         bites=3,facing=east:
-          state: minecraft:barrier
+          state: "minecraft:soul_campfire[facing=east,lit=false,signal_fire=true,waterlogged=false]"
+          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/dish/corn_carrot_pork_rib_soup/3
             yaw: 270
         bites=3,facing=north:
-          state: minecraft:barrier
+          state: "minecraft:soul_campfire[facing=east,lit=false,signal_fire=true,waterlogged=false]"
+          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/dish/corn_carrot_pork_rib_soup/3
             yaw: 180
         bites=3,facing=south:
-          state: minecraft:barrier
+          state: "minecraft:soul_campfire[facing=east,lit=false,signal_fire=true,waterlogged=false]"
+          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/dish/corn_carrot_pork_rib_soup/3
             yaw: 0
         bites=3,facing=west:
-          state: minecraft:barrier
+          state: "minecraft:soul_campfire[facing=east,lit=false,signal_fire=true,waterlogged=false]"
+          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/dish/corn_carrot_pork_rib_soup/3
             yaw: 90
@@ -730,82 +806,98 @@ blocks:
           default: 0
       appearances:
         bites=0,facing=east:
-          state: minecraft:barrier
+          state: "minecraft:iron_trapdoor[facing=north,half=bottom,open=false,powered=true,waterlogged=false]"
+          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/dish/nether_caterpillar_sashimi/0
             yaw: 270
         bites=0,facing=north:
-          state: minecraft:barrier
+          state: "minecraft:iron_trapdoor[facing=north,half=bottom,open=false,powered=true,waterlogged=false]"
+          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/dish/nether_caterpillar_sashimi/0
             yaw: 180
         bites=0,facing=south:
-          state: minecraft:barrier
+          state: "minecraft:iron_trapdoor[facing=north,half=bottom,open=false,powered=true,waterlogged=false]"
+          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/dish/nether_caterpillar_sashimi/0
             yaw: 0
         bites=0,facing=west:
-          state: minecraft:barrier
+          state: "minecraft:iron_trapdoor[facing=north,half=bottom,open=false,powered=true,waterlogged=false]"
+          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/dish/nether_caterpillar_sashimi/0
             yaw: 90
         bites=1,facing=east:
-          state: minecraft:barrier
+          state: "minecraft:iron_trapdoor[facing=north,half=bottom,open=false,powered=true,waterlogged=false]"
+          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/dish/nether_caterpillar_sashimi/1
             yaw: 270
         bites=1,facing=north:
-          state: minecraft:barrier
+          state: "minecraft:iron_trapdoor[facing=north,half=bottom,open=false,powered=true,waterlogged=false]"
+          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/dish/nether_caterpillar_sashimi/1
             yaw: 180
         bites=1,facing=south:
-          state: minecraft:barrier
+          state: "minecraft:iron_trapdoor[facing=north,half=bottom,open=false,powered=true,waterlogged=false]"
+          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/dish/nether_caterpillar_sashimi/1
             yaw: 0
         bites=1,facing=west:
-          state: minecraft:barrier
+          state: "minecraft:iron_trapdoor[facing=north,half=bottom,open=false,powered=true,waterlogged=false]"
+          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/dish/nether_caterpillar_sashimi/1
             yaw: 90
         bites=2,facing=east:
-          state: minecraft:barrier
+          state: "minecraft:iron_trapdoor[facing=north,half=bottom,open=false,powered=true,waterlogged=false]"
+          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/dish/nether_caterpillar_sashimi/2
             yaw: 270
         bites=2,facing=north:
-          state: minecraft:barrier
+          state: "minecraft:iron_trapdoor[facing=north,half=bottom,open=false,powered=true,waterlogged=false]"
+          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/dish/nether_caterpillar_sashimi/2
             yaw: 180
         bites=2,facing=south:
-          state: minecraft:barrier
+          state: "minecraft:iron_trapdoor[facing=north,half=bottom,open=false,powered=true,waterlogged=false]"
+          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/dish/nether_caterpillar_sashimi/2
             yaw: 0
         bites=2,facing=west:
-          state: minecraft:barrier
+          state: "minecraft:iron_trapdoor[facing=north,half=bottom,open=false,powered=true,waterlogged=false]"
+          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/dish/nether_caterpillar_sashimi/2
             yaw: 90
         bites=3,facing=east:
-          state: minecraft:barrier
+          state: "minecraft:iron_trapdoor[facing=north,half=bottom,open=false,powered=true,waterlogged=false]"
+          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/dish/nether_caterpillar_sashimi/3
             yaw: 270
         bites=3,facing=north:
-          state: minecraft:barrier
+          state: "minecraft:iron_trapdoor[facing=north,half=bottom,open=false,powered=true,waterlogged=false]"
+          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/dish/nether_caterpillar_sashimi/3
             yaw: 180
         bites=3,facing=south:
-          state: minecraft:barrier
+          state: "minecraft:iron_trapdoor[facing=north,half=bottom,open=false,powered=true,waterlogged=false]"
+          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/dish/nether_caterpillar_sashimi/3
             yaw: 0
         bites=3,facing=west:
-          state: minecraft:barrier
+          state: "minecraft:iron_trapdoor[facing=north,half=bottom,open=false,powered=true,waterlogged=false]"
+          transparent: true
           entity_renderer:
             item: show:kaleidoscope_nether/dish/nether_caterpillar_sashimi/3
             yaw: 90
