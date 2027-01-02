@@ -60,7 +60,7 @@ public final class StarDustListener implements Listener {
         dust.subtract(1);
         event.setCurrentItem(cursorDust ? replacement : dust);
         event.getView().setCursor(cursorDust ? dust : replacement);
-        if (extra != null) player.getInventory().addItem(extra).values().forEach(left -> player.getWorld().dropItem(player.getLocation(), left));
+        if (extra != null) Items.give(player, extra);
         player.getWorld().playSound(player.getLocation(), "kaleidoscope_nether:star_dust_repair", .8f, 1);
     }
 }

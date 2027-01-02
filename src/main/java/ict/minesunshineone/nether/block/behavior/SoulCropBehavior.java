@@ -31,7 +31,13 @@ import java.util.*;
 /** Soul-soil crop: native random ticks, no light/soil-bonus calculation or idle task. */
 public final class SoulCropBehavior extends BukkitBlockBehavior implements RandomTickBlock,BonemealableBlock {
     public static final String POISON="kaleidoscope_nether:poisonous_fruit",PEPPER="kaleidoscope_nether:soul_pepper",SEED="kaleidoscopecookery:chili_seed";
+    private static volatile org.bukkit.block.data.BlockData airData;
     private final IntegerProperty age;private final CropBlockBehavior bonemeal;private final KaleidoscopeNetherPlugin plugin;private final boolean poisonous;
+    private static org.bukkit.block.data.BlockData airData() {
+        var cached = airData;
+        if (cached == null) { cached = Material.AIR.createBlockData(); airData = cached; }
+        return cached;
+    }
     public SoulCropBehavior(BlockDefinition block,ConfigSection config,KaleidoscopeNetherPlugin plugin){super(block);this.plugin=plugin;poisonous=block.id().asString().equals(POISON);age=(IntegerProperty)block.getProperty("age");bonemeal=CropBlockBehavior.FACTORY.create(block,CropSettings.of(block).growthSection(config));}
     public static SoulCropBehavior from(ImmutableBlockState state){return state==null?null:state.behavior().getFirst(SoulCropBehavior.class);}
     @Override public ImmutableBlockState updateStateForPlacement(BlockPlaceContext context,ImmutableBlockState state){return state.with(age,0);}
@@ -49,16 +55,17 @@ public final class SoulCropBehavior extends BukkitBlockBehavior implements Rando
         var entity=EntityProxy.INSTANCE.getBukkitEntity(args[3]);
         boolean applyPoison=poisonous&&entity instanceof Player player
                 &&player.getGameMode()!=GameMode.CREATIVE&&player.getGameMode()!=GameMode.SPECTATOR;
-        boolean ravager=entity instanceof org.bukkit.entity.Ravager;
+        boolean ravager=!applyPoison&&entity instanceof org.bukkit.entity.Ravager;
         if(!applyPoison&&!ravager)return;
-        var pos=LocationUtils.fromBlockPos(args[2]);var world=LevelProxy.INSTANCE.getWorld(args[1]);var at=new Location(world,pos.x(),pos.y(),pos.z());
-        if(!Bukkit.isOwnedByCurrentRegion(entity)||!Bukkit.isOwnedByCurrentRegion(at)||entity.getWorld()!=world||!entity.isValid()||entity.isDead())return;
-        var state=BlockStateUtils.getNullableCustomBlockState(args[0]);if(from(state)!=this||CraftEngineBlocks.getCustomBlockState(at.getBlock())!=state)return;
-        if(!new io.papermc.paper.event.entity.EntityInsideBlockEvent(entity,at.getBlock()).callEvent()||!Bukkit.isOwnedByCurrentRegion(entity)||entity.getWorld()!=world||CraftEngineBlocks.getCustomBlockState(at.getBlock())!=state)return;
+        var pos=LocationUtils.fromBlockPos(args[2]);var world=LevelProxy.INSTANCE.getWorld(args[1]);
+        var bukkitBlock=world.getBlockAt(pos.x(),pos.y(),pos.z());
+        if(!Bukkit.isOwnedByCurrentRegion(entity)||!Bukkit.isOwnedByCurrentRegion(bukkitBlock)||entity.getWorld()!=world||!entity.isValid()||entity.isDead())return;
+        var state=BlockStateUtils.getNullableCustomBlockState(args[0]);if(from(state)!=this||CraftEngineBlocks.getCustomBlockState(bukkitBlock)!=state)return;
+        if(!new io.papermc.paper.event.entity.EntityInsideBlockEvent(entity,bukkitBlock).callEvent()||!Bukkit.isOwnedByCurrentRegion(entity)||entity.getWorld()!=world||CraftEngineBlocks.getCustomBlockState(bukkitBlock)!=state)return;
         if(applyPoison)plugin.effects().plantPoison((Player)entity);
         if(ravager){
-            var event=new org.bukkit.event.entity.EntityChangeBlockEvent(entity,at.getBlock(),Material.AIR.createBlockData());event.setCancelled(!GameRuleCompat.mobGriefing(world));event.callEvent();
-            if(!event.isCancelled()&&Bukkit.isOwnedByCurrentRegion(entity)&&entity.isValid()&&!entity.isDead()&&entity.getWorld()==world&&CraftEngineBlocks.getCustomBlockState(at.getBlock())==state)LevelWriterProxy.INSTANCE.destroyBlock(args[1],args[2],true);
+            var event=new org.bukkit.event.entity.EntityChangeBlockEvent(entity,bukkitBlock,airData());event.setCancelled(!GameRuleCompat.mobGriefing(world));event.callEvent();
+            if(!event.isCancelled()&&Bukkit.isOwnedByCurrentRegion(entity)&&entity.isValid()&&!entity.isDead()&&entity.getWorld()==world&&CraftEngineBlocks.getCustomBlockState(bukkitBlock)==state)LevelWriterProxy.INSTANCE.destroyBlock(args[1],args[2],true);
         }
     }
     @Override public InteractionResult useOnBlock(UseOnContext context,ImmutableBlockState state){

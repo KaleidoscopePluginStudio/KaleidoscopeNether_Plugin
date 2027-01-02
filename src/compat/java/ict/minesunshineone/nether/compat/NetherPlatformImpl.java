@@ -3,7 +3,7 @@ package ict.minesunshineone.nether.compat;
 import ict.minesunshineone.nether.NetherPlatform;
 import net.kaleidoscope.lib.combat.RangedActors;
 import net.kaleidoscope.lib.compat.EntityClassResolver;
-import net.kaleidoscope.lib.compat.ItemCompat;
+import net.kaleidoscope.lib.hook.ActiveHook;
 import net.minecraft.core.BlockPos;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -12,32 +12,26 @@ import net.minecraft.world.entity.ai.goal.WrappedGoal;
 import net.minecraft.world.entity.ai.memory.MemoryModuleType;
 import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.HitResult;
-import net.momirealms.craftengine.bukkit.api.BukkitAdaptor;
-import net.momirealms.craftengine.bukkit.util.BlockStateUtils;
 import net.momirealms.craftengine.proxy.bukkit.craftbukkit.damage.CraftDamageSourceProxy;
 import net.momirealms.craftengine.proxy.bukkit.craftbukkit.entity.CraftEntityProxy;
 import net.momirealms.craftengine.proxy.minecraft.world.entity.EntityProxy;
 import org.bukkit.Bukkit;
-import org.bukkit.Location;
-import org.bukkit.Material;
 import org.bukkit.damage.DamageSource;
 import org.bukkit.entity.AreaEffectCloud;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Mob;
 import org.bukkit.entity.Player;
 import org.bukkit.entity.Snowball;
-import org.bukkit.inventory.ItemStack;
 
 import java.lang.invoke.MethodHandle;
 import java.lang.invoke.MethodHandles;
 import java.lang.invoke.MethodType;
 import java.util.UUID;
 import java.util.function.BiConsumer;
+import java.util.function.BiFunction;
 import java.util.function.BiPredicate;
-import java.util.function.BooleanSupplier;
 import java.util.function.Consumer;
 import java.util.function.Function;
 import java.util.function.IntFunction;
@@ -70,12 +64,12 @@ public final class NetherPlatformImpl implements NetherPlatform {
     }
 
     private static net.minecraft.world.entity.LivingEntity nativeLiving(LivingEntity actor) {
-        return (net.minecraft.world.entity.LivingEntity) BukkitAdaptor.adapt(actor).minecraftEntity();
+        return (net.minecraft.world.entity.LivingEntity) CraftEntityProxy.INSTANCE.getEntity(actor);
     }
 
     @Override
     public boolean inNether(LivingEntity actor) {
-        return BukkitAdaptor.adapt(actor).minecraftEntity() instanceof Entity entity
+        return CraftEntityProxy.INSTANCE.getEntity(actor) instanceof Entity entity
                 && entity.level().dimension().equals(Level.NETHER);
     }
 
@@ -136,21 +130,6 @@ public final class NetherPlatformImpl implements NetherPlatform {
     }
 
     @Override
-    public org.bukkit.block.Block below(LivingEntity actor, boolean affectsMovement) {
-        net.minecraft.world.entity.LivingEntity nativeActor = nativeLiving(actor);
-        BlockPos pos = affectsMovement ? nativeActor.getBlockPosBelowThatAffectsMyMovement() : nativeActor.getOnPos();
-        Location location = new Location(actor.getWorld(), pos.getX(), pos.getY(), pos.getZ());
-        return Bukkit.isOwnedByCurrentRegion(location) && actor.getWorld().isChunkLoaded(pos.getX() >> 4, pos.getZ() >> 4)
-                ? location.getBlock()
-                : null;
-    }
-
-    @Override
-    public float friction(org.bukkit.block.Block block) {
-        return ((Block) BlockStateUtils.getBlockOwner(BlockStateUtils.blockDataToBlockState(block.getBlockData()))).getFriction();
-    }
-
-    @Override
     public Float belowFriction(LivingEntity actor) {
         net.minecraft.world.entity.LivingEntity nativeActor = nativeLiving(actor);
         BlockPos pos = nativeActor.getBlockPosBelowThatAffectsMyMovement();
@@ -192,22 +171,11 @@ public final class NetherPlatformImpl implements NetherPlatform {
     }
 
     @Override
-    public boolean hasItemCooldown(Player player, ItemStack stack) {
-        return ItemCompat.hasCooldown(player, stack);
-    }
-
-    @Override
-    public void setItemCooldown(Player player, ItemStack stack, int ticks) {
-        ItemCompat.setCooldown(player, stack, ticks);
-    }
-
-    @Override
     public boolean isAffectedByPotions(LivingEntity target) {
         return ((net.minecraft.world.entity.LivingEntity) CraftEntityProxy.INSTANCE.getEntity(target)).isAffectedByPotions();
     }
 
-    @Override
-    public boolean canReceiveEffect(Object nativeLivingEntity, Object nativeMobEffectInstance) {
+    private static boolean canReceiveEffect(Object nativeLivingEntity, Object nativeMobEffectInstance) {
         return ((net.minecraft.world.entity.LivingEntity) nativeLivingEntity)
                 .canBeAffected((MobEffectInstance) nativeMobEffectInstance);
     }
@@ -221,7 +189,7 @@ public final class NetherPlatformImpl implements NetherPlatform {
 
     @Override
     public void shootFromRotation(Snowball projectile, Object nativeShooter, float pitch, float yaw, float roll, float speed, float divergence) {
-        ((Projectile) BukkitAdaptor.adapt(projectile).minecraftEntity())
+        ((Projectile) CraftEntityProxy.INSTANCE.getEntity(projectile))
                 .shootFromRotation((Entity) nativeShooter, pitch, yaw, roll, speed, divergence);
     }
 
@@ -236,14 +204,14 @@ public final class NetherPlatformImpl implements NetherPlatform {
     }
 
     @Override
-    public ActiveHook installSpeedHook(Function<Object, Float> speedCallback, BooleanSupplier speedActive) {
-        return new NetherSpeedHook(speedCallback, speedActive);
+    public ActiveHook installSpeedHook(Function<Object, Float> speedCallback, boolean initiallyActive) {
+        return NetherSpeedHook.install(speedCallback, initiallyActive);
     }
 
     @Override
     public ActiveHook installBlazeHeartHooks(Consumer<Object> tick, BiPredicate<Object, Object> hit,
-                                             Predicate<Object> skipEntityHit, BooleanSupplier active) {
-        return new BlazeHeartCompat(tick, hit, skipEntityHit, active);
+                                             Predicate<Object> skipEntityHit, boolean initiallyActive) {
+        return BlazeHeartCompat.install(tick, hit, skipEntityHit, initiallyActive);
     }
 
     @Override
@@ -252,8 +220,9 @@ public final class NetherPlatformImpl implements NetherPlatform {
     }
 
     @Override
-    public ActiveHook installPoisonCloudHooks(ClassLoader loader, Predicate<Object> marked, BiPredicate<Object, Object> eligible,
-                                              Predicate<Object[]> guard, BiConsumer<Object, Object> effect, BooleanSupplier active) {
-        return new PoisonCloudHooks(loader, marked, eligible, guard, effect, active);
+    public ActiveHook installPoisonCloudHooks(Predicate<Object> marked, BiPredicate<Object, Object> eligible,
+                                              BiFunction<Object, Object, Boolean> guard, BiConsumer<Object, Object> effect,
+                                              boolean initiallyActive) {
+        return new PoisonCloudHooks(marked, eligible, guard, NetherPlatformImpl::canReceiveEffect, effect, initiallyActive);
     }
 }

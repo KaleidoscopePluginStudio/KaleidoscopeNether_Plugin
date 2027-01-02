@@ -1,12 +1,11 @@
 package ict.minesunshineone.nether.compat;
 
-import ict.minesunshineone.nether.NetherPlatform;
 import net.kaleidoscope.lib.compat.NativeHookInstaller;
+import net.kaleidoscope.lib.hook.ActiveHook;
 import net.kaleidoscope.lib.hook.NativeHookRegistry;
 import net.minecraft.world.entity.LivingEntity;
 import net.momirealms.craftengine.libraries.bytebuddy.asm.Advice;
 
-import java.util.function.BooleanSupplier;
 import java.util.function.Function;
 
 import static net.momirealms.craftengine.libraries.bytebuddy.matcher.ElementMatchers.named;
@@ -17,41 +16,30 @@ import static net.momirealms.craftengine.libraries.bytebuddy.matcher.ElementMatc
  * Multi-version (1.21.1-26.3) LivingEntity.getBlockSpeedFactor hook via NativeHookRegistry dynamic slot & activeMask.
  * Slot stays inactive while 0 entities hold Tropical Strider (~0.5ns idle fast path).
  */
-final class NetherSpeedHook implements NetherPlatform.ActiveHook {
+final class NetherSpeedHook {
     public static final String KEY_SPEED = "kaleidoscope_nether:speed";
     private static final String TARGET = "net.minecraft.world.entity.LivingEntity";
 
-    private final NativeHookInstaller.SlottedHook hook;
-    private final BooleanSupplier activeCheck;
+    private NetherSpeedHook() {
+    }
 
-    NetherSpeedHook(Function<Object, Float> callback, BooleanSupplier activeCheck) {
+    static ActiveHook install(Function<Object, Float> callback, boolean initiallyActive) {
         try {
             LivingEntity.class.getDeclaredMethod("getBlockSpeedFactor");
         } catch (NoSuchMethodException error) {
             throw new IllegalStateException("Native LivingEntity.getBlockSpeedFactor unavailable", error);
         }
-        this.activeCheck = activeCheck;
-        this.hook = NativeHookInstaller.installSlotted(
+        return NativeHookInstaller.installSlotted(
                 LivingEntity.class.getClassLoader(),
                 KEY_SPEED,
                 callback,
                 named(TARGET),
                 1,
                 false,
-                activeCheck.getAsBoolean(),
+                initiallyActive,
                 slot -> (builder, type, loader, module, domain) -> builder.visit(
                         NativeHookInstaller.adviceForSlot(SpeedAdvice.class, slot)
                                 .on(named("getBlockSpeedFactor").and(takesArguments(0)).and(returns(float.class)))));
-    }
-
-    @Override
-    public void syncActive() {
-        this.hook.setActive(this.activeCheck.getAsBoolean());
-    }
-
-    @Override
-    public void close() {
-        this.hook.close();
     }
 
     public static final class SpeedAdvice {

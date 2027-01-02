@@ -8,9 +8,7 @@ import net.momirealms.craftengine.core.plugin.config.ConfigSection;
 import net.momirealms.craftengine.core.util.Key;
 
 public final class StarDustRecipes extends ItemRecipeCatalog<StarDustRecipes.Source, StarDustRecipes.Index> implements net.kaleidoscope.lib.recipe.GameplayCatalog.Recipes {
-    public record Upgrade(Set<String> inputs, String result, int count, String recipeId) {
-        public Upgrade(Set<String> inputs, String result, int count) { this(inputs, result, count, null); }
-    }
+    public record Upgrade(Set<String> inputs, String result, int count, String recipeId) { }
     record Source(List<String> selectors, List<String> fallback, String result, int count) { }
     record Index(Map<Key, Upgrade> recipes, Map<String, Upgrade> byInput) { }
 

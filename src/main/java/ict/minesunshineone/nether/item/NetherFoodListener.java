@@ -5,6 +5,7 @@ import net.kaleidoscope.lib.recipe.ItemPolicy;
 import net.kaleidoscope.lib.scheduler.SafeScheduler;
 import ict.minesunshineone.nether.NetherPlatform;
 import ict.minesunshineone.nether.plugin.KaleidoscopeNetherPlugin;
+import net.kaleidoscope.lib.compat.ItemCompat;
 import net.kaleidoscope.lib.compat.RespawnCompat;
 import net.kaleidoscope.lib.item.Items;
 import net.kyori.adventure.text.Component;
@@ -43,10 +44,6 @@ public final class NetherFoodListener extends ItemBehavior implements Listener {
         this.platform = platform;
     }
 
-    public void reload() {
-        this.plugin.reloadFoodParameters();
-    }
-
     @Override
     public InteractionResult use(net.momirealms.craftengine.core.world.World world,
                                  net.momirealms.craftengine.core.entity.player.Player player,
@@ -59,7 +56,7 @@ public final class NetherFoodListener extends ItemBehavior implements Listener {
             return InteractionResult.FAIL;
         }
         ItemStack stack = (ItemStack) player.getItemInHand(hand).platformItem();
-        return !ItemPolicy.consumable(STEAK) || !this.plugin.parameters().steakEnabled() || this.platform.hasItemCooldown(actor, stack)
+        return !ItemPolicy.consumable(STEAK) || !this.plugin.parameters().steakEnabled() || ItemCompat.hasCooldown(actor, stack)
                 ? InteractionResult.FAIL
                 : InteractionResult.PASS;
     }
@@ -75,7 +72,7 @@ public final class NetherFoodListener extends ItemBehavior implements Listener {
         if (item.getType() != org.bukkit.Material.APPLE || !Items.id(item).equals(STEAK)) {
             return;
         }
-        if (!this.plugin.parameters().steakEnabled() || this.platform.hasItemCooldown(event.getPlayer(), item)) {
+        if (!this.plugin.parameters().steakEnabled() || ItemCompat.hasCooldown(event.getPlayer(), item)) {
             event.setCancelled(true);
             return;
         }
@@ -90,7 +87,7 @@ public final class NetherFoodListener extends ItemBehavior implements Listener {
         }
         String id = Items.id(food);
         if (STEAK.equals(id)) {
-            this.platform.setItemCooldown(player, food, this.plugin.parameters().steakCooldown());
+            ItemCompat.setCooldown(player, food, this.plugin.parameters().steakCooldown());
         } else if (!ItemPolicy.special(id) || !plugin.features().enabled("food-effects") || !net.kaleidoscope.lib.recipe.GameplaySettings.foodEnabled(id)) {
             // Cooldown settlement above is not a food buff and must never be skipped.
             return;

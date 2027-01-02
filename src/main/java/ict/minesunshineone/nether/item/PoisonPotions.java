@@ -8,6 +8,7 @@ import ict.minesunshineone.nether.plugin.KaleidoscopeNetherPlugin;
 import net.kaleidoscope.lib.combat.RangedActors;
 import net.kaleidoscope.lib.compat.DataComponentCompat;
 import net.kaleidoscope.lib.effect.EffectEntities;
+import net.kaleidoscope.lib.hook.ActiveHook;
 import net.kaleidoscope.lib.item.Items;
 import net.momirealms.craftengine.core.item.component.DataComponentKeys;
 import net.momirealms.craftengine.proxy.minecraft.world.entity.EntityProxy;
@@ -19,7 +20,6 @@ import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
 import org.bukkit.entity.AbstractArrow;
 import org.bukkit.entity.AreaEffectCloud;
-import org.bukkit.entity.Entity;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.entity.ThrownPotion;
@@ -33,6 +33,7 @@ import org.bukkit.event.entity.PotionSplashEvent;
 import org.bukkit.event.entity.ProjectileLaunchEvent;
 import org.bukkit.event.world.EntitiesLoadEvent;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.persistence.PersistentDataContainer;
 import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.projectiles.ProjectileSource;
 import org.bukkit.util.BoundingBox;
@@ -41,8 +42,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-import java.util.UUID;
-import java.util.concurrent.ConcurrentHashMap;
 
 public final class PoisonPotions implements Listener, AutoCloseable {
     public static final String EFFECT = "kaleidoscope_nether:mysterious_poison";
@@ -58,8 +57,8 @@ public final class PoisonPotions implements Listener, AutoCloseable {
 
     private final KaleidoscopeNetherPlugin plugin;
     private final NetherPlatform platform;
-    private final Set<UUID> activeClouds = ConcurrentHashMap.newKeySet();
-    private NetherPlatform.ActiveHook hooks;
+    private final TrackedMarkedEntities<AreaEffectCloud> clouds = new TrackedMarkedEntities<>(AreaEffectCloud.class, CLOUD);
+    private ActiveHook hooks;
     private volatile boolean closed;
 
     public PoisonPotions(KaleidoscopeNetherPlugin plugin, NetherPlatform platform) {
@@ -68,66 +67,35 @@ public final class PoisonPotions implements Listener, AutoCloseable {
     }
 
     public boolean hasActiveClouds() {
-        return !this.activeClouds.isEmpty();
-    }
-
-    private void syncCloudHook() {
-        NetherPlatform.ActiveHook active = this.hooks;
-        if (active != null) {
-            active.syncActive();
-        }
-    }
-
-    private void trackCloud(UUID id) {
-        if (this.activeClouds.add(id)) {
-            syncCloudHook();
-        }
-    }
-
-    private void untrackCloud(UUID id) {
-        if (!this.activeClouds.isEmpty() && this.activeClouds.remove(id)) {
-            syncCloudHook();
-        }
+        return this.clouds.hasActive();
     }
 
     public void start() {
         if (!this.closed && this.hooks == null) {
             this.hooks = this.platform.installPoisonCloudHooks(
-                    getClass().getClassLoader(),
                     this::marked,
                     this::customTarget,
                     this::validateRecipient,
                     this::applyCloud,
-                    this::hasActiveClouds
+                    hasActiveClouds()
             );
+            this.clouds.onActiveChanged(() -> this.hooks.setActive(hasActiveClouds()));
         }
     }
 
     @EventHandler
     public void cloudAdded(EntityAddToWorldEvent event) {
-        if (event.getEntity() instanceof AreaEffectCloud cloud
-                && Bukkit.isOwnedByCurrentRegion(cloud)
-                && cloud.getPersistentDataContainer().has(CLOUD, PersistentDataType.BYTE)) {
-            trackCloud(cloud.getUniqueId());
-        }
+        this.clouds.onAdded(event);
     }
 
     @EventHandler
     public void cloudsLoaded(EntitiesLoadEvent event) {
-        for (Entity entity : event.getEntities()) {
-            if (entity instanceof AreaEffectCloud cloud
-                    && Bukkit.isOwnedByCurrentRegion(cloud)
-                    && cloud.getPersistentDataContainer().has(CLOUD, PersistentDataType.BYTE)) {
-                trackCloud(cloud.getUniqueId());
-            }
-        }
+        this.clouds.onLoaded(event);
     }
 
     @EventHandler
     public void cloudRemoved(EntityRemoveFromWorldEvent event) {
-        if (!this.activeClouds.isEmpty() && event.getEntity() instanceof AreaEffectCloud) {
-            untrackCloud(event.getEntity().getUniqueId());
-        }
+        this.clouds.onRemoved(event);
     }
 
     private boolean eligible(LivingEntity target) {
@@ -145,6 +113,9 @@ public final class PoisonPotions implements Listener, AutoCloseable {
         Material type = stack.getType();
         if (type != Material.POTION && type != Material.SPLASH_POTION
                 && type != Material.LINGERING_POTION && type != Material.TIPPED_ARROW) {
+            return false;
+        }
+        if (!stack.hasItemMeta()) {
             return false;
         }
         if (POISON_IDS.contains(Items.id(stack))) {
@@ -211,17 +182,17 @@ public final class PoisonPotions implements Listener, AutoCloseable {
         wanted.forEach(event::setIntensity);
     }
 
-    private static boolean pvp(LivingEntity target, Object source, ThrownPotion potion) {
+    private static boolean pvpAllowed(LivingEntity target, Object source, PersistentDataContainer pdc) {
         if (!(target instanceof Player) || target.getWorld().getPVP()) {
             return true;
         }
-        if (source instanceof Player player) {
-            return Bukkit.isOwnedByCurrentRegion(player) && player.getUniqueId().equals(target.getUniqueId());
+        if (source instanceof Player owner) {
+            return Bukkit.isOwnedByCurrentRegion(owner) && owner.getUniqueId().equals(target.getUniqueId());
         }
         if (source != null) {
             return true;
         }
-        String savedOwner = potion.getPersistentDataContainer().get(CLOUD_PLAYER, PersistentDataType.STRING);
+        String savedOwner = pdc.get(CLOUD_PLAYER, PersistentDataType.STRING);
         return savedOwner == null || target.getUniqueId().toString().equals(savedOwner);
     }
 
@@ -233,7 +204,8 @@ public final class PoisonPotions implements Listener, AutoCloseable {
         }
         LivingEntity source = RangedActors.owner(potion);
         for (LivingEntity target : event.getAffectedEntities()) {
-            if (!eligible(target) || target.getWorld() != potion.getWorld() || !pvp(target, source, potion)) {
+            if (!eligible(target) || target.getWorld() != potion.getWorld()
+                    || !pvpAllowed(target, source, potion.getPersistentDataContainer())) {
                 continue;
             }
             int ticks = NetherEffectRules.poisonSplashTicks(event.getIntensity(target));
@@ -289,30 +261,14 @@ public final class PoisonPotions implements Listener, AutoCloseable {
         if (!this.closed && isPoison(potion.getItem())) {
             AreaEffectCloud cloud = event.getAreaEffectCloud();
             if (cloud.getPersistentDataContainer().has(CLOUD, PersistentDataType.BYTE)) {
-                trackCloud(cloud.getUniqueId());
+                this.clouds.track(cloud.getUniqueId());
             }
         }
     }
 
-    private static boolean cloudPvp(LivingEntity target, AreaEffectCloud cloud) {
-        if (!(target instanceof Player player) || target.getWorld().getPVP()) {
-            return true;
-        }
-        ProjectileSource source = cloud.getSource();
-        if (source instanceof Player owner) {
-            return Bukkit.isOwnedByCurrentRegion(owner) && owner.getUniqueId().equals(player.getUniqueId());
-        }
-        if (source != null) {
-            return true;
-        }
-        String savedOwner = cloud.getPersistentDataContainer().get(CLOUD_PLAYER, PersistentDataType.STRING);
-        return savedOwner == null || player.getUniqueId().toString().equals(savedOwner);
-    }
-
     private boolean marked(Object raw) {
         return !this.closed
-                && !this.activeClouds.isEmpty()
-                && this.activeClouds.contains(EntityProxy.INSTANCE.getUUID(raw))
+                && this.clouds.contains(EntityProxy.INSTANCE.getUUID(raw))
                 && EntityProxy.INSTANCE.getBukkitEntity(raw) instanceof AreaEffectCloud cloud
                 && Bukkit.isOwnedByCurrentRegion(cloud);
     }
@@ -326,41 +282,37 @@ public final class PoisonPotions implements Listener, AutoCloseable {
                 && cloud.isValid()
                 && eligible(target)
                 && target.getWorld() == cloud.getWorld()
-                && cloudPvp(target, cloud);
+                && pvpAllowed(target, cloud.getSource(), cloud.getPersistentDataContainer());
     }
 
-    private boolean validateRecipient(Object[] args) {
-        Object rawCloud = args[0];
-        Object rawTarget = args[1];
+    private Boolean validateRecipient(Object rawCloud, Object rawTarget) {
         if (!(EntityProxy.INSTANCE.getBukkitEntity(rawCloud) instanceof AreaEffectCloud cloud)
                 || !(EntityProxy.INSTANCE.getBukkitEntity(rawTarget) instanceof LivingEntity target)
                 || !Bukkit.isOwnedByCurrentRegion(cloud)
                 || !cloud.isValid()
                 || !eligible(target)
                 || target.getWorld() != cloud.getWorld()) {
-            return false;
+            return Boolean.FALSE;
         }
-        if (cloudPvp(target, cloud)) {
-            return true;
-        }
-        for (Object effect : (List<?>) args[2]) {
-            if (this.platform.canReceiveEffect(rawTarget, effect)) {
-                return true;
-            }
-        }
-        return false;
+        return pvpAllowed(target, cloud.getSource(), cloud.getPersistentDataContainer()) ? Boolean.TRUE : null;
     }
 
     private void applyCloud(Object rawCloud, Object rawTarget) {
-        if (customTarget(rawCloud, rawTarget)) {
-            this.plugin.effects().apply((LivingEntity) EntityProxy.INSTANCE.getBukkitEntity(rawTarget), EFFECT, 375, 0);
+        if (EntityProxy.INSTANCE.getBukkitEntity(rawCloud) instanceof AreaEffectCloud cloud
+                && EntityProxy.INSTANCE.getBukkitEntity(rawTarget) instanceof LivingEntity target
+                && Bukkit.isOwnedByCurrentRegion(cloud)
+                && cloud.isValid()
+                && eligible(target)
+                && target.getWorld() == cloud.getWorld()
+                && pvpAllowed(target, cloud.getSource(), cloud.getPersistentDataContainer())) {
+            this.plugin.effects().apply(target, EFFECT, 375, 0);
         }
     }
 
     @Override
     public void close() {
         this.closed = true;
-        this.activeClouds.clear();
+        this.clouds.clear();
         try {
             if (this.hooks != null) {
                 this.hooks.close();

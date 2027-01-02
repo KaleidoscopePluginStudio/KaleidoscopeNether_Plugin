@@ -15,14 +15,9 @@ import java.util.*;
 public final class BootUpgradeRecipes extends RetainingSectionParser implements net.kaleidoscope.lib.recipe.GameplayCatalog.Recipes {
     private final boolean lavaWalkerEnabled;
 
-    public BootUpgradeRecipes() { this(true); }
     public BootUpgradeRecipes(boolean lavaWalkerEnabled) { this.lavaWalkerEnabled = lavaWalkerEnabled; }
 
-    public record Upgrade(Enchantment enchantment, int level, int experience, int materials, String recipeId) {
-        public Upgrade(Enchantment enchantment, int level, int experience, int materials) {
-            this(enchantment, level, experience, materials, null);
-        }
-    }
+    public record Upgrade(Enchantment enchantment, int level, int experience, int materials, String recipeId) { }
     private final Map<String,Upgrade> pending=new LinkedHashMap<>();private volatile Map<String,Upgrade> recipes=Map.of();
     private final LoadingStage stage=new LoadingStage("nether boot anvil upgrades");
     @Override public Key type(){return Key.of("kaleidoscope_nether:boot_anvil_upgrades");}

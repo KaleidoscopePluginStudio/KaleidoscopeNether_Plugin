@@ -22,14 +22,17 @@ public final class GhastPendantListener implements Listener,AutoCloseable {
     public GhastPendantListener(AddonPlugin plugin) { this.plugin=plugin; }
     public void start() { for(Player player:Bukkit.getOnlinePlayers())schedule(player); }
     private void schedule(Player player) { SafeScheduler.runEntity(plugin, player, () -> refresh(player)); }
+    private static boolean isPendant(org.bukkit.inventory.ItemStack stack) {
+        return stack != null && !stack.isEmpty() && stack.hasItemMeta() && Items.id(stack).equals(ID);
+    }
     private void refresh(Player player) {
         if(closed||!Bukkit.isOwnedByCurrentRegion(player)||!player.isValid()||player.isDead())return;
-        update(player.getUniqueId(),Items.id(player.getInventory().getChestplate()).equals(ID));
+        update(player.getUniqueId(),isPendant(player.getInventory().getChestplate()));
     }
     private void update(UUID id,boolean wearing) { var current=wearers;if(closed)return;if(wearing)current.add(id);else current.remove(id); }
     @EventHandler(priority=EventPriority.MONITOR) public void armor(PlayerArmorChangeEvent event) {
         if(!closed&&Bukkit.isOwnedByCurrentRegion(event.getPlayer())&&event.getSlotType()==PlayerArmorChangeEvent.SlotType.CHEST)
-            update(event.getPlayer().getUniqueId(),Items.id(event.getNewItem()).equals(ID));
+            update(event.getPlayer().getUniqueId(),isPendant(event.getNewItem()));
     }
     @EventHandler(priority=EventPriority.MONITOR) public void join(PlayerJoinEvent event) { schedule(event.getPlayer()); }
     @EventHandler(priority=EventPriority.MONITOR) public void respawn(PlayerRespawnEvent event) { schedule(event.getPlayer()); }

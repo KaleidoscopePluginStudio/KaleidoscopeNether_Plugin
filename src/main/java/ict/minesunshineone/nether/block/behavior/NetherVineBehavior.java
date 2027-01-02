@@ -20,6 +20,4 @@ public final class NetherVineBehavior extends FruitVineBehavior {
         }
         return new double[][]{{0, bottom, 0, 16, 16, 16}};
     }
-
-    public static NetherVineBehavior from(ImmutableBlockState state){return state==null?null:state.behavior().getFirst(NetherVineBehavior.class);}
 }

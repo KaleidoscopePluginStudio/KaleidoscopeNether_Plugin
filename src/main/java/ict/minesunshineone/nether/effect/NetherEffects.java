@@ -5,6 +5,7 @@ import ict.minesunshineone.nether.plugin.KaleidoscopeNetherPlugin;
 import io.papermc.paper.event.entity.EntityKnockbackEvent;
 import net.kaleidoscope.lib.combat.DamageArmorHooks;
 import net.kaleidoscope.lib.combat.RangedActors;
+import net.kaleidoscope.lib.compat.DamageCompat;
 import net.kaleidoscope.lib.effect.EffectCategory;
 import net.kaleidoscope.lib.effect.EffectDefinition;
 import net.kaleidoscope.lib.effect.EffectService;
@@ -16,15 +17,13 @@ import net.kaleidoscope.lib.scheduler.SafeScheduler;
 import net.momirealms.craftengine.proxy.minecraft.world.entity.EntityProxy;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
-import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
 import org.bukkit.Particle;
-import org.bukkit.Registry;
+import org.bukkit.World;
 import org.bukkit.advancement.Advancement;
 import org.bukkit.advancement.AdvancementProgress;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.attribute.AttributeInstance;
-import org.bukkit.block.Block;
 import org.bukkit.damage.DamageSource;
 import org.bukkit.damage.DamageType;
 import org.bukkit.entity.LivingEntity;
@@ -56,15 +55,17 @@ public final class NetherEffects extends LivingEffects implements AutoCloseable 
     private static final String TROPICAL = "kaleidoscope_nether:tropical_strider";
     private static final String POISON = "kaleidoscope_nether:mysterious_poison";
     private static final Set<String> IDS = Set.of(CRIMSON, WARPED, STAR_BLESSING, GHOST, TROPICAL, POISON);
+    private static final NamespacedKey STAR_BLESSING_ADV = NamespacedKey.minecraft("kaleidoscope_nether/star_blessing_buff");
 
     private static final Attribute MAX_HEALTH = net.kaleidoscope.lib.compat.RegistryCompat.maxHealth();
     private static final Attribute MOVEMENT_EFFICIENCY = net.kaleidoscope.lib.compat.RegistryCompat.attribute(
             "movement_efficiency", "generic.movement_efficiency");
+    private static volatile DamageSource magicDamage;
 
     private final KaleidoscopeNetherPlugin owner;
     private final NetherPlatform platform;
     private final java.util.function.BooleanSupplier farmerProtection;
-    private final TropicalProjection tropicalProjection;
+    private final TrackedLivingEffect tropicalProjection;
     private final Set<UUID> crimsonUsers = ConcurrentHashMap.newKeySet();
     private final Set<UUID> striderUsers = ConcurrentHashMap.newKeySet();
     private final Set<UUID> ghostSynced = ConcurrentHashMap.newKeySet();
@@ -75,7 +76,16 @@ public final class NetherEffects extends LivingEffects implements AutoCloseable 
         this.owner = plugin;
         this.platform = platform;
         this.farmerProtection = plugin.features().bind("farmer-suit-protection");
-        this.tropicalProjection = new TropicalProjection(plugin, platform);
+        this.tropicalProjection = new TrackedLivingEffect(plugin, "tropical_prediction/tracked_v1");
+    }
+
+    public static DamageSource magicDamage() {
+        DamageSource cached = magicDamage;
+        if (cached == null) {
+            cached = DamageSource.builder(DamageType.MAGIC).build();
+            magicDamage = cached;
+        }
+        return cached;
     }
 
     public void arrowPoison(LivingEntity actor) {
@@ -200,7 +210,7 @@ public final class NetherEffects extends LivingEffects implements AutoCloseable 
         if (actor instanceof Player player && Bukkit.isOwnedByCurrentRegion(player)) {
             syncGhost(player);
             if (has(actor, STAR_BLESSING)) {
-                Advancement advancement = Bukkit.getAdvancement(NamespacedKey.minecraft("kaleidoscope_nether/star_blessing_buff"));
+                Advancement advancement = Bukkit.getAdvancement(STAR_BLESSING_ADV);
                 if (advancement != null) {
                     AdvancementProgress progress = player.getAdvancementProgress(advancement);
                     if (!progress.isDone()) {
@@ -291,29 +301,35 @@ public final class NetherEffects extends LivingEffects implements AutoCloseable 
 
     @Override
     protected void tick(LivingEntity actor, int tick) {
-        if (has(actor, GHOST)) {
+        int ghost = amplifier(actor, GHOST);
+        if (ghost >= 0) {
             boolean freeMove = actor.isInsideVehicle()
                     || (actor instanceof Player p && (p.isFlying() || p.isGliding()));
             if (!freeMove && this.platform.horizontal(actor)) {
                 Vector velocity = actor.getVelocity();
                 actor.setFallDistance(0);
-                actor.setVelocity(new Vector(
-                        Math.clamp(velocity.getX(), -0.15f, 0.15f),
-                        this.platform.suppressSliding(actor) ? 0.0 : 0.2,
-                        Math.clamp(velocity.getZ(), -0.15f, 0.15f)
-                ));
+                velocity.setX(Math.clamp(velocity.getX(), -0.15f, 0.15f));
+                velocity.setY(this.platform.suppressSliding(actor) ? 0.0 : 0.2);
+                velocity.setZ(Math.clamp(velocity.getZ(), -0.15f, 0.15f));
+                actor.setVelocity(velocity);
             }
             if (this.platform.nativeTickCount(actor) % 10 == 0) {
                 ThreadLocalRandom random = ThreadLocalRandom.current();
-                int count = Math.min(16, Math.max(0, amplifier(actor, GHOST)));
+                int count = Math.min(16, ghost);
+                Location base = actor.getLocation();
+                World world = base.getWorld();
+                double bx = base.getX();
+                double by = base.getY();
+                double bz = base.getZ();
+                double width = actor.getWidth();
+                double height = actor.getHeight();
                 for (int index = 0; index <= count; index++) {
-                    Location point = actor.getLocation().add(
-                            (random.nextDouble() - 0.5) * actor.getWidth(),
-                            random.nextDouble() * actor.getHeight(),
-                            (random.nextDouble() - 0.5) * actor.getWidth()
-                    );
-                    actor.getWorld().spawnParticle(
-                            Particle.SOUL, point, 1,
+                    world.spawnParticle(
+                            Particle.SOUL,
+                            bx + (random.nextDouble() - 0.5) * width,
+                            by + random.nextDouble() * height,
+                            bz + (random.nextDouble() - 0.5) * width,
+                            1,
                             (random.nextDouble() - 0.5) * 0.01,
                             random.nextDouble() * 0.03 + 0.01,
                             (random.nextDouble() - 0.5) * 0.01,
@@ -328,7 +344,7 @@ public final class NetherEffects extends LivingEffects implements AutoCloseable 
                 this.platform.healStarBlessing(player, (float) policy.starHealFraction());
             }
         }
-        if (has(actor, TROPICAL) && this.tropicalProjection.inNether(actor)
+        if (has(actor, TROPICAL) && this.platform.inNether(actor)
                 && remaining(actor, TROPICAL) % 20 == 0 && actor.getFireTicks() > 0
                 && this.platform.isOnMagma(actor)) {
             actor.setFireTicks(0);
@@ -337,7 +353,7 @@ public final class NetherEffects extends LivingEffects implements AutoCloseable 
         if (poison >= 0 && remaining(actor, POISON) % NetherEffectRules.poisonInterval(poison) == 0) {
             AttributeInstance maxHealth = MAX_HEALTH == null ? null : actor.getAttribute(MAX_HEALTH);
             float max = maxHealth == null ? 20f : (float) maxHealth.getValue();
-            actor.damage(NetherEffectRules.poisonDamage(max, poison), DamageSource.builder(DamageType.MAGIC).build());
+            actor.damage(NetherEffectRules.poisonDamage(max, poison), magicDamage());
         }
     }
 
@@ -366,7 +382,7 @@ public final class NetherEffects extends LivingEffects implements AutoCloseable 
     }
 
     public Float speed(LivingEntity actor) {
-        if (!Bukkit.isOwnedByCurrentRegion(actor) || !has(actor, TROPICAL) || !this.tropicalProjection.inNether(actor)) {
+        if (!Bukkit.isOwnedByCurrentRegion(actor) || !has(actor, TROPICAL) || !this.platform.inNether(actor)) {
             return null;
         }
         Float blockFriction = this.platform.belowFriction(actor);
@@ -410,7 +426,6 @@ public final class NetherEffects extends LivingEffects implements AutoCloseable 
         }
     }
 
-    @SuppressWarnings("deprecation")
     @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
     public void damage(EntityDamageEvent event) {
         if (!(event.getEntity() instanceof LivingEntity target)) {
@@ -438,19 +453,11 @@ public final class NetherEffects extends LivingEffects implements AutoCloseable 
         if (multiplier == 1f && crimsonLevel < 0) {
             return;
         }
-        boolean hasAbsorption = event.isApplicable(EntityDamageEvent.DamageModifier.ABSORPTION);
-        double before = event.getFinalDamage() - (hasAbsorption ? event.getDamage(EntityDamageEvent.DamageModifier.ABSORPTION) : 0.0);
-        if (!Double.isFinite(before) || before < 0.0) {
+        double before = DamageCompat.preDamageAmount(event);
+        if (Double.isNaN(before)) {
             return;
         }
         NetherEffectRules.PreDamage after = NetherEffectRules.preDamage(before, target.getAbsorptionAmount(), crimsonLevel, multiplier);
-        // Native Pre modifies the post-reduction amount without recalculating armor, then absorption consumes it.
-        EntityDamageEvent.DamageModifier modifier = event.isApplicable(EntityDamageEvent.DamageModifier.MAGIC)
-                ? EntityDamageEvent.DamageModifier.MAGIC
-                : EntityDamageEvent.DamageModifier.BASE;
-        event.setDamage(modifier, event.getDamage(modifier) + after.reduced() - before);
-        if (hasAbsorption) {
-            event.setDamage(EntityDamageEvent.DamageModifier.ABSORPTION, -after.absorbed());
-        }
+        DamageCompat.applyPreDamage(event, after.reduced(), after.absorbed());
     }
 }

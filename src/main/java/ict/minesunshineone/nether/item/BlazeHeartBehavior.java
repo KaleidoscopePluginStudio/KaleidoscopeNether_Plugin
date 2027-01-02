@@ -5,6 +5,7 @@ import net.kaleidoscope.lib.recipe.ItemPolicy;
 import com.destroystokyo.paper.event.entity.EntityAddToWorldEvent;
 import com.destroystokyo.paper.event.entity.EntityRemoveFromWorldEvent;
 import ict.minesunshineone.nether.NetherPlatform;
+import net.kaleidoscope.lib.block.BlockControllers;
 import net.kaleidoscope.lib.item.Items;
 import net.momirealms.craftengine.bukkit.plugin.BukkitCraftEngine;
 import net.momirealms.craftengine.core.entity.player.InteractionHand;
@@ -34,9 +35,6 @@ import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.persistence.PersistentDataType;
 
-import java.util.Set;
-import java.util.UUID;
-import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ThreadLocalRandom;
 
 /** Vanilla collision/drag/tracking plus source-only gravity and hit behavior. */
@@ -44,74 +42,36 @@ public final class BlazeHeartBehavior extends ItemBehavior implements Listener, 
     public static final String ID = "kaleidoscope_nether:blaze_heart";
     private static final NamespacedKey MARK = new NamespacedKey("kaleidoscope_nether", "blaze_heart_projectile");
     private static final NamespacedKey SHOOTER_PLAYER = new NamespacedKey("kaleidoscope_nether", "blaze_heart_player");
+    private static final double[][] IMPACT_OFFSETS = {{0, 0}, {3, 0}, {-3, 0}, {0, 3}, {0, -3}};
 
     private final NetherPlatform platform;
-    private final Set<UUID> activeProjectiles = ConcurrentHashMap.newKeySet();
-    private volatile Runnable activeSync;
+    private final TrackedMarkedEntities<Snowball> projectiles = new TrackedMarkedEntities<>(Snowball.class, MARK);
 
     public BlazeHeartBehavior(NetherPlatform platform) {
         this.platform = platform;
     }
 
     public boolean hasActiveProjectiles() {
-        return !this.activeProjectiles.isEmpty();
+        return this.projectiles.hasActive();
     }
 
     public void onActiveChanged(Runnable sync) {
-        this.activeSync = sync;
-        if (sync != null) {
-            sync.run();
-        }
-    }
-
-    private void syncHook() {
-        Runnable sync = this.activeSync;
-        if (sync != null) {
-            sync.run();
-        }
-    }
-
-    private void track(UUID id) {
-        if (this.activeProjectiles.add(id)) {
-            syncHook();
-        }
-    }
-
-    private void untrack(UUID id) {
-        if (!this.activeProjectiles.isEmpty() && this.activeProjectiles.remove(id)) {
-            syncHook();
-        }
+        this.projectiles.onActiveChanged(sync);
     }
 
     @EventHandler
     public void added(EntityAddToWorldEvent event) {
-        if (event.getEntity() instanceof Snowball snowball
-                && Bukkit.isOwnedByCurrentRegion(snowball)
-                && snowball.getPersistentDataContainer().has(MARK, PersistentDataType.BYTE)) {
-            track(snowball.getUniqueId());
-        }
+        this.projectiles.onAdded(event);
     }
 
     @EventHandler
     public void loaded(EntitiesLoadEvent event) {
-        for (Entity entity : event.getEntities()) {
-            if (entity instanceof Snowball snowball
-                    && Bukkit.isOwnedByCurrentRegion(snowball)
-                    && snowball.getPersistentDataContainer().has(MARK, PersistentDataType.BYTE)) {
-                track(snowball.getUniqueId());
-            }
-        }
+        this.projectiles.onLoaded(event);
     }
 
     @EventHandler
     public void removed(EntityRemoveFromWorldEvent event) {
-        if (!this.activeProjectiles.isEmpty() && event.getEntity() instanceof Snowball) {
-            untrack(event.getEntity().getUniqueId());
-        }
-    }
-
-    private static boolean known(Location at) {
-        return at.getWorld().isChunkLoaded(at.getBlockX() >> 4, at.getBlockZ() >> 4) && Bukkit.isOwnedByCurrentRegion(at);
+        this.projectiles.onRemoved(event);
     }
 
     private static boolean ready(Player actor, Location before, EquipmentSlot slot, ItemStack held) {
@@ -136,7 +96,7 @@ public final class BlazeHeartBehavior extends ItemBehavior implements Listener, 
             return InteractionResult.FAIL;
         }
         Location spawn = actor.getEyeLocation().subtract(0, 0.1, 0);
-        if (!known(spawn) || !BukkitCraftEngine.instance().antiGriefProvider().test(actor, Flag.INTERACT, spawn) || !ready(actor, before, slot, held)) {
+        if (!BlockControllers.owned(spawn) || !BukkitCraftEngine.instance().antiGriefProvider().test(actor, Flag.INTERACT, spawn) || !ready(actor, before, slot, held)) {
             return InteractionResult.FAIL;
         }
         Snowball projectile = spawn.getWorld().spawn(spawn, Snowball.class, entity -> {
@@ -145,10 +105,10 @@ public final class BlazeHeartBehavior extends ItemBehavior implements Listener, 
             entity.getPersistentDataContainer().set(MARK, PersistentDataType.BYTE, (byte) 1);
             entity.getPersistentDataContainer().set(SHOOTER_PLAYER, PersistentDataType.STRING, actor.getUniqueId().toString());
             this.platform.shootFromRotation(entity, player.minecraftPlayer(), before.getPitch(), before.getYaw(), 0f, 1.5f, 1f);
-            track(entity.getUniqueId());
+            this.projectiles.track(entity.getUniqueId());
         });
         if (!projectile.isValid() || !ready(actor, before, slot, held)) {
-            untrack(projectile.getUniqueId());
+            this.projectiles.untrack(projectile.getUniqueId());
             if (Bukkit.isOwnedByCurrentRegion(projectile) && projectile.isValid()) {
                 projectile.remove();
             }
@@ -163,7 +123,7 @@ public final class BlazeHeartBehavior extends ItemBehavior implements Listener, 
     }
 
     private Snowball marked(Object raw) {
-        if (this.activeProjectiles.isEmpty() || !this.activeProjectiles.contains(EntityProxy.INSTANCE.getUUID(raw))) {
+        if (!this.projectiles.contains(EntityProxy.INSTANCE.getUUID(raw))) {
             return null;
         }
         Entity entity = EntityProxy.INSTANCE.getBukkitEntity(raw);
@@ -184,10 +144,9 @@ public final class BlazeHeartBehavior extends ItemBehavior implements Listener, 
     }
 
     private static boolean impactAllowed(Player shooter, Location at) {
-        double[][] offsets = {{0, 0}, {3, 0}, {-3, 0}, {0, 3}, {0, -3}};
-        for (double[] offset : offsets) {
+        for (double[] offset : IMPACT_OFFSETS) {
             Location sample = at.clone().add(offset[0], 0, offset[1]);
-            if (!known(sample)
+            if (!BlockControllers.owned(sample)
                     || !BukkitCraftEngine.instance().antiGriefProvider().test(shooter, Flag.INTERACT, sample)
                     || !BukkitCraftEngine.instance().antiGriefProvider().test(shooter, Flag.BREAK, sample)) {
                 return false;
@@ -203,7 +162,7 @@ public final class BlazeHeartBehavior extends ItemBehavior implements Listener, 
         }
         boolean cancelled = this.platform.dispatchBlazeSuperHit(raw, result);
         if (cancelled || !projectile.isValid()) {
-            untrack(projectile.getUniqueId());
+            this.projectiles.untrack(projectile.getUniqueId());
             if (projectile.isValid()) {
                 projectile.remove();
             }
@@ -211,7 +170,8 @@ public final class BlazeHeartBehavior extends ItemBehavior implements Listener, 
         }
         Location at = projectile.getLocation();
         try {
-            if (!explosionRegion(at)) {
+            if (!BlockControllers.ownedArea(at.getWorld(), at.getBlockX() - 12, at.getBlockZ() - 12,
+                    at.getBlockX() + 12, at.getBlockZ() + 12)) {
                 return true;
             }
             Entity source = projectile;
@@ -230,28 +190,15 @@ public final class BlazeHeartBehavior extends ItemBehavior implements Listener, 
             }
             at.getWorld().createExplosion(at.getX(), at.getY(), at.getZ(), 3f, false, false, source);
         } finally {
-            untrack(projectile.getUniqueId());
+            this.projectiles.untrack(projectile.getUniqueId());
             projectile.remove();
-        }
-        return true;
-    }
-
-    private static boolean explosionRegion(Location at) {
-        org.bukkit.World world = at.getWorld();
-        for (int x = (at.getBlockX() - 12) >> 4; x <= (at.getBlockX() + 12) >> 4; x++) {
-            for (int z = (at.getBlockZ() - 12) >> 4; z <= (at.getBlockZ() + 12) >> 4; z++) {
-                if (!world.isChunkLoaded(x, z) || !Bukkit.isOwnedByCurrentRegion(world, x, z)) {
-                    return false;
-                }
-            }
         }
         return true;
     }
 
     @Override
     public void close() {
-        this.activeSync = null;
-        this.activeProjectiles.clear();
+        this.projectiles.clear();
         HandlerList.unregisterAll(this);
     }
 }

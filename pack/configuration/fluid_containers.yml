@@ -1,0 +1,74 @@
+# Whole-container exchanges, in mB. Only unmodified items are accepted.
+kaleidoscope_nether:fluid_containers:
+  kaleidoscope_nether:blaze_soup:
+    fluid: kaleidoscope_nether:blaze_soup
+    empty: minecraft:bowl
+    amount: 250
+    label: "烈焰浓汤"
+    rgb: 14447668
+  kaleidoscope_nether:crimson_magma_stew:
+    fluid: kaleidoscope_nether:crimson_magma_stew
+    empty: minecraft:bowl
+    amount: 250
+    label: "绯红菌岩浆膏炖肉"
+    rgb: 14447668
+  kaleidoscope_nether:forgetfulness_soup:
+    fluid: kaleidoscope_nether:forgetfulness_soup
+    empty: minecraft:bowl
+    amount: 250
+    label: "孟婆汤"
+    rgb: 14447668
+  kaleidoscope_nether:magma_cream_soup:
+    fluid: kaleidoscope_nether:magma_cream_soup
+    empty: minecraft:bowl
+    amount: 250
+    label: "岩浆膏浓汤"
+    rgb: 14447668
+  kaleidoscope_nether:nether_reed_stew:
+    fluid: kaleidoscope_nether:nether_reed_stew
+    empty: minecraft:bowl
+    amount: 250
+    label: "下界芦苇炖菜"
+    rgb: 14447668
+  kaleidoscope_nether:pepper_pork_belly_chicken_soup:
+    fluid: kaleidoscope_nether:pepper_pork_belly_chicken_soup
+    empty: minecraft:bowl
+    amount: 250
+    label: "胡椒猪肚鸡汤"
+    rgb: 14447668
+  kaleidoscope_nether:poisonous_soup:
+    fluid: kaleidoscope_nether:poisonous_soup
+    empty: minecraft:bowl
+    amount: 250
+    label: "剧毒浓汤"
+    rgb: 14447668
+  kaleidoscope_nether:soul_soup:
+    fluid: kaleidoscope_nether:soul_soup
+    empty: minecraft:bowl
+    amount: 250
+    label: "灵魂浓汤"
+    rgb: 14447668
+  kaleidoscope_nether:star_stew:
+    fluid: kaleidoscope_nether:star_stew
+    empty: minecraft:bowl
+    amount: 250
+    label: "星之炖菜"
+    rgb: 14447668
+  kaleidoscope_nether:strider_nether_wart_stew:
+    fluid: kaleidoscope_nether:strider_nether_wart_stew
+    empty: minecraft:bowl
+    amount: 250
+    label: "炽足兽炖下界疣"
+    rgb: 14447668
+  kaleidoscope_nether:warped_hoglin_tenderloin_stew:
+    fluid: kaleidoscope_nether:warped_hoglin_tenderloin_stew
+    empty: minecraft:bowl
+    amount: 250
+    label: "诡异霉烂肉"
+    rgb: 14447668
+  kaleidoscope_nether:wither_bone_soup:
+    fluid: kaleidoscope_nether:wither_bone_soup
+    empty: minecraft:bowl
+    amount: 250
+    label: "凋零大骨汤"
+    rgb: 14447668

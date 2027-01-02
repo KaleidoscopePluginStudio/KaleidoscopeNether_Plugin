@@ -27,6 +27,7 @@ import net.kaleidoscope.lib.combat.DamageArmorHooks;
 import net.kaleidoscope.lib.compat.DataComponentCompat;
 import net.kaleidoscope.lib.consumption.ConsumptionService;
 import net.kaleidoscope.lib.effect.SourceFoodEffectProfiles;
+import net.kaleidoscope.lib.hook.ActiveHook;
 import net.kaleidoscope.lib.item.Items;
 import net.kaleidoscope.lib.item.WalkerEnchantments;
 import net.kaleidoscope.lib.block.CropRegistry;
@@ -46,9 +47,6 @@ import net.momirealms.craftengine.core.util.VersionHelper;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
-import org.bukkit.damage.DamageSource;
-import org.bukkit.damage.DamageType;
-import org.bukkit.inventory.ItemStack;
 
 import java.util.ArrayDeque;
 import java.util.List;
@@ -114,7 +112,7 @@ public final class KaleidoscopeNetherPlugin extends AddonPlugin {
 
     @Override
     protected int requiredLibApiLevel() {
-        return 14;
+        return 18;
     }
 
     @Override
@@ -187,18 +185,8 @@ public final class KaleidoscopeNetherPlugin extends AddonPlugin {
         return new DataComponentPredicate() {
             @Override
             public boolean test(Item item) {
-                Object value = item.getComponentAsJava(DataComponentKeys.POTION_CONTENTS);
-                if (value instanceof String text) {
-                    return Key.of(text).equals(targetKey);
-                }
-                if (value instanceof Map<?, ?> map && map.get("potion") instanceof String text) {
-                    return Key.of(text).equals(targetKey);
-                }
-                if (item.platformItem() instanceof ItemStack stack) {
-                    Key id = DataComponentCompat.potionId(stack);
-                    return id != null && id.equals(targetKey);
-                }
-                return false;
+                Key id = DataComponentCompat.potionId(item);
+                return id != null && id.equals(targetKey);
             }
 
             @Override
@@ -278,9 +266,9 @@ public final class KaleidoscopeNetherPlugin extends AddonPlugin {
         BlazeHeartBehavior heart = manage(new BlazeHeartBehavior(this.platform));
         getServer().getPluginManager().registerEvents(heart, this);
         ItemBehaviors.register(Key.of(BlazeHeartBehavior.ID), (pack, path, id, section) -> heart);
-        NetherPlatform.ActiveHook heartHooks = manage(this.platform.installBlazeHeartHooks(
-                heart::tick, heart::hit, heart::skipEntityHit, heart::hasActiveProjectiles));
-        heart.onActiveChanged(heartHooks::syncActive);
+        ActiveHook heartHooks = manage(this.platform.installBlazeHeartHooks(
+                heart::tick, heart::hit, heart::skipEntityHit, heart.hasActiveProjectiles()));
+        heart.onActiveChanged(() -> heartHooks.setActive(heart.hasActiveProjectiles()));
 
         GhastPendantListener pendant = manage(new GhastPendantListener(this));
         getServer().getPluginManager().registerEvents(pendant, this);
@@ -289,8 +277,8 @@ public final class KaleidoscopeNetherPlugin extends AddonPlugin {
         // Partial penetration runs only if no full armor bypass already handled this hit.
         DamageArmorHooks.instance().register(this, DamageArmorHooks.Stage.ARMOR, 10, this.effects::armor);
         DamageArmorHooks.instance().setActive(this, DamageArmorHooks.Stage.ARMOR, false);
-        NetherPlatform.ActiveHook speedHook = manage(this.platform.installSpeedHook(this.effects::nativeSpeed, this.effects::speedNeeded));
-        this.effects.onSpeedUsersChanged(speedHook::syncActive);
+        ActiveHook speedHook = manage(this.platform.installSpeedHook(this.effects::nativeSpeed, this.effects.speedNeeded()));
+        this.effects.onSpeedUsersChanged(() -> speedHook.setActive(this.effects.speedNeeded()));
         this.effects.start();
     }
 
@@ -303,7 +291,7 @@ public final class KaleidoscopeNetherPlugin extends AddonPlugin {
                     && actor.isValid()
                     && !actor.isDead()) {
                 double damage = parameters.pepperDamage();
-                if (damage > 0) actor.damage(damage, DamageSource.builder(DamageType.MAGIC).build());
+                if (damage > 0) actor.damage(damage, NetherEffects.magicDamage());
             }
         });
         registerSourceFoods(new SourceFoodEffectProfiles(this), (actor, food) -> {

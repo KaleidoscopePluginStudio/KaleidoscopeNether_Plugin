@@ -1,7 +1,7 @@
 package ict.minesunshineone.nether.compat;
 
-import ict.minesunshineone.nether.NetherPlatform;
 import net.kaleidoscope.lib.compat.NativeHookInstaller;
+import net.kaleidoscope.lib.hook.ActiveHook;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.AreaEffectCloud;
 import net.momirealms.craftengine.core.util.VersionHelper;
@@ -18,15 +18,15 @@ import net.momirealms.craftengine.libraries.bytebuddy.pool.TypePool;
 
 import java.lang.reflect.Field;
 import java.util.function.BiConsumer;
+import java.util.function.BiFunction;
 import java.util.function.BiPredicate;
-import java.util.function.BooleanSupplier;
 import java.util.function.Predicate;
 
 import static net.momirealms.craftengine.libraries.bytebuddy.matcher.ElementMatchers.hasDescriptor;
 import static net.momirealms.craftengine.libraries.bytebuddy.matcher.ElementMatchers.named;
 
 /** Multi-version (1.21.1 tick() / >=1.21.2 serverTick(ServerLevel); 1-arg / 2-arg forEachEffect) AreaEffectCloud weave. */
-final class PoisonCloudHooks implements NetherPlatform.ActiveHook {
+final class PoisonCloudHooks implements ActiveHook {
     static final String TARGET = "net.minecraft.world.entity.AreaEffectCloud";
     private static final String CLOUD = TARGET.replace('.', '/');
     private static final String BRIDGE = PoisonCloudBridge.class.getName().replace('.', '/');
@@ -38,18 +38,18 @@ final class PoisonCloudHooks implements NetherPlatform.ActiveHook {
     private final Field marker;
     private final Field target;
     private final Field validate;
+    private final Field canReceive;
     private final Field apply;
-    private final BooleanSupplier activeCheck;
     private final Object activeLock = new Object();
     private boolean activeState;
     private boolean closed;
 
-    PoisonCloudHooks(ClassLoader loader, Predicate<Object> marked, BiPredicate<Object, Object> eligible,
-                     Predicate<Object[]> guard, BiConsumer<Object, Object> effect, BooleanSupplier activeCheck) {
+    PoisonCloudHooks(Predicate<Object> marked, BiPredicate<Object, Object> eligible,
+                     BiFunction<Object, Object, Boolean> guard, BiPredicate<Object, Object> canReceiveEffect,
+                     BiConsumer<Object, Object> effect, boolean initiallyActive) {
         boolean useServerTick = VersionHelper.isOrAbove1_21_2;
         String methodName = useServerTick ? "serverTick" : "tick";
         String methodDescriptor = useServerTick ? "(Lnet/minecraft/server/level/ServerLevel;)V" : "()V";
-        this.activeCheck = activeCheck;
         try {
             if (useServerTick) {
                 AreaEffectCloud.class.getDeclaredMethod("serverTick", ServerLevel.class);
@@ -61,6 +61,7 @@ final class PoisonCloudHooks implements NetherPlatform.ActiveHook {
             this.marker = bridge.getField("marked");
             this.target = bridge.getField("target");
             this.validate = bridge.getField("validate");
+            this.canReceive = bridge.getField("canReceive");
             this.apply = bridge.getField("apply");
             if (this.marker.get(null) != null) {
                 throw new IllegalStateException("Poison cloud route already bound");
@@ -77,23 +78,20 @@ final class PoisonCloudHooks implements NetherPlatform.ActiveHook {
             this.activeField.setBoolean(null, false);
             this.target.set(null, eligible);
             this.validate.set(null, guard);
+            this.canReceive.set(null, canReceiveEffect);
             this.apply.set(null, effect);
             this.marker.set(null, marked);
         } catch (IllegalAccessException error) {
             this.hook.close();
             throw new IllegalStateException(error);
         }
-        syncActive();
+        setActive(initiallyActive);
     }
 
     @Override
-    public void syncActive() {
+    public void setActive(boolean want) {
         synchronized (this.activeLock) {
-            if (this.closed) {
-                return;
-            }
-            boolean want = this.activeCheck.getAsBoolean();
-            if (want == this.activeState) {
+            if (this.closed || want == this.activeState) {
                 return;
             }
             try {
@@ -247,6 +245,7 @@ final class PoisonCloudHooks implements NetherPlatform.ActiveHook {
                 this.marker.set(null, null);
                 this.target.set(null, null);
                 this.validate.set(null, null);
+                this.canReceive.set(null, null);
                 this.apply.set(null, null);
             } catch (IllegalAccessException error) {
                 throw new IllegalStateException(error);

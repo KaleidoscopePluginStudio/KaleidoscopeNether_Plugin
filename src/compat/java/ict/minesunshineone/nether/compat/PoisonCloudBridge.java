@@ -3,6 +3,7 @@ package ict.minesunshineone.nether.compat;
 import java.util.List;
 import java.util.Map;
 import java.util.function.BiConsumer;
+import java.util.function.BiFunction;
 import java.util.function.BiPredicate;
 import java.util.function.Predicate;
 
@@ -11,7 +12,8 @@ public final class PoisonCloudBridge {
     public static volatile boolean active;
     public static volatile Predicate<Object> marked;
     public static volatile BiPredicate<Object, Object> target;
-    public static volatile Predicate<Object[]> validate;
+    public static volatile BiFunction<Object, Object, Boolean> validate;
+    public static volatile BiPredicate<Object, Object> canReceive;
     public static volatile BiConsumer<Object, Object> apply;
 
     private PoisonCloudBridge() {
@@ -44,11 +46,26 @@ public final class PoisonCloudBridge {
         if (!active) {
             return true;
         }
-        Predicate<Object[]> guard = validate;
+        BiFunction<Object, Object, Boolean> guard = validate;
         if (guard == null || !custom(cloud)) {
             return true;
         }
-        return !victims.containsKey(entity) && guard.test(new Object[]{cloud, entity, effects});
+        if (victims.containsKey(entity)) {
+            return false;
+        }
+        Boolean decision = guard.apply(cloud, entity);
+        if (decision != null) {
+            return decision;
+        }
+        BiPredicate<Object, Object> receive = canReceive;
+        if (receive != null) {
+            for (int i = 0, size = effects.size(); i < size; i++) {
+                if (receive.test(entity, effects.get(i))) {
+                    return true;
+                }
+            }
+        }
+        return false;
     }
 
     public static void apply(Object cloud, Object entity) {
